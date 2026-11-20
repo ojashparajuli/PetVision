@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset
+data/
+
+# Model weights
+models/
+*.pt
+*.pth
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# Private information
+.env
+
+# VS Code settings
+.vscode/
