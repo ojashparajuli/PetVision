@@ -22,3 +22,6 @@ models/
 
 # VS Code settings
 .vscode/
+
+# Generated detection outputs
+runs/
