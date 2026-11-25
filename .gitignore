@@ -25,3 +25,6 @@ models/
 
 # Generated detection outputs
 runs/
+
+# Test cache
+.pytest_cache/
