@@ -10,7 +10,9 @@ __pycache__/
 data/
 
 # Model weights
-models/
+models/**/*
+!models/**/
+!models/**/*.json
 *.pt
 *.pth
 
@@ -22,3 +24,7 @@ models/
 
 # VS Code settings
 .vscode/
+
+# Export files
+*.zip
+dog_export/
