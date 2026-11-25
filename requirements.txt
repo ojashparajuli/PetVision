@@ -9,3 +9,8 @@ scikit-learn
 Pillow
 flask
 tqdm
+PyYAML
+datasets
+
+# Testing
+pytest
