@@ -1,45 +1,78 @@
-from ultralytics import YOLO
-import cv2
 from pathlib import Path
 
-# Load pretrained YOLO model
-model = YOLO("models/yolo11n.pt")
+import cv2
+import torch
+from ultralytics import YOLO
 
-# Create directory for cropped animals
-crop_dir = Path("runs/crops")
-crop_dir.mkdir(parents=True, exist_ok=True)
 
-# Detect cats and dogs
-results = model.predict(
-    source="data/samples/test.jpg",
-    device=0,
-    classes=[15, 16],
-    conf=0.25,
-    save=True
-)
+class YOLODetector:
 
-# Extract detection information and crop animals
-for result in results:
-    image = result.orig_img
+    def __init__(self, model_path="models/yolo11n.pt", confidence=0.25):
+        self.model = YOLO(str(model_path))
+        self.confidence = confidence
+        self.device = 0 if torch.cuda.is_available() else "cpu"
 
-    for i, box in enumerate(result.boxes):
-        class_id = int(box.cls.item())
-        confidence = box.conf.item()
-        class_name = model.names[class_id]
+    def detect(self, image):
+        results = self.model.predict(
+            source=image,
+            device=self.device,
+            classes=[15, 16],
+            conf=self.confidence,
+            verbose=False
+        )
 
-        x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
+        detections = []
 
-        print(f"Animal: {class_name}")
-        print(f"Confidence: {confidence:.2%}")
-        print(f"Bounding box: {[x1, y1, x2, y2]}")
+        for result in results:
+            original_image = result.orig_img
+            height, width = original_image.shape[:2]
 
-        # Crop the detected animal
-        cropped_image = image[y1:y2, x1:x2]
+            for box in result.boxes:
+                class_id = int(box.cls.item())
+                confidence = float(box.conf.item())
+                class_name = self.model.names[class_id]
 
-        # Save cropped image
-        crop_path = crop_dir / f"{class_name}_{i}.jpg"
+                x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
 
-        if cv2.imwrite(str(crop_path), cropped_image):
+                # Keep coordinates within image boundaries
+                x1 = max(0, x1)
+                y1 = max(0, y1)
+                x2 = min(width, x2)
+                y2 = min(height, y2)
+
+                # Skip invalid bounding boxes
+                if x2 <= x1 or y2 <= y1:
+                    continue
+
+                crop = original_image[y1:y2, x1:x2].copy()
+
+                detections.append({
+                    "species": class_name,
+                    "confidence": confidence,
+                    "bbox": [x1, y1, x2, y2],
+                    "crop": crop
+                })
+
+        return detections
+
+
+if __name__ == "__main__":
+    detector = YOLODetector()
+
+    detections = detector.detect("data/samples/test.jpg")
+
+    crop_dir = Path("runs/crops")
+    crop_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"Total animals detected: {len(detections)}")
+
+    for i, detection in enumerate(detections):
+        print(f"Animal: {detection['species']}")
+        print(f"Confidence: {detection['confidence']:.2%}")
+        print(f"Bounding box: {detection['bbox']}")
+
+        crop_path = crop_dir / f"{detection['species']}_{i}.jpg"
+        if cv2.imwrite(str(crop_path), detection["crop"]):
             print(f"Crop saved to: {crop_path}")
         else:
-            print("Failed to save cropped image")
+            print(f"Failed to save: {crop_path}")
