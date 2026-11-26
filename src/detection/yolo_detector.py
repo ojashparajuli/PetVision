@@ -10,7 +10,7 @@ class YOLODetector:
     def __init__(self, model_path="models/yolo11n.pt", confidence=0.25):
         self.model = YOLO(str(model_path))
         self.confidence = confidence
-        self.device = 0 if torch.cuda.is_available() else "cpu"
+        self.device = 0 if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"
 
     def detect(self, image):
         results = self.model.predict(

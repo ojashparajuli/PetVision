@@ -11,7 +11,7 @@ MODEL_DIR = BASE_DIR / "models" / "cats"
 
 # Select GPU or CPU
 device = torch.device(
-    "cuda" if torch.cuda.is_available() else "cpu"
+    "cuda" if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"
 )
 
 # Load cat breed names
