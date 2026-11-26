@@ -1,0 +1,126 @@
+                                precision    recall  f1-score   support
+
+                     Chihuahua     0.6316    0.6923    0.6606        52
+              Japanese Spaniel     0.8409    0.8706    0.8555        85
+                   Maltese Dog     0.7711    0.8421    0.8050       152
+                      Pekinese     0.6786    0.7755    0.7238        49
+                      Shih-Tzu     0.6947    0.5789    0.6316       114
+              Blenheim Spaniel     0.9176    0.8864    0.9017        88
+                      Papillon     0.9362    0.9167    0.9263        96
+                   Toy Terrier     0.6667    0.6111    0.6377        72
+           Rhodesian Ridgeback     0.4486    0.6667    0.5363        72
+                  Afghan Hound     0.8797    0.8417    0.8603       139
+                        Basset     0.7778    0.5600    0.6512        75
+                        Beagle     0.7436    0.6105    0.6705        95
+                    Bloodhound     0.8644    0.5862    0.6986        87
+                      Bluetick     0.7794    0.7465    0.7626        71
+       Black-And-Tan Coonhound     0.6081    0.7627    0.6767        59
+                  Walker Hound     0.4000    0.5283    0.4553        53
+              English Foxhound     0.5857    0.7193    0.6457        57
+                       Redbone     0.5094    0.5625    0.5347        48
+                        Borzoi     0.6545    0.7059    0.6792        51
+               Irish Wolfhound     0.8023    0.5847    0.6765       118
+             Italian Greyhound     0.7206    0.5976    0.6533        82
+                       Whippet     0.6351    0.5402    0.5839        87
+                  Ibizan Hound     0.8132    0.8409    0.8268        88
+            Norwegian Elkhound     0.9326    0.8646    0.8973        96
+                    Otterhound     0.6418    0.8431    0.7288        51
+                        Saluki     0.6583    0.7900    0.7182       100
+            Scottish Deerhound     0.8203    0.7955    0.8077       132
+                    Weimaraner     0.9074    0.8167    0.8596        60
+     Staffordshire Bullterrier     0.5897    0.4182    0.4894        55
+American Staffordshire Terrier     0.4667    0.4375    0.4516        64
+            Bedlington Terrier     0.8861    0.8537    0.8696        82
+                Border Terrier     0.8714    0.8472    0.8592        72
+            Kerry Blue Terrier     0.7317    0.7595    0.7453        79
+                 Irish Terrier     0.6000    0.7826    0.6792        69
+               Norfolk Terrier     0.5795    0.7083    0.6375        72
+               Norwich Terrier     0.6765    0.5412    0.6013        85
+             Yorkshire Terrier     0.5065    0.6094    0.5532        64
+       Wire-Haired Fox Terrier     0.7843    0.7018    0.7407        57
+              Lakeland Terrier     0.6400    0.4948    0.5581        97
+              Sealyham Terrier     0.9029    0.9118    0.9073       102
+                      Airedale     0.8065    0.7353    0.7692       102
+                         Cairn     0.7895    0.6186    0.6936        97
+            Australian Terrier     0.6824    0.6042    0.6409        96
+                Dandie Dinmont     0.7391    0.8500    0.7907        80
+                   Boston Bull     0.8333    0.8537    0.8434        82
+           Miniature Schnauzer     0.7447    0.6481    0.6931        54
+               Giant Schnauzer     0.5455    0.5263    0.5357        57
+            Standard Schnauzer     0.5231    0.6182    0.5667        55
+                Scotch Terrier     0.7031    0.7759    0.7377        58
+               Tibetan Terrier     0.7333    0.6226    0.6735       106
+                 Silky Terrier     0.5882    0.6024    0.5952        83
+   Soft-Coated Wheaten Terrier     0.7222    0.6964    0.7091        56
+   West Highland White Terrier     0.6566    0.9420    0.7738        69
+                         Lhasa     0.7193    0.4767    0.5734        86
+         Flat-Coated Retriever     0.6731    0.6731    0.6731        52
+        Curly-Coated Retriever     0.7692    0.7843    0.7767        51
+              Golden Retriever     0.6271    0.7400    0.6789        50
+            Labrador Retriever     0.5952    0.7042    0.6452        71
+      Chesapeake Bay Retriever     0.8103    0.7015    0.7520        67
+   German Short-Haired Pointer     0.8400    0.8077    0.8235        52
+                        Vizsla     0.7818    0.7963    0.7890        54
+                English Setter     0.7213    0.7213    0.7213        61
+                  Irish Setter     0.7143    0.9091    0.8000        55
+                 Gordon Setter     0.8167    0.9245    0.8673        53
+              Brittany Spaniel     0.8000    0.6923    0.7423        52
+                       Clumber     0.7500    0.9000    0.8182        50
+              English Springer     0.8689    0.8983    0.8833        59
+        Welsh Springer Spaniel     0.7200    0.7200    0.7200        50
+                Cocker Spaniel     0.7955    0.5932    0.6796        59
+                Sussex Spaniel     0.9556    0.8431    0.8958        51
+           Irish Water Spaniel     0.7049    0.8600    0.7748        50
+                        Kuvasz     0.5469    0.7000    0.6140        50
+                    Schipperke     0.7742    0.8889    0.8276        54
+                   Groenendael     0.8571    0.8400    0.8485        50
+                      Malinois     0.6324    0.8600    0.7288        50
+                        Briard     0.6875    0.6346    0.6600        52
+                        Kelpie     0.6226    0.6226    0.6226        53
+                      Komondor     0.8596    0.9074    0.8829        54
+          Old English Sheepdog     0.8243    0.8841    0.8531        69
+             Shetland Sheepdog     0.7368    0.7368    0.7368        57
+                        Collie     0.7188    0.4340    0.5412        53
+                 Border Collie     0.5753    0.8400    0.6829        50
+          Bouvier Des Flandres     0.4762    0.8000    0.5970        50
+                    Rottweiler     0.8600    0.8269    0.8431        52
+               German Shepherd     0.7500    0.6346    0.6875        52
+                      Doberman     0.6400    0.6400    0.6400        50
+            Miniature Pinscher     0.7683    0.7500    0.7590        84
+    Greater Swiss Mountain Dog     0.5854    0.7059    0.6400        68
+          Bernese Mountain Dog     0.8868    0.7966    0.8393       118
+                   Appenzeller     0.3810    0.4706    0.4211        51
+                   Entlebucher     0.7263    0.6765    0.7005       102
+                         Boxer     0.6818    0.5882    0.6316        51
+                  Bull Mastiff     0.7458    0.7857    0.7652        56
+               Tibetan Mastiff     0.5429    0.7308    0.6230        52
+                French Bulldog     0.7833    0.7966    0.7899        59
+                    Great Dane     0.5938    0.6786    0.6333        56
+                 Saint Bernard     0.9296    0.9429    0.9362        70
+                    Eskimo Dog     0.3673    0.3600    0.3636        50
+                      Malamute     0.6761    0.6154    0.6443        78
+                Siberian Husky     0.5806    0.5870    0.5838        92
+                 Affenpinscher     0.7288    0.8600    0.7890        50
+                       Basenji     0.7634    0.6514    0.7030       109
+                           Pug     0.9405    0.7900    0.8587       100
+                      Leonberg     0.8716    0.8636    0.8676       110
+                  Newfoundland     0.7317    0.6316    0.6780        95
+                Great Pyrenees     0.7094    0.7345    0.7217       113
+                       Samoyed     0.8390    0.8390    0.8390       118
+                    Pomeranian     0.9182    0.8487    0.8821       119
+                          Chow     0.9651    0.8646    0.9121        96
+                      Keeshond     0.9815    0.9138    0.9464        58
+             Brabancon Griffon     0.8302    0.8302    0.8302        53
+                      Pembroke     0.8158    0.7654    0.7898        81
+                      Cardigan     0.7600    0.6909    0.7238        55
+                    Toy Poodle     0.5085    0.5882    0.5455        51
+              Miniature Poodle     0.3774    0.3636    0.3704        55
+               Standard Poodle     0.7179    0.4746    0.5714        59
+              Mexican Hairless     0.7869    0.8727    0.8276        55
+                         Dingo     0.5733    0.7679    0.6565        56
+                         Dhole     0.7619    0.9600    0.8496        50
+           African Hunting Dog     0.9385    0.8841    0.9104        69
+
+                      accuracy                         0.7275      8580
+                     macro avg     0.7218    0.7248    0.7180      8580
+                  weighted avg     0.7377    0.7275    0.7276      8580
