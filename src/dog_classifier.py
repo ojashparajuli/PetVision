@@ -61,7 +61,10 @@ inference_transform = transforms.Compose([
 def predict_dog_breed(image_path, top_k=3):
 
     # Open image and convert to RGB
-    image = Image.open(image_path).convert("RGB")
+    if isinstance(image_path, Image.Image):
+        image = image_path.convert("RGB")
+    else:
+        image = Image.open(image_path).convert("RGB")
 
     # Preprocess the image
     image_tensor = inference_transform(image)
