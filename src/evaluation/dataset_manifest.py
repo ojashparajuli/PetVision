@@ -16,6 +16,10 @@ import cv2
 import numpy as np
 
 from src.breed_classifier import file_sha256
+from src.evaluation.protocols import STRICT, PROTOCOLS, derive_protocol
+
+STANFORD_COUNTS = {"trainval": 12000, "test": 8580}
+STANFORD_BREEDS = 120
 
 
 class ManifestError(ValueError):
@@ -152,7 +156,10 @@ def validate_source_membership(species, metadata, rows, names):
     if set(roles) != required or set(roles.values()) != {s["path"] for s in metadata["source_artifacts"]}:
         raise ManifestError("Missing or inconsistent authoritative source roles")
     original = read_json(roles["metadata"])
-    for key in ("dataset_id", "dataset_version", "membership_authority", "checkpoint_sha256"):
+    # All owner-supplied evidence must survive unchanged, including optional
+    # confirmation quotes and historical metrics, not just the checkpoint list.
+    generated = {"root", "expected_counts", "source_artifacts", "source_format", "source_roles"}
+    for key in (original.keys() | metadata.keys()) - generated:
         if original.get(key) != metadata.get(key):
             raise ManifestError(f"Provenance disagrees with authoritative metadata: {key}")
     fields = ("image_id", "path", "species", "breed", "split")
@@ -183,7 +190,7 @@ def validate_source_membership(species, metadata, rows, names):
         raise ManifestError("Prepared membership disagrees with authoritative split sources")
 
 
-def validate_manifest(path, class_names, checkpoint_hashes=None):
+def validate_manifest(path, class_names, checkpoint_hashes=None, *, draft=False):
     """Check ALL train/val/test images, then return test rows and a full audit.
 
     Exact file duplicates and identical decoded pixels are rejected even within
@@ -198,8 +205,25 @@ def validate_manifest(path, class_names, checkpoint_hashes=None):
     datasets, rows = manifest["datasets"], manifest.get("images")
     if not datasets or not set(datasets) <= {"dog", "cat"} or not isinstance(rows, list) or not rows:
         raise ManifestError("Manifest needs dog/cat datasets and image records")
+    protocol = manifest.get("protocol", STRICT)
+    if protocol not in PROTOCOLS:
+        raise ManifestError("Unknown evaluation protocol")
+    if protocol != STRICT and (set(datasets) != {"dog"} or
+            datasets["dog"].get("source_format") != "stanford_mat" or
+            set(datasets["dog"].get("expected_counts", {})) != {"trainval", "test"}):
+        raise ManifestError("Stanford protocols are restricted to official dog MAT memberships")
+    if protocol != STRICT and (datasets["dog"]["expected_counts"] != STANFORD_COUNTS or
+                                len(class_names.get("dog", [])) != STANFORD_BREEDS):
+        raise ManifestError("Stanford protocol requires full official counts and breed mapping")
+    if draft:
+        if manifest.get("approval_state") != "draft" or checkpoint_hashes is not None:
+            raise ManifestError("Draft inspection requires an explicitly draft manifest and cannot authorize checkpoints")
+    elif manifest.get("approval_state", "approved") != "approved":
+        raise ManifestError("Draft manifest cannot authorize evaluation; owner confirmation is required")
     for species, metadata in datasets.items():
         for field in ("dataset_id", "dataset_version", "membership_authority"):
+            if draft and field == "membership_authority" and metadata.get(field) == "":
+                continue
             if not isinstance(metadata.get(field), str) or not metadata[field].strip() or \
                     ("<" in metadata[field] and ">" in metadata[field]):
                 raise ManifestError(f"Missing provenance field: {species}.{field}")
@@ -221,7 +245,7 @@ def validate_manifest(path, class_names, checkpoint_hashes=None):
                 raise ManifestError(f"Changed provenance artifact: {source.get('path')}")
     seen_ids, seen_paths, seen_bytes, seen_pixels, groups = {}, {}, {}, {}, {}
     counts = {s: Counter() for s in datasets}
-    tests = []
+    inspected = []
     for row in rows:
         species, breed, split = row.get("species"), row.get("breed"), row.get("split")
         if species not in datasets or species not in class_names or breed not in class_names[species]:
@@ -238,7 +262,8 @@ def validate_manifest(path, class_names, checkpoint_hashes=None):
         for seen, key, name in ((seen_ids, image_id, "image ID"), (seen_paths, str(image_path), "path"),
                                 (seen_bytes, digest, "content"), (seen_pixels, pixels, "decoded pixels")):
             if key in seen:
-                raise ManifestError(f"Duplicate {name} / split overlap: {seen[key]} and {image_id}")
+                if protocol == STRICT or name in ("image ID", "path"):
+                    raise ManifestError(f"Duplicate {name} / split overlap: {seen[key]} and {image_id}")
             seen[key] = image_id
         group = row.get("group_id")
         if group:
@@ -246,8 +271,7 @@ def validate_manifest(path, class_names, checkpoint_hashes=None):
                 raise ManifestError(f"Source group leaks across splits: {group}")
             groups[group] = split
         counts[species][split] += 1
-        if split == "test":
-            tests.append(dict(row, resolved_path=str(image_path), pixel_sha256=pixels, shape=shape))
+        inspected.append(dict(row, resolved_path=str(image_path), pixel_sha256=pixels, shape=shape))
     for species, actual in counts.items():
         if dict(actual) != datasets[species]["expected_counts"]:
             raise ManifestError(f"Membership count mismatch for {species}: {dict(actual)}")
@@ -258,10 +282,14 @@ def validate_manifest(path, class_names, checkpoint_hashes=None):
                 raise ManifestError("Provenance artifact changed during preflight")
     if file_sha256(path) != manifest_digest:
         raise ManifestError("Manifest changed during preflight")
-    audit = {"status": "verified", "manifest_path": str(Path(path).resolve()),
+    tests, protocol_audit = derive_protocol(inspected, protocol)
+    if not tests:
+        raise ManifestError("Protocol leaves no eligible test images")
+    audit = {"status": "draft_not_approved" if draft else "verified", "manifest_path": str(Path(path).resolve()),
              "manifest_sha256": manifest_digest, "datasets": datasets,
              "counts": {k: dict(v) for k, v in counts.items()}, "total_images_checked": len(rows),
-             "test_images": len(tests), "byte_duplicates": 0, "pixel_duplicates": 0,
+             "test_images": len(tests), "byte_duplicates": len(rows) - len(seen_bytes),
+             "pixel_duplicates": len(rows) - len(seen_pixels), "protocol_audit": protocol_audit,
              "limitations": ["Authority and checkpoint training coverage are owner attestations.",
                              "Near-duplicate / upstream pretraining independence is not proven."]}
     return sorted(tests, key=lambda r: r["image_id"]), audit

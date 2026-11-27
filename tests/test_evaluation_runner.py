@@ -158,10 +158,13 @@ def test_compact_records_do_not_retain_detection_audits():
     assert compact["detection_count"] == 300
 
 
-def test_dog_only_prepare_and_run_without_cat_data(configured_runner, monkeypatch):
+@pytest.mark.parametrize("protocol", ["strict", "stanford-official-v1", "stanford-content-disjoint-v1"])
+def test_dog_only_prepare_and_run_without_cat_data(configured_runner, monkeypatch, protocol):
     from scipy.io import savemat
     import scripts.prepare_breed_evaluation_manifest as preparation
     from src.evaluation.dataset_manifest import import_stanford_dogs, validate_manifest
+    monkeypatch.setattr("src.evaluation.dataset_manifest.STANFORD_COUNTS", {"trainval":3,"test":3})
+    monkeypatch.setattr("src.evaluation.dataset_manifest.STANFORD_BREEDS", 3)
     args, _ = configured_runner
     root = args.manifest.parent / "dogs"
     root.mkdir()
@@ -185,7 +188,7 @@ def test_dog_only_prepare_and_run_without_cat_data(configured_runner, monkeypatc
     monkeypatch.setattr("sys.argv", ["prepare", "--dog-root", str(root), "--dog-train-list", str(root / "train.mat"),
         "--dog-test-list", str(root / "test.mat"), "--dog-provenance", str(provenance),
         "--dog-classes", str(args.dog_classes), "--cat-classes", str(root / "absent-cat-classes.json"),
-        "--output", str(args.manifest)])
+        "--protocol", protocol, "--output", str(args.manifest)])
     preparation.main()
     # Delete the cat fixture memberships/images: the dog run cannot use them.
     for split in ("train", "validation", "test"):
@@ -196,6 +199,9 @@ def test_dog_only_prepare_and_run_without_cat_data(configured_runner, monkeypatc
     assert set(audit["datasets"]) == {"dog"} and audit["test_images"] == 3
     metrics = json.loads((output / "metrics.json").read_text())
     assert all(r["n"] == (0 if r["scope"] == "cat" else 3) for r in metrics["summary"])
+    assert metrics["protocol"] == protocol
+    if protocol == "stanford-official-v1":
+        assert "NOT leakage-free" in metrics["protocol_warning"]
     document = json.loads(args.manifest.read_text())
     document["images"][0]["split"], document["images"][3]["split"] = "test", "trainval"
     args.manifest.write_text(json.dumps(document))
@@ -236,3 +242,58 @@ def test_failed_smoke_warmup_does_not_export_fabricated_truth(configured_runner,
     assert row["phase"] == "image_warmup"
     assert "true_breed" not in row and "top1_correct" not in row
     assert json.loads((output / "status.json").read_text())["status"] == "failed"
+
+
+def test_pilot_outputs_marked_and_identical_selection_for_all_arms(configured_runner):
+    args, _ = configured_runner
+    args.pilot = True
+    output = runner.run(args)
+    selection = json.loads((output/"selection.json").read_text())
+    assert selection["mode"] == "pilot" and selection["selected_ids"] == ["test"]
+    assert selection["pilot_seed"] == 42
+    assert json.loads((output/"status.json").read_text())["status"] == "pilot_complete"
+    assert json.loads((output/"metrics.json").read_text())["status"] == "pilot_complete"
+    for line in (output/"predictions.jsonl").read_text().splitlines():
+        row = json.loads(line)
+        assert row["mode"] == "pilot" and row["image_id"] == "test"
+        assert row["selected_fingerprint"] == selection["selected_fingerprint"]
+    for file in ("summary.csv", "per_breed.csv", "confusion_counts.csv", "paired_comparisons.csv"):
+        with (output/file).open() as stream:
+            assert all(row["mode"] == "pilot" for row in csv.DictReader(stream))
+    args.run_id = "synthetic-pilot-repeat"
+    args.expected_selection_fingerprint = selection["selected_fingerprint"]
+    second = runner.run(args)
+    assert json.loads((second/"selection.json").read_text()) == selection
+
+
+def test_pilot_validates_training_images_before_selection(configured_runner, monkeypatch):
+    args, _ = configured_runner
+    args.pilot = True
+    (args.manifest.parent/"train.png").write_bytes(b"bad training image")
+    def forbidden(*args):
+        raise AssertionError("Pilot selection happened before complete validation")
+    monkeypatch.setattr(runner,"select_pilot",forbidden)
+    with pytest.raises(ValueError,match="Undecodable"):
+        runner.run(args)
+
+
+def test_selection_mismatch_rejected_before_model_loading(configured_runner, monkeypatch):
+    args, _ = configured_runner
+    args.expected_selection_fingerprint = "0"*64
+    def forbidden(*args):
+        raise AssertionError("Model loaded despite selection mismatch")
+    monkeypatch.setattr(runner,"ResNetBreedClassifier",forbidden)
+    with pytest.raises(ValueError,match="selection fingerprint"):
+        runner.run(args)
+
+
+def test_eligible_pool_mismatch_rejected_before_pilot_or_model_loading(configured_runner, monkeypatch):
+    args, _ = configured_runner
+    args.pilot = True
+    args.expected_eligible_fingerprint = "0"*64
+    def forbidden(*args):
+        raise AssertionError("Must validate full eligible pool before selection/model loading")
+    monkeypatch.setattr(runner,"select_pilot",forbidden)
+    monkeypatch.setattr(runner,"ResNetBreedClassifier",forbidden)
+    with pytest.raises(ValueError,match="expected eligible fingerprint"):
+        runner.run(args)

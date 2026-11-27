@@ -25,6 +25,7 @@ from src.evaluation.dataset_manifest import validate_manifest, write_json_new
 from src.evaluation.end_to_end import ARMS, predict_arm, synchronize, warmup
 from src.evaluation.metrics import paired_bootstrap, summarize, validate_pairs
 from src.evaluation.reporting import set_status, write_results
+from src.evaluation.protocols import select_pilot, fingerprint, STRICT
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +66,10 @@ def parser():
     result.add_argument("--warmup", type=int, default=3)
     result.add_argument("--bootstrap-resamples", type=int, default=2000)
     result.add_argument("--seed", type=int, default=42)
+    result.add_argument("--pilot", action="store_true", help="After complete validation, evaluate up to two eligible images per breed")
+    result.add_argument("--pilot-seed", type=int, default=42)
+    result.add_argument("--expected-selection-fingerprint", help="Require this exact image/label/content selection, e.g. for improved checkpoints")
+    result.add_argument("--expected-eligible-fingerprint", help="Require the same complete eligible pool, including images outside a pilot")
     return result
 
 
@@ -110,9 +115,12 @@ def run(args):
         raise ValueError("Invalid detector settings")
     if args.warmup < 1 or args.bootstrap_resamples < 1 or args.seed < 0:
         raise ValueError("Warmup/resamples must be positive and seed nonnegative")
+    if args.pilot_seed < 0 or (args.smoke and (args.pilot or args.expected_selection_fingerprint or args.expected_eligible_fingerprint)):
+        raise ValueError("Pilot/selection checks require a manifest and a nonnegative pilot seed")
+    mode = "unscored_smoke" if args.smoke else "pilot" if args.pilot else "held_out_evaluation"
     output = args.output_root / args.run_id
     output.mkdir(parents=True, exist_ok=False)
-    set_status(output, "running", mode="smoke" if args.smoke else "held_out_evaluation")
+    set_status(output, "running", mode=mode)
     try:
         random.seed(args.seed)
         np.random.seed(args.seed)
@@ -135,6 +143,26 @@ def run(args):
                 raise ValueError("Manifest changed after preflight")
             with (output / "dataset_manifest.json").open("xb") as snapshot:
                 snapshot.write(manifest_bytes)
+            eligible_count = len(records)
+            if args.expected_eligible_fingerprint and args.expected_eligible_fingerprint != audit["protocol_audit"]["eligible_fingerprint"]:
+                raise ValueError("Complete eligible pool differs from expected eligible fingerprint")
+            if args.pilot:
+                records = select_pilot(records, args.pilot_seed)
+            selection = {"mode": mode, "protocol": audit["protocol_audit"]["protocol"],
+                         "eligible_count": eligible_count, "selected_count": len(records),
+                         "eligible_fingerprint": audit["protocol_audit"]["eligible_fingerprint"],
+                         "selected_fingerprint": fingerprint(records),
+                         "selected_ids": [r["image_id"] for r in records],
+                         "pilot_seed": args.pilot_seed if args.pilot else None,
+                         "method": "seeded SHA256 rank; up to two per species/breed" if args.pilot else "all eligible images"}
+            if args.expected_selection_fingerprint and args.expected_selection_fingerprint != selection["selected_fingerprint"]:
+                raise ValueError("Selected images/content differ from expected selection fingerprint")
+            write_json_new(output / "selection.json", selection)
+        protocol = audit.get("protocol_audit", {}).get("protocol", STRICT)
+        context = {"mode": mode, "protocol": protocol,
+                   "protocol_warning": audit.get("protocol_audit", {}).get("warning", "Unscored smoke"),
+                   "selected_fingerprint": None if args.smoke else selection["selected_fingerprint"]}
+        audit.update(mode=mode)
         write_json_new(output / "dataset_provenance_audit.json", audit)
         synchronize(device)
         start = time.perf_counter()
@@ -158,7 +186,7 @@ def run(args):
         start = time.perf_counter()
         warmup(pipeline, classifiers, names, device, args.warmup)
         warmup_ms = (time.perf_counter() - start) * 1000
-        config = {"mode": "unscored_smoke" if args.smoke else "held_out_evaluation",
+        config = {**context,
             "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
             "arms": ARMS, "models": {s: c.metadata for s, c in classifiers.items()},
             "detector": {"checkpoint": str(args.detector_checkpoint.resolve()),
@@ -194,12 +222,13 @@ def run(args):
                     if warm["execution_errors"]:
                         if args.smoke:
                             remove_smoke_truth(warm)
-                        stream.write(json.dumps(dict(warm, phase="image_warmup"), allow_nan=False) + "\n")
+                        stream.write(json.dumps(dict(warm, phase="image_warmup", **context), allow_nan=False) + "\n")
                         stream.flush()
                         raise RuntimeError(f"Execution errors during image warmup: {warm['execution_errors']}")
                 for arm in order:
                     row = predict_arm(arm, image, record, pipeline, classifiers, names, device)
                     row.update(input_sha256=record["sha256"], input_path=record["resolved_path"])
+                    row.update(context)
                     current.append(row)
                     row["image_warmup_total_ms"] = image_warmup_ms
                     if args.smoke:
@@ -226,21 +255,22 @@ def run(args):
                 raise RuntimeError("Evaluation did not cover the entire verified test manifest")
             metrics = summarize(rows, names)
             comparisons = paired_bootstrap(rows, args.bootstrap_resamples, args.seed)
-            write_results(output, metrics, comparisons)
-            set_status(output, "complete", evaluated_images=len(records), prediction_rows=len(rows))
+            write_results(output, metrics, comparisons, context=context)
+            set_status(output, "pilot_complete" if args.pilot else "complete", **context,
+                       evaluated_images=len(records), prediction_rows=len(rows))
         print(f"Results: {output}")
         return output
     except BaseException as exc:
         # Consumers must require status=complete, even if report generation failed late.
         if not (output / "dataset_provenance_audit.json").exists():
             write_json_new(output / "dataset_provenance_audit.json", {
-                "status": "failed", "reason": str(exc), "held_out_verified": False})
+                "status": "failed", "mode": mode, "reason": str(exc), "held_out_verified": False})
         if not (output / "run_config.json").exists():
             write_json_new(output / "run_config.json", {
-                "status": "failed_before_inference", "arguments": {
+                "status": "failed_before_inference", "mode": mode, "arguments": {
                     k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 "error": str(exc)})
-        set_status(output, "failed", error_type=type(exc).__name__, error=str(exc),
+        set_status(output, "failed", mode=mode, error_type=type(exc).__name__, error=str(exc),
                    instruction="Incomplete/invalid run. Do not use any artifacts as successful experiment metrics.")
         raise
 

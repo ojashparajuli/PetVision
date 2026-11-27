@@ -15,15 +15,19 @@ def write_csv_new(path, rows):
             writer.writerows(rows)
 
 
-def write_results(output, metrics, comparisons):
+def write_results(output, metrics, comparisons, *, context=None):
     output = Path(output)
+    context = context or {}
+    metrics = {k: [dict(row, **context) for row in values] for k, values in metrics.items()}
+    comparisons = [dict(row, **context) for row in comparisons]
     write_csv_new(output / "summary.csv", metrics["summary"])
     write_csv_new(output / "per_breed.csv", metrics["per_breed"])
     write_csv_new(output / "confusion_counts.csv", metrics["confusion_counts"])
     write_csv_new(output / "paired_comparisons.csv", comparisons)
     comparison_plots(output, metrics["summary"], comparisons)
     write_json_new(output / "metrics.json", dict(metrics, paired_comparisons=comparisons,
-                   status="complete", metric_units="fractions, latency in milliseconds"))
+                   **context, status="pilot_complete" if context.get("mode") == "pilot" else "complete",
+                   metric_units="fractions, latency in milliseconds"))
 
 
 def comparison_plots(output, summaries, comparisons):
@@ -53,7 +57,10 @@ def comparison_plots(output, summaries, comparisons):
         axes[2].legend()
         for ax in axes:
             ax.set_xticks(x, labels, rotation=18, ha="right")
-        fig.suptitle(f"PetVision — {scope}, n={rows[0]['n']} (A has known species)")
+        prefix = "PILOT — " if rows[0].get("mode") == "pilot" else ""
+        protocol = rows[0].get("protocol", "strict")
+        caveat = " — NOT leakage-free" if protocol == "stanford-official-v1" else ""
+        fig.suptitle(f"{prefix}{protocol}{caveat}\n{scope}, n={rows[0]['n']} (A has known species)")
         fig.tight_layout()
         fig.savefig(Path(output) / f"comparison_{scope}.png", dpi=180)
         plt.close(fig)
@@ -64,8 +71,11 @@ def comparison_plots(output, summaries, comparisons):
         ax.plot(delta, i, "o", color="tab:blue")
     ax.set_yticks(range(len(comparisons)), [f"{r['scope']} {r['other']}−{r['base']} {r['metric']}" for r in comparisons])
     ax.axvline(0, color="gray", linestyle="--")
+    prefix = "PILOT — " if comparisons and comparisons[0].get("mode") == "pilot" else ""
+    protocol = comparisons[0].get("protocol", "strict") if comparisons else "strict"
+    caveat = " — NOT leakage-free" if protocol == "stanford-official-v1" else ""
     ax.set(xlabel="Accuracy difference (fraction), paired bootstrap 95% CI",
-           title="Paired comparisons on identical images")
+           title=f"{prefix}{protocol}{caveat}\nPaired comparisons on identical images")
     fig.tight_layout()
     fig.savefig(Path(output) / "paired_accuracy_deltas.png", dpi=180)
     plt.close(fig)

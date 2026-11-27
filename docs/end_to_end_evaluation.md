@@ -88,7 +88,8 @@ successful aggregate metrics. It never drops failed images and reports accuracy
 on the survivors.
 
 `status.json` is the authoritative completion marker. Consumers must require
-`status == "complete"` before using results. Interrupted runs can remain
+`status == "complete"` before using full-run results. Pilots use
+`status == "pilot_complete"` and must never be presented as full benchmarks. Interrupted runs can remain
 `running`; failed preflight/inference/reporting runs are `failed`. Partial
 artifacts from a failed reporting stage must not be treated as a completed run.
 
@@ -177,8 +178,9 @@ No dataset is downloaded by either evaluation command. Both preparation and
 evaluation validate **every supplied train/validation/test image**: existence,
 root containment, label/species, SHA-256, decodability, minimum dimensions,
 unique IDs/paths, duplicate byte content and identical decoded pixels. Duplicate
-images are rejected within and across splits; no automatic deduplication changes
-the official test membership. Optional globally unique `group_id` values reject
+images are rejected within and across splits by the default `strict` protocol.
+The explicitly named Stanford protocols below apply audited rules instead;
+they never rewrite original membership or images. Optional globally unique `group_id` values reject
 known source groups spanning splits. Near-duplicates require an additional
 source/human audit; their absence cannot be established by exact hashes.
 
@@ -266,7 +268,8 @@ Preparation records hashes of these provenance files, CSVs and `.mat` files.
 Revalidation also reconciles every prepared membership with those sources,
 including CSV content hashes/group IDs and Stanford filename/label pairs.
 Checkpoint allowlists and provenance descriptions must match the original
-owner metadata. Editing only the prepared JSON cannot authorize a new model
+owner metadata, including optional confirmation quotes and historical metrics.
+Editing only the prepared JSON cannot authorize a new model
 or swap test and training memberships. These are consistency checks against
 owner-supplied evidence, not authentication of the owner or proof of training
 history. Older prepared manifests lacking source roles must be regenerated.
@@ -274,6 +277,92 @@ Keep those source artifacts available at their recorded paths for revalidation.
 It stores absolute dataset roots; prepare a new manifest when relocating data.
 Different machines should compare image IDs and content hashes as well as the
 manifest hash (the latter also includes local root paths).
+
+## Stanford Dogs evaluation protocols
+
+`--protocol` is a preparation option stored in the manifest, not a runner flag
+that bypasses validation. Omitting it retains `strict`, including rejection of
+all duplicate content. Unknown protocols fail. Named Stanford protocols require
+a dog-only manifest backed by the original MAT files; they cannot relax cat
+validation or be applied to mixed datasets. Continue to use strict manifests
+for cats; combining separately declared species protocols is not implemented.
+
+| Protocol | Eligible test images | Interpretation |
+|---|---|---|
+| `stanford-official-v1` | Every official test image | Official benchmark with known content overlap; **NOT leakage-free** |
+| `stanford-content-disjoint-v1` | Deterministically derived eligible images | Primary rigorous protocol for exact-content independence from the training/validation pool |
+
+Every run revalidates **all original training and test files**, hashes, labels,
+counts and authoritative source memberships before deriving eligibility.
+Identity/path collisions and missing/corrupted images remain errors in both
+protocols. Owner/checkpoint provenance is still required. The exception is
+limited to content duplication under the declared Stanford protocol; there is
+no generic `ignore-leakage` option.
+
+Images are grouped into connected components when either their file SHA-256 or
+decoded-pixel SHA-256 matches. Components may contain more than two images.
+For the content-disjoint protocol:
+
+1. Exclude every test image in a component containing any training/validation image.
+2. Exclude every test image in a component with conflicting **test** breed labels.
+3. Otherwise retain the lexicographically smallest test `image_id` in each component.
+4. Never change labels, training files, original MAT membership, or original audits.
+
+An image can have multiple exclusion reasons. `excluded_unique_images` counts
+unique excluded records, **not pairs or summed reason counts**. The audit records
+every test decision, image ID/path, label, file/pixel hashes, content group ID,
+representative and reasons. Duplicate-group members include training evidence.
+Official mode reports the same known issues while retaining all test records.
+Original rows remain in both manifests; exclusions are derived and rechecked.
+
+The local official archive audit produced **8,523 eligible images across all 120
+breeds**, excluding **57 unique test images**: 37 overlapping the training pool,
+16 in eight conflicting-label test groups, and four redundant copies from four
+same-label groups. These reason counts happen to be disjoint for this archive;
+the implementation also handles overlapping reasons and larger groups. Official
+mode retains 8,580 images. These are dataset counts, not model performance.
+
+Preparation writes `.audit.json`, `.exclusions.csv` (all test decisions, including
+retained rows), and `.per_breed.csv` alongside each manifest. The run provenance
+audit includes the same protocol audit. Output tables, prediction rows, config,
+metrics and plots identify the protocol; official reports state NOT leakage-free.
+
+`--draft` permits data inspection with an empty owner-confirmation field and
+marks the manifest `approval_state: draft`. It does **not** bypass content rules
+or source validation. Drafts are rejected by the evaluator before model loading.
+To approve later, create a separate owner-confirmed provenance file and prepare
+a new manifest without `--draft`; do not edit the original audit or draft files.
+
+### Reproducible pilots and checkpoint comparisons
+
+`--pilot --pilot-seed 42` first validates the complete approved manifest, then
+selects up to two eligible images per species/breed by a seeded SHA-256 ranking
+of image IDs. This is a subset of existing test membership, never a new split.
+It is independent of input ordering, checkpoint weights and Python RNG versions.
+All three arms share the resulting selected records. Breeds with one eligible
+image contribute one; breeds with no eligible images contribute none.
+
+`selection.json` records the protocol, full eligible count/fingerprint, selected
+IDs, selected fingerprint, seed and method. The fingerprint binds sorted IDs,
+species-qualified labels and both content hashes, excluding machine paths and
+checkpoint identity. For future models, use the same protocol/seed and pass
+`--expected-selection-fingerprint` from the baseline run to reject changes before
+loading models. Also pass `--expected-eligible-fingerprint` using the baseline's
+`eligible_fingerprint`: a pilot's selected fingerprint alone cannot detect
+changes to unselected eligible images. Keep the same declared protocol. New
+checkpoints still need owner-confirmed split provenance.
+
+Pilot predictions, CSV rows, metrics, plots, status and config are marked as
+pilots. The full input-manifest snapshot remains unchanged for audit purposes.
+Pilots test execution and timing; small per-breed samples and their bootstrap
+intervals are not full-benchmark performance. Do not use pilot test labels to tune
+models, detector thresholds or the adaptive policy.
+
+Content-disjoint means exact byte/pixel independence within supplied files.
+It does not prove absence of near-duplicates, pretraining overlap or historical
+test-driven model selection. Training duplicates stay documented. Official
+duplicate images also violate simple image-bootstrap independence assumptions;
+its intervals should be interpreted with that limitation.
 
 ## Commands
 
@@ -307,7 +396,51 @@ detection must route to the predicted-species classifier.
 ### Dog-only commands (no cat images or manifests needed)
 
 First supply all 20,580 original dog images, both official MAT lists, and the
-completed owner-confirmed `dog_provenance.json` described above. From Git Bash:
+completed owner-confirmed `dog_provenance.approved.json` described above. The
+original `dog_provenance.json` remains an unconfirmed draft. From Git Bash:
+
+```bash
+./.venv/Scripts/python.exe -m scripts.prepare_breed_evaluation_manifest \
+  --dog-root data/stanford_dogs/Images \
+  --dog-train-list data/stanford_dogs/train_list.mat \
+  --dog-test-list data/stanford_dogs/test_list.mat \
+  --dog-provenance data/breed_provenance/dog_provenance.approved.json \
+  --protocol stanford-content-disjoint-v1 \
+  --output data/breed_provenance/dogs_content_disjoint.approved.json
+
+./.venv/Scripts/python.exe -m scripts.evaluate_end_to_end \
+  --manifest data/breed_provenance/dogs_content_disjoint.approved.json \
+  --pilot --pilot-seed 42 \
+  --run-id dogs-content-disjoint-pilot-v1 --device cuda:0 \
+  --warmup 3 --bootstrap-resamples 2000 --seed 42
+```
+
+Preparation verifies all 12,000 training/validation and 8,580 test images.
+The pilot scores up to two eligible images per breed. Cat summaries are empty; combined
+metrics cover dogs only. Both current classifier bundles and YOLO must remain
+available. Choose a new output manifest/run ID if either already exists.
+
+To prepare the **official benchmark**, repeat the preparation command with
+`--protocol stanford-official-v1` and a distinct output such as
+`data/breed_provenance/dogs_official.approved.json`. Exact preparation and pilot commands:
+
+```bash
+./.venv/Scripts/python.exe -m scripts.prepare_breed_evaluation_manifest \
+  --dog-root data/stanford_dogs/Images \
+  --dog-train-list data/stanford_dogs/train_list.mat \
+  --dog-test-list data/stanford_dogs/test_list.mat \
+  --dog-provenance data/breed_provenance/dog_provenance.approved.json \
+  --protocol stanford-official-v1 \
+  --output data/breed_provenance/dogs_official.approved.json
+
+./.venv/Scripts/python.exe -m scripts.evaluate_end_to_end \
+  --manifest data/breed_provenance/dogs_official.approved.json \
+  --pilot --pilot-seed 42 \
+  --run-id dogs-official-pilot-v1 --device cuda:0 \
+  --warmup 3 --bootstrap-resamples 2000 --seed 42
+```
+
+For a draft data-only derivation before owner confirmation:
 
 ```bash
 ./.venv/Scripts/python.exe -m scripts.prepare_breed_evaluation_manifest \
@@ -315,18 +448,15 @@ completed owner-confirmed `dog_provenance.json` described above. From Git Bash:
   --dog-train-list data/stanford_dogs/train_list.mat \
   --dog-test-list data/stanford_dogs/test_list.mat \
   --dog-provenance data/breed_provenance/dog_provenance.json \
-  --output data/breed_provenance/dogs_verified_manifest.json
-
-./.venv/Scripts/python.exe -m scripts.evaluate_end_to_end \
-  --manifest data/breed_provenance/dogs_verified_manifest.json \
-  --run-id dogs-baseline-heldout-v1 --device cuda:0 \
-  --warmup 3 --bootstrap-resamples 2000 --seed 42
+  --protocol stanford-content-disjoint-v1 --draft \
+  --output data/breed_provenance/dogs_content_disjoint.draft.json
 ```
 
-Preparation verifies all 12,000 training/validation and 8,580 test images.
-Evaluation scores only the 8,580 test images. Cat summaries are empty; combined
-metrics cover dogs only. Both current classifier bundles and YOLO must remain
-available. Choose a new output manifest/run ID if either already exists.
+Only after approving the pilot and protocol should a full run omit `--pilot`
+and use a fresh run ID. For future checkpoint comparisons, append
+`--expected-selection-fingerprint '<selected_fingerprint from baseline selection.json>'`
+to the matching pilot/full command along with the new model paths and approved
+manifest. Keep the same pilot seed and protocol.
 
 For future checkpoints, obtain new provenance confirming unchanged held-out
 membership, add their hashes to the provenance attestation, and prepare a new
@@ -363,7 +493,8 @@ under `runs/`; custom output locations are not automatically ignored by Git.
 
 | Artifact | Contents |
 |---|---|
-| `status.json` | Authoritative running/failed/complete/smoke_complete state |
+| `status.json` | Authoritative running/failed/complete/pilot_complete/smoke_complete state |
+| `selection.json` | Protocol, eligible/selected fingerprints, selected IDs, pilot seed and method |
 | `predictions.jsonl` | One row per image/arm, all detections, selected index, scores, failures, timings, input hashes |
 | `metrics.json` | All aggregate/per-breed/confusion metrics and paired comparisons |
 | `summary.csv` | A/B/C × dog/cat/combined metrics |

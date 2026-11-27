@@ -61,6 +61,30 @@ def test_verified_manifest_returns_only_exact_test_membership(manifest):
     assert audit["manifest_sha256"] == file_sha256(path)
 
 
+@pytest.mark.parametrize("protocol", ["stanford-official-v1", "stanford-content-disjoint-v1"])
+def test_stanford_exception_cannot_be_applied_to_cat_manifest(manifest, protocol):
+    path, document, _ = manifest
+    document["protocol"] = protocol
+    save(document, path)
+    with pytest.raises(ManifestError, match="restricted to official dog"):
+        validate_manifest(path, NAMES)
+
+
+def test_owner_confirmation_cannot_be_changed_in_prepared_manifest(manifest):
+    from pathlib import Path
+    path, document, _ = manifest
+    metadata = document["datasets"]["cat"]
+    source = Path(metadata["source_roles"]["metadata"])
+    original = json.loads(source.read_text())
+    original["owner_confirmation"] = {"verbatim":"Original synthetic owner statement"}
+    source.write_text(json.dumps(original))
+    metadata["source_artifacts"][0]["sha256"] = file_sha256(source)
+    metadata["owner_confirmation"] = {"verbatim":"Changed statement"}
+    save(document,path)
+    with pytest.raises(ManifestError,match="owner_confirmation"):
+        validate_manifest(path,NAMES)
+
+
 @pytest.mark.parametrize("field,value", [("species", "dog"), ("breed", "Unknown"),
     ("split", "unknown"), ("sha256", "b" * 64), ("path", "missing.png"),
     ("path", "../outside.png"), ("image_id", "")])
