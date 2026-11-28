@@ -86,7 +86,8 @@ class PetVisionPipeline:
 
     def __init__(self, *, detector=None, enhancer=None, classifiers=None,
                  detector_model_path=None, detection_confidence=0.25,
-                 adaptive_enhancement=True):
+                 adaptive_enhancement=True, detector_device=None,
+                 classifier_device=None, classifier_model_paths=None):
         if not isinstance(adaptive_enhancement, bool):
             raise ValueError("adaptive_enhancement must be a bool")
         if not isinstance(detection_confidence, (int, float)) or \
@@ -100,19 +101,38 @@ class PetVisionPipeline:
             if not model_path.is_file():
                 raise ModelLoadError(f"YOLO checkpoint is missing: {model_path}")
             try:
-                detector = YOLODetector(model_path, confidence=detection_confidence)
+                detector_kwargs = {"confidence": detection_confidence}
+                if detector_device is not None:
+                    detector_kwargs["device"] = detector_device
+                detector = YOLODetector(model_path, **detector_kwargs)
             except Exception as exc:
                 raise ModelLoadError(f"Could not load YOLO checkpoint: {model_path}") from exc
 
         self.detector = detector
         self.enhancer = enhancer if enhancer is not None else AdaptiveEnhancer()
         self.adaptive_enhancement = adaptive_enhancement
+        self.classifier_device = classifier_device
+        self.classifier_model_paths = dict(classifier_model_paths or {})
         self._classifiers = dict(classifiers) if classifiers is not None else {}
 
     def _classifier_for(self, species):
         if species not in self._classifiers:
+            model_dir = Path(self.classifier_model_paths.get(
+                species, PROJECT_ROOT / "models" / CLASSIFIER_MODULES[species][2]))
+            if self.classifier_device is not None:
+                try:
+                    from src.breed_classifier import ResNetBreedClassifier
+                    self._classifiers[species] = ResNetBreedClassifier(
+                        model_dir / "best_model.pth",
+                        model_dir / "class_names.json",
+                        model_dir / "model_config.json",
+                        device=self.classifier_device,
+                    )
+                    return self._classifiers[species]
+                except Exception as exc:
+                    raise ModelLoadError(
+                        f"Could not load {species} classifier from {model_dir}") from exc
             module_name, function_name, folder = CLASSIFIER_MODULES[species]
-            model_dir = PROJECT_ROOT / "models" / folder
             for name in ("best_model.pth", "class_names.json", "model_config.json"):
                 path = model_dir / name
                 if not path.is_file():

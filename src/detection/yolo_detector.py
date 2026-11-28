@@ -2,14 +2,20 @@ from pathlib import Path
 
 import cv2
 import torch
-from ultralytics import YOLO
-from ultralytics.cfg import DEFAULT_CFG_DICT
+try:
+    from ultralytics import YOLO
+    from ultralytics.cfg import DEFAULT_CFG_DICT
+except ImportError:  # Keep pipeline/tests importable in lightweight environments.
+    YOLO = None
+    DEFAULT_CFG_DICT = {}
 
 
 class YOLODetector:
 
     def __init__(self, model_path="models/yolo11n.pt", confidence=0.25, *,
                  device=None, imgsz=640, iou=0.7, max_det=300):
+        if YOLO is None:
+            raise ImportError("ultralytics is required to load the YOLO detector")
         self.model = YOLO(str(model_path))
         self.confidence = confidence
         self.device = device if device is not None else (
