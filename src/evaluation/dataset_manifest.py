@@ -16,7 +16,8 @@ import cv2
 import numpy as np
 
 from src.breed_classifier import file_sha256
-from src.evaluation.protocols import STRICT, PROTOCOLS, derive_protocol
+from src.evaluation.protocols import (STRICT, OFFICIAL, DISJOINT, CAT_DISJOINT,
+                                      PROTOCOLS, MIN_IMAGE_DIMENSION, derive_protocol)
 
 STANFORD_COUNTS = {"trainval": 12000, "test": 8580}
 STANFORD_BREEDS = 120
@@ -55,11 +56,11 @@ def resolve_image(root, relative):
     return path
 
 
-def inspect_image(path):
+def inspect_image(path, *, historical_dimensions=False):
     # The decoder and channel convention match the production pipeline.
     data = Path(path).read_bytes()
     image = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
-    if image is None or min(image.shape[:2]) < 8:
+    if image is None or (not historical_dimensions and min(image.shape[:2]) < MIN_IMAGE_DIMENSION):
         raise ManifestError(f"Undecodable or too-small image: {path}")
     pixels = hashlib.sha256(str(image.shape).encode() + image.tobytes()).hexdigest()
     return hashlib.sha256(data).hexdigest(), pixels, list(image.shape)
@@ -70,8 +71,8 @@ def artifact(path):
     return {"path": str(path), "sha256": file_sha256(path)}
 
 
-def import_cat_splits(root, manifests, metadata_path):
-    """Each authoritative CSV: image_id,path,species,breed,sha256[,group_id]."""
+def import_cat_splits(root, manifests, metadata_path, class_names=None):
+    """Import evaluation CSVs or original runtime filename/label CSVs unchanged."""
     if set(manifests) != {"train", "validation", "test"}:
         raise ManifestError("Cats require authoritative train, validation and test CSVs")
     metadata = read_json(metadata_path)
@@ -80,9 +81,22 @@ def import_cat_splits(root, manifests, metadata_path):
         with Path(path).open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)
             required = {"image_id", "path", "species", "breed", "sha256"}
-            if not required <= set(reader.fieldnames or []):
+            fields = set(reader.fieldnames or [])
+            runtime_format = {"image_id", "filename", "label", "breed", "sha256"} <= fields and not required <= fields
+            if runtime_format and class_names is None:
+                raise ManifestError("Original cat runtime CSVs require the ordered class mapping")
+            if not runtime_format and not required <= fields:
                 raise ManifestError(f"Authoritative CSV lacks {required}: {path}")
             for row in reader:
+                if runtime_format:
+                    try:
+                        label = int(row["label"])
+                        if not 0 <= label < len(class_names) or class_names[label] != row["breed"] or \
+                                PurePosixPath(row["filename"]).parts[0] != row["breed"]:
+                            raise ValueError("label/path mismatch")
+                    except (ValueError, IndexError) as exc:
+                        raise ManifestError("Original cat label/path disagrees with ordered mapping") from exc
+                    row = dict(row, path=row["filename"], species="cat")
                 if row["species"] != "cat":
                     raise ManifestError("Cat split contains a non-cat species")
                 rows.append({key: row[key] for key in required} | {
@@ -166,7 +180,7 @@ def validate_source_membership(species, metadata, rows, names):
     if species == "cat":
         if metadata.get("source_format") != "cat_csv" or original.get("expected_counts") != metadata["expected_counts"]:
             raise ManifestError("Cat source format/counts disagree with authority")
-        _, expected = import_cat_splits(metadata["root"], {k: roles[k] for k in ("train", "validation", "test")}, roles["metadata"])
+        _, expected = import_cat_splits(metadata["root"], {k: roles[k] for k in ("train", "validation", "test")}, roles["metadata"], names)
         fields += ("sha256", "group_id")
     else:
         if metadata.get("source_format") != "stanford_mat":
@@ -208,13 +222,17 @@ def validate_manifest(path, class_names, checkpoint_hashes=None, *, draft=False)
     protocol = manifest.get("protocol", STRICT)
     if protocol not in PROTOCOLS:
         raise ManifestError("Unknown evaluation protocol")
-    if protocol != STRICT and (set(datasets) != {"dog"} or
+    if protocol in (OFFICIAL, DISJOINT) and (set(datasets) != {"dog"} or
             datasets["dog"].get("source_format") != "stanford_mat" or
             set(datasets["dog"].get("expected_counts", {})) != {"trainval", "test"}):
         raise ManifestError("Stanford protocols are restricted to official dog MAT memberships")
-    if protocol != STRICT and (datasets["dog"]["expected_counts"] != STANFORD_COUNTS or
+    if protocol in (OFFICIAL, DISJOINT) and (datasets["dog"]["expected_counts"] != STANFORD_COUNTS or
                                 len(class_names.get("dog", [])) != STANFORD_BREEDS):
         raise ManifestError("Stanford protocol requires full official counts and breed mapping")
+    if protocol == CAT_DISJOINT and (set(datasets) != {"cat"} or
+            datasets["cat"].get("source_format") != "cat_csv" or
+            set(datasets["cat"].get("expected_counts", {})) != {"train", "validation", "test"}):
+        raise ManifestError("Cat protocol is restricted to authoritative cat CSV memberships")
     if draft:
         if manifest.get("approval_state") != "draft" or checkpoint_hashes is not None:
             raise ManifestError("Draft inspection requires an explicitly draft manifest and cannot authorize checkpoints")
@@ -245,7 +263,7 @@ def validate_manifest(path, class_names, checkpoint_hashes=None, *, draft=False)
                 raise ManifestError(f"Changed provenance artifact: {source.get('path')}")
     seen_ids, seen_paths, seen_bytes, seen_pixels, groups = {}, {}, {}, {}, {}
     counts = {s: Counter() for s in datasets}
-    inspected = []
+    inspected, dimension_violations = [], []
     for row in rows:
         species, breed, split = row.get("species"), row.get("breed"), row.get("split")
         if species not in datasets or species not in class_names or breed not in class_names[species]:
@@ -256,7 +274,13 @@ def validate_manifest(path, class_names, checkpoint_hashes=None, *, draft=False)
         if not isinstance(image_id, str) or not image_id.strip():
             raise ManifestError("Missing stable image_id")
         image_path = resolve_image(datasets[species]["root"], row.get("path"))
-        digest, pixels, shape = inspect_image(image_path)
+        # Only the named cat protocol separates decoding from eligibility.
+        # All pixels are hashed; undersized test rows are excluded by derive_protocol.
+        digest, pixels, shape = inspect_image(image_path, historical_dimensions=protocol == CAT_DISJOINT)
+        if min(shape[:2]) < MIN_IMAGE_DIMENSION:
+            dimension_violations.append(dict(image_id=image_id, path=row["path"], species=species,
+                breed=breed, split=split, shape=shape, minimum_dimension=MIN_IMAGE_DIMENSION,
+                role="test_eligibility" if split == "test" else "historical_quality"))
         if not valid_hash(row.get("sha256")) or row["sha256"] != digest:
             raise ManifestError(f"Content hash mismatch: {image_id}")
         for seen, key, name in ((seen_ids, image_id, "image ID"), (seen_paths, str(image_path), "path"),
@@ -290,6 +314,7 @@ def validate_manifest(path, class_names, checkpoint_hashes=None, *, draft=False)
              "counts": {k: dict(v) for k, v in counts.items()}, "total_images_checked": len(rows),
              "test_images": len(tests), "byte_duplicates": len(rows) - len(seen_bytes),
              "pixel_duplicates": len(rows) - len(seen_pixels), "protocol_audit": protocol_audit,
+             "dimension_violations": dimension_violations,
              "limitations": ["Authority and checkpoint training coverage are owner attestations.",
                              "Near-duplicate / upstream pretraining independence is not proven."]}
     return sorted(tests, key=lambda r: r["image_id"]), audit

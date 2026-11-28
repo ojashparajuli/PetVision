@@ -1,4 +1,4 @@
-"""Versioned Stanford content protocols and checkpoint-independent pilot selection."""
+"""Versioned content protocols and checkpoint-independent pilot selection."""
 
 from collections import Counter, defaultdict
 import hashlib
@@ -7,7 +7,9 @@ import json
 STRICT = "strict"
 OFFICIAL = "stanford-official-v1"
 DISJOINT = "stanford-content-disjoint-v1"
-PROTOCOLS = (STRICT, OFFICIAL, DISJOINT)
+CAT_DISJOINT = "cat-content-disjoint-v1"
+PROTOCOLS = (STRICT, OFFICIAL, DISJOINT, CAT_DISJOINT)
+MIN_IMAGE_DIMENSION = 8
 
 
 def fingerprint(rows):
@@ -42,6 +44,8 @@ def content_groups(rows):
 def derive_protocol(rows, protocol):
     if protocol not in PROTOCOLS:
         raise ValueError("Unknown evaluation protocol")
+    if protocol == CAT_DISJOINT and any(r["species"] != "cat" for r in rows):
+        raise ValueError("Cat protocol is restricted to cats")
     eligible, decisions, duplicates = [], [], []
     for group in content_groups(rows):
         tests = [r for r in group if r["split"] == "test"]
@@ -54,16 +58,20 @@ def derive_protocol(rows, protocol):
             duplicates.append({"group_id": group_id, "members": [
                 {k: r[k] for k in ("image_id", "path", "species", "breed", "split", "sha256", "pixel_sha256")}
                 for r in group], "cross_split": bool(train and tests), "conflicting_test_labels": conflicting})
-        representative = tests[0]["image_id"] if tests and not train and not conflicting else None
+        candidates = [r for r in tests if protocol != CAT_DISJOINT or
+                      min(r["shape"][:2]) >= MIN_IMAGE_DIMENSION]
+        representative = candidates[0]["image_id"] if candidates and not train and not conflicting else None
         for row in tests:
             reasons = []
+            if protocol == CAT_DISJOINT and min(row["shape"][:2]) < MIN_IMAGE_DIMENSION:
+                reasons.append("test_dimension_violation")
             if train:
                 reasons.append("content_in_training_pool")
             if conflicting:
                 reasons.append("conflicting_test_labels")
-            if not train and not conflicting and row["image_id"] != representative:
+            if not train and not conflicting and row in candidates and row["image_id"] != representative:
                 reasons.append("same_label_duplicate_nonrepresentative")
-            included = protocol != DISJOINT or not reasons
+            included = protocol not in (DISJOINT, CAT_DISJOINT) or not reasons
             if included:
                 eligible.append(row)
             decisions.append({**{k: row[k] for k in ("image_id", "path", "species", "breed", "sha256", "pixel_sha256")},

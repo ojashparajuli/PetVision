@@ -180,7 +180,8 @@ root containment, label/species, SHA-256, decodability, minimum dimensions,
 unique IDs/paths, duplicate byte content and identical decoded pixels. Duplicate
 images are rejected within and across splits by the default `strict` protocol.
 The explicitly named Stanford protocols below apply audited rules instead;
-they never rewrite original membership or images. Optional globally unique `group_id` values reject
+they never rewrite original membership or images. The named cat protocol below
+separates historical dimension quality from test eligibility. Optional globally unique `group_id` values reject
 known source groups spanning splits. Near-duplicates require an additional
 source/human audit; their absence cannot be established by exact hashes.
 
@@ -284,8 +285,8 @@ manifest hash (the latter also includes local root paths).
 that bypasses validation. Omitting it retains `strict`, including rejection of
 all duplicate content. Unknown protocols fail. Named Stanford protocols require
 a dog-only manifest backed by the original MAT files; they cannot relax cat
-validation or be applied to mixed datasets. Continue to use strict manifests
-for cats; combining separately declared species protocols is not implemented.
+validation or be applied to mixed datasets. Cats can use strict validation or
+the separately declared cat protocol below; combining species protocols is not implemented.
 
 | Protocol | Eligible test images | Interpretation |
 |---|---|---|
@@ -332,6 +333,61 @@ marks the manifest `approval_state: draft`. It does **not** bypass content rules
 or source validation. Drafts are rejected by the evaluator before model loading.
 To approve later, create a separate owner-confirmed provenance file and prepare
 a new manifest without `--draft`; do not edit the original audit or draft files.
+
+## Cat content-disjoint protocol
+
+`cat-content-disjoint-v1` is restricted to cat-only manifests backed by all three
+authoritative CSV splits. It reuses the Stanford content components, deterministic
+representatives, audit records, fingerprints and pilot selection. It cannot be
+applied to dog or mixed manifests. Strict remains the default; Stanford behavior
+and its minimum image dimensions remain unchanged.
+
+Every original row is retained and every decodable image is hashed, including
+historical training/validation images smaller than 8 pixels on either dimension.
+Their dimensions are recorded in `dimension_violations` as `historical_quality`.
+Missing files, undecodable images, hash mismatches, invalid labels and changed
+source memberships still fail validation. Undersized test images are explicitly
+excluded as `test_dimension_violation`; the minimum test dimension remains 8.
+No images are resized, relabeled or removed from the source dataset.
+
+Test content appearing in training **or validation** is excluded. Conflicting-label
+test groups are excluded, and remaining same-label test duplicates retain the
+lexicographically smallest eligible image ID. Historical duplicates remain in the
+audit and source dataset. Exclusion counts refer to unique images, not pairs.
+
+The verified original cat CSVs have 35,069 rows (24,548 train, 5,260 validation,
+5,261 test). One historical training image is 1x1. Two pixel-duplicate groups
+exist: a training-only American Shorthair pair and a train/test Pixiebob pair.
+Content relationships exclude one test image, yielding **5,260 eligible images
+across 42 breeds**; Pixiebob support changes from 16 to 15. These observed counts
+are dataset checks, not hardcoded exclusions or model performance.
+
+The importer also accepts original runtime CSV columns
+`image_id,filename,label,breed,sha256`. It validates the numeric class index and
+breed directory against the ordered classifier mapping, derives `path` and
+`species=cat` in memory, and binds the manifest directly to the original CSVs.
+No intermediate CSV copies or reconstructed random splits are necessary.
+
+Git Bash preparation command (draft only until checkpoint provenance is complete):
+
+```bash
+./.venv/Scripts/python.exe -m scripts.prepare_breed_evaluation_manifest \
+  --cat-root data/cat_breeds_v2/raw/images \
+  --cat-train /c/Users/crisu/Downloads/cat_train_split.csv \
+  --cat-validation /c/Users/crisu/Downloads/cat_val_split.csv \
+  --cat-test /c/Users/crisu/Downloads/cat_test_split.csv \
+  --cat-provenance data/cat_breeds_v2/protocol_v1/cat_provenance.draft.json \
+  --protocol cat-content-disjoint-v1 --draft \
+  --output data/cat_breeds_v2/protocol_v1/cats_content_disjoint.draft.json
+```
+
+Existing output paths are refused. Draft validation may produce an audit-only
+pilot selection of 84 images (two per breed, seed 42); this does not authorize
+inference. The evaluator rejects draft manifests before loading models.
+Ojash's confirmation that the three CSVs were exported directly from the original
+Colab runtime establishes their origin. Checkpoint-specific training/test isolation
+and checkpoint-selection evidence must still be established; do not infer these
+from a validation-history maximum or the filename `best_model.pth`.
 
 ### Reproducible pilots and checkpoint comparisons
 

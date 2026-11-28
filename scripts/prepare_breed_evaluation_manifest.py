@@ -42,7 +42,7 @@ def main():
             metadata, imported = import_stanford_dogs(*fields[:3], names[species], fields[3])
         else:
             metadata, imported = import_cat_splits(fields[0], dict(zip(
-                ("train", "validation", "test"), fields[1:4])), fields[4])
+                ("train", "validation", "test"), fields[1:4])), fields[4], names[species])
         datasets[species] = metadata
         rows.extend(imported)
     if not datasets:

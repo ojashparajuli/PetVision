@@ -277,8 +277,12 @@ def test_pilot_validates_training_images_before_selection(configured_runner, mon
         runner.run(args)
 
 
-def test_selection_mismatch_rejected_before_model_loading(configured_runner, monkeypatch):
+@pytest.mark.parametrize("protocol", ["strict", "cat-content-disjoint-v1"])
+def test_selection_mismatch_rejected_before_model_loading(configured_runner, monkeypatch, protocol):
     args, _ = configured_runner
+    document = json.loads(args.manifest.read_text())
+    document["protocol"] = protocol
+    args.manifest.write_text(json.dumps(document))
     args.expected_selection_fingerprint = "0"*64
     def forbidden(*args):
         raise AssertionError("Model loaded despite selection mismatch")
@@ -287,8 +291,12 @@ def test_selection_mismatch_rejected_before_model_loading(configured_runner, mon
         runner.run(args)
 
 
-def test_eligible_pool_mismatch_rejected_before_pilot_or_model_loading(configured_runner, monkeypatch):
+@pytest.mark.parametrize("protocol", ["strict", "cat-content-disjoint-v1"])
+def test_eligible_pool_mismatch_rejected_before_pilot_or_model_loading(configured_runner, monkeypatch, protocol):
     args, _ = configured_runner
+    document = json.loads(args.manifest.read_text())
+    document["protocol"] = protocol
+    args.manifest.write_text(json.dumps(document))
     args.pilot = True
     args.expected_eligible_fingerprint = "0"*64
     def forbidden(*args):
