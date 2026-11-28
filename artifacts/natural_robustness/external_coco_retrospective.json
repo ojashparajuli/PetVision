@@ -1,0 +1,2123 @@
+{
+  "schema": "natural-robustness-v1",
+  "status": "retrospective_not_held_out",
+  "source": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external",
+  "rows": [
+    {
+      "image_id": "10363",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000010363.jpg",
+      "source_group": "coco2017:10363",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "205ae7efae22b2827a3f2b8942251c3f23af43f63fc6ff9e33def460ae8ec9d7",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            245.51,
+            108.3,
+            471.64,
+            243.98000000000002
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "15497",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000015497.jpg",
+      "source_group": "coco2017:15497",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "41f33537b0532758a7e9f5fd1421cf5db336ed5886a46f457c0100019c90ef25",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            32.36,
+            20.49,
+            484.31,
+            454.11
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "18833",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000018833.jpg",
+      "source_group": "coco2017:18833",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "73892946214a9b8150f6dce4e9a5dcfa8211b7a6cda6fa7716eabf07007ed538",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            186.67,
+            46.91,
+            507.37,
+            370.48
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "23272",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000023272.jpg",
+      "source_group": "coco2017:23272",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "4d9fe242d6a40a70e30915175d9d0dafb60a3f9d0a52d9512faceeb92c126966",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            186.29,
+            73.39,
+            312.1,
+            145.97
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "25560",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000025560.jpg",
+      "source_group": "coco2017:25560",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "f85f75b4319ca610aba9f23885a1a12184fefb88b876f77905797f9f27e4ef54",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            133.45,
+            185.1,
+            510.0,
+            344.40999999999997
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "49810",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000049810.jpg",
+      "source_group": "coco2017:49810",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "aabfc7ee637225137c4afd566ca02205e67981d3d670b702f39f9ea9ddc17b0a",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            113.98,
+            141.33,
+            639.19,
+            424.0
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            0.95,
+            181.03,
+            173.41,
+            419.24
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "63552",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000063552.jpg",
+      "source_group": "coco2017:63552",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "a04d55a29485064a5625e8c2246e0e7e444ac21307a3f2d922b301feab6af916",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            133.72,
+            18.48,
+            563.71,
+            453.72
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            0.0,
+            282.47,
+            604.6,
+            586.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "78420",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000078420.jpg",
+      "source_group": "coco2017:78420",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "c75f7852133fcdd520f4362938c37482b1f89315b492b86b3a31e84dfeedd73a",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            289.65,
+            249.72,
+            639.24,
+            480.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "80949",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000080949.jpg",
+      "source_group": "coco2017:80949",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "56be45be583f6d6f316d673ddab75b31e644c8bef9e2b303691123b7c3a555b8",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            26.37,
+            129.99,
+            625.45,
+            365.47
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "98839",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000098839.jpg",
+      "source_group": "coco2017:98839",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "115c649380bfec7791a0f5de07cdf428e718184ba8df1bd84e7c299a8217637e",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            112.27,
+            113.92,
+            399.65999999999997,
+            474.44
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "107087",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000107087.jpg",
+      "source_group": "coco2017:107087",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "e71faed4524ead19d6c85c8d0b85536e0f00884f337f936ee89b2dd473114d3e",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            49.69,
+            83.53,
+            260.21000000000004,
+            347.53999999999996
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "108244",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000108244.jpg",
+      "source_group": "coco2017:108244",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6b1aecba0920ffb54a471553012ab327691711c5e19a209ff45a3d83c3a1f008",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            182.12,
+            157.18,
+            536.46,
+            352.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "109055",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000109055.jpg",
+      "source_group": "coco2017:109055",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "1d52769ae5c0f8167aab7e80d21ce963d7febe47ed9198a4895532321aca0860",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            128.0,
+            91.56,
+            469.68,
+            445.62
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "116825",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000116825.jpg",
+      "source_group": "coco2017:116825",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "b4f8da89e601a3b373e05fed0485ac6e4f42df3fd8b685f545184c7d57151a83",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            74.43,
+            5.66,
+            393.98,
+            355.96000000000004
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "117908",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000117908.jpg",
+      "source_group": "coco2017:117908",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "f1db26790894986c0172dc85294f7020063a2781fb217762c767ed3cfdfbd143",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            346.84,
+            146.58,
+            500.0,
+            316.56
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "119828",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000119828.jpg",
+      "source_group": "coco2017:119828",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "a352ca855af7d83628d30732fb5268d5ee5a49a8114e563f6d274a3fb40eb344",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            118.55,
+            146.77,
+            438.71000000000004,
+            304.03
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "125850",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000125850.jpg",
+      "source_group": "coco2017:125850",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "86ab1dc282970661f745864e656176fc58ab7b170b9594a212ab5b11b7ea62bc",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            110.32,
+            19.09,
+            579.16,
+            444.45
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "131131",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000131131.jpg",
+      "source_group": "coco2017:131131",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "af5999e01b2470620967f3771e32e8eb917408c3ce9768df13e910c43c9585df",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            79.48,
+            168.26,
+            460.39000000000004,
+            474.84
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "139684",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000139684.jpg",
+      "source_group": "coco2017:139684",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "3a857ccdc04a4ae0173ad326b3b4587deab2dc09e071fee89d7f6b5aced1de9f",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            190.49,
+            236.32,
+            330.85,
+            295.05
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "176857",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000176857.jpg",
+      "source_group": "coco2017:176857",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "1c09ade902462083b11417e71af9def2d139512a141cf20a28f720e99c01e6f6",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            217.33,
+            139.78,
+            263.84000000000003,
+            221.17000000000002
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "290843",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000290843.jpg",
+      "source_group": "coco2017:290843",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "d8aac2f530e22142d070e6de7f627bc35de30ec8904e29a108a9505b5675bc2d",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            22.02,
+            246.37,
+            242.24,
+            502.37
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "320554",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000320554.jpg",
+      "source_group": "coco2017:320554",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "b7bb593624bee301b6e3a530df5f4d616c9281a89b7f8e2a0b5377cb2de95731",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            223.24,
+            195.85,
+            345.58000000000004,
+            294.1
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "329319",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000329319.jpg",
+      "source_group": "coco2017:329319",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "2a2553cbab761abc03d2ca46fd11922f33695918fbd31a5ae301e989d5bed2b9",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            86.54,
+            243.17,
+            390.29,
+            506.13
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "350054",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000350054.jpg",
+      "source_group": "coco2017:350054",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "1d58dc524f88e8303d1929d66d1d7ee7c4e22b9baa1aa0c4db4e161a585ce666",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            226.31,
+            107.85,
+            299.33,
+            232.11
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "357941",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000357941.jpg",
+      "source_group": "coco2017:357941",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "21e96b7f9fbd2f4333ae9f4f470f71863514cef6b3e818cd7922ead7b64e0c6e",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            161.4,
+            135.78,
+            400.70000000000005,
+            212.07
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "387383",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000387383.jpg",
+      "source_group": "coco2017:387383",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "99e6f365d3261bdb80506248760e6d2a5028154b5122f4e1c22b477451999e92",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            69.16,
+            108.39,
+            640.0,
+            473.81
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "399560",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000399560.jpg",
+      "source_group": "coco2017:399560",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "8ffbc1d613e2ccd8ce488dc5950ed43e4aa491631230ec38cc0ddef418f136aa",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            144.54,
+            116.4,
+            604.98,
+            336.3
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "411665",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000411665.jpg",
+      "source_group": "coco2017:411665",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "d36bec42972dc073abb6040d5ae0b7d33d394df83a427d75aa8da58615bf85bc",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            313.13,
+            2.75,
+            639.12,
+            420.57
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            42.03,
+            89.89,
+            322.88,
+            374.55
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "416256",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000416256.jpg",
+      "source_group": "coco2017:416256",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "9b7c5d23d29bd7cc1f31a3148ba0c686e7857c3516315251c3b6bcd1f0ef6b95",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            117.74,
+            86.29,
+            368.55,
+            239.51999999999998
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "435299",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000435299.jpg",
+      "source_group": "coco2017:435299",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "57780d1673f67006727e25f2865ee8af312afab80b187b04643182b7d7706742",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            272.37,
+            32.63,
+            420.36,
+            321.5
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "475732",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000475732.jpg",
+      "source_group": "coco2017:475732",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "92269f338bc9301aa2e39e2e194d984127c75167f41b35ad74d85bd36327a37d",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            2.06,
+            122.84,
+            640.0,
+            480.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "519764",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000519764.jpg",
+      "source_group": "coco2017:519764",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "ff0fa1117da176fd4b9718311d1f9dca44759166fa66cffc4aae2be3636b9f31",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            205.54,
+            118.92,
+            386.9,
+            254.94
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "525247",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000525247.jpg",
+      "source_group": "coco2017:525247",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "047d7c40c64f3c8242cbbfbc4db970b3274e771357c6f9e5a1fe88e19632c427",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            2.76,
+            96.17,
+            384.67,
+            415.5
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "530099",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000530099.jpg",
+      "source_group": "coco2017:530099",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6d95fe59beca2dab024c6dbec9f36562be73db170eb4e921be5de7495d77aa8f",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            161.29,
+            179.03,
+            428.23,
+            299.19
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "533536",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000533536.jpg",
+      "source_group": "coco2017:533536",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "f176c00e553d665be3a1d3966ab6352b3d18d7bb8953c6068d35863ca1c20438",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            89.92,
+            282.1,
+            401.25,
+            480.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "551815",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000551815.jpg",
+      "source_group": "coco2017:551815",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "7ecc10225c3d586130e724d5a94d75c2ef420ed1dd793898b11aff9e6802e6d4",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            256.0,
+            128.0,
+            640.0,
+            352.0
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            20.98,
+            115.84,
+            639.66,
+            480.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "555705",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000555705.jpg",
+      "source_group": "coco2017:555705",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "7b35df43a40ef996f9a088161b08b137bbbad0258ae620ab43b6e0f33b99a793",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            320.74,
+            20.5,
+            640.0,
+            310.12
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            0.0,
+            51.88,
+            331.74,
+            305.09000000000003
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "558073",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000558073.jpg",
+      "source_group": "coco2017:558073",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "0447273f45ba37211b31b75f3cfd5f698ae64a1c8072a85e15f9d9cb898e93fb",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            122.43,
+            111.29,
+            364.78,
+            308.6
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "568690",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000568690.jpg",
+      "source_group": "coco2017:568690",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "e9e298363649c5c6208248fec190f4923e9b7c3b4ed211049d6dab0378d1af93",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            130.75,
+            181.68,
+            287.65999999999997,
+            324.82
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "570664",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000570664.jpg",
+      "source_group": "coco2017:570664",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "5f68eb4703befc20077955a9c62037922cd9622f3df1234488ecb9530529bd7d",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            275.71,
+            130.34,
+            461.18999999999994,
+            325.84000000000003
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            176.75,
+            11.3,
+            357.59000000000003,
+            169.82000000000002
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "60835",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000060835.jpg",
+      "source_group": "coco2017:60835",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "cb4b6ecbb7c00839b98e7d7f60680b41e0596fccc7b929390ddccb6a4e0a95ff",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            203.08,
+            44.21,
+            508.18000000000006,
+            425.09999999999997
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "61471",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000061471.jpg",
+      "source_group": "coco2017:61471",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "41bec741d40dd9879ea6643c60c8656c06c418d7d0f01bf718bc49ef55d4453c",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            272.1,
+            200.23,
+            424.07000000000005,
+            480.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "68078",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000068078.jpg",
+      "source_group": "coco2017:68078",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "313c19fe367f826acc62e4722fc7e07698e2e04ed3859cd140087f14f1ce0d2e",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            29.0,
+            492.01,
+            101.51,
+            626.74
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "76417",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000076417.jpg",
+      "source_group": "coco2017:76417",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "44584c3651c933f41e4f678182b35f7c5239e6e01c016efcb9fa881c3b096f79",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            275.8,
+            143.12,
+            422.97,
+            306.21000000000004
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "78823",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000078823.jpg",
+      "source_group": "coco2017:78823",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "fe408db4290011e675995dd6d57ccb5ebe272f056ba5538107beaa911562fe58",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            197.97,
+            117.22,
+            368.41999999999996,
+            339.28999999999996
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "107226",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000107226.jpg",
+      "source_group": "coco2017:107226",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "e2eb92556effaf8ad0c2ef2922ccbfa3897740549ea1bcc103982fb23ecba927",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            146.56,
+            290.11,
+            253.57,
+            496.48
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            57.81,
+            283.53,
+            156.9,
+            512.0
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            1.38,
+            360.6,
+            77.08,
+            589.08
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "126110",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000126110.jpg",
+      "source_group": "coco2017:126110",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "7ada7fd090a10c5b87c688dbe19f68a0b82677bafd3747316ae81659a672b751",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            105.06,
+            52.22,
+            161.2,
+            184.58
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "138492",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000138492.jpg",
+      "source_group": "coco2017:138492",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "0ff376186d39ceb07d8cf3e35e963cd7c211fd6a691087f27e3a0b102bb122d4",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            89.21,
+            45.25,
+            374.95,
+            607.68
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "149568",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000149568.jpg",
+      "source_group": "coco2017:149568",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "7892497cd39de23a4f93d31236980c9c8ff195d8e72b09dfd0a7fceab0cf868e",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            125.07,
+            114.67,
+            453.81,
+            484.36
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            102.71,
+            115.07,
+            355.55,
+            294.93
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "151962",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000151962.jpg",
+      "source_group": "coco2017:151962",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "401491439befc9effcfac733e16c7118fd9f6c3a38d48a1ef4a1af8eefe825cd",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            342.56,
+            239.98,
+            449.97,
+            359.01
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "159458",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000159458.jpg",
+      "source_group": "coco2017:159458",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "3f79b93498ddcdf6ccd43d3737c26cb026f0d4832be86cb6630e5b324ab0d609",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            220.02,
+            217.2,
+            311.12,
+            252.42999999999998
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "205834",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000205834.jpg",
+      "source_group": "coco2017:205834",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "f686110c013670e85bc182966e61e588d4740c4703c1750db3d64c5b13eb97ad",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            129.18,
+            20.75,
+            539.95,
+            408.28
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "236592",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000236592.jpg",
+      "source_group": "coco2017:236592",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "56b35d0df452ca2892225b4537c2f0fabeacae0c8f20101c7cc844845c4892ce",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            1.94,
+            167.46,
+            243.39,
+            472.91999999999996
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "236784",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000236784.jpg",
+      "source_group": "coco2017:236784",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "b630b0b9251c4e62ca5095860deda2a1a4b94267456967e215505297493d1866",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            230.3,
+            193.0,
+            496.97,
+            324.71000000000004
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            1.79,
+            194.26,
+            243.04999999999998,
+            348.52
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "246454",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000246454.jpg",
+      "source_group": "coco2017:246454",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "5e3dbb3baca3e3da444c6cd79f9ff4b3df84bb0bf5187000c8d4fe7d3f5f2ec4",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0.0,
+            270.62,
+            318.29,
+            431.87
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            2.75,
+            219.19,
+            324.12,
+            590.01
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "262938",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000262938.jpg",
+      "source_group": "coco2017:262938",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "71af9a734a88bf2cda63adf3b6f1c7a2986758a158475686ca96bba11b3c9dce",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            434.84,
+            246.27,
+            602.0799999999999,
+            358.14
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            116.39,
+            242.06,
+            292.53,
+            380.09000000000003
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            1.08,
+            44.97,
+            312.81,
+            251.0
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            255.64,
+            13.69,
+            582.47,
+            254.23
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "263463",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000263463.jpg",
+      "source_group": "coco2017:263463",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "589b44aeefdcb7cc5dffb6f52d59032074bd241e2f91861e20272ee734faca11",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            297.61,
+            113.87,
+            389.04,
+            251.02
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "269113",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000269113.jpg",
+      "source_group": "coco2017:269113",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "2dfe459210e188dbdf272a74b3c9da5340831e1b03d3f8461895ffefac9efd30",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            433.94,
+            150.78,
+            608.49,
+            368.06
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            305.9,
+            93.61,
+            405.4,
+            210.63
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            466.48,
+            194.32,
+            584.7,
+            252.76999999999998
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            28.18,
+            78.37,
+            169.68,
+            284.44
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "273232",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000273232.jpg",
+      "source_group": "coco2017:273232",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "d0ba1fb8f4a59919df0a74537ee5851d9235f6ff15800762a50f150c6ff2ca2c",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            359.98,
+            278.54,
+            462.69,
+            363.1
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "283412",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000283412.jpg",
+      "source_group": "coco2017:283412",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "92f6e0e66bd278c403da0ebdf136ce4a5b0a0906ea2213cda5c61257c20074e4",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            1.73,
+            2.44,
+            440.8,
+            418.13
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "288685",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000288685.jpg",
+      "source_group": "coco2017:288685",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6b11d737f91bbcd54e8f6f93aef7ba5a01d380c2285bb287762f31f3faba19bd",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            291.47,
+            285.8,
+            341.37,
+            344.58000000000004
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "289702",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000289702.jpg",
+      "source_group": "coco2017:289702",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "459cbbc1c80cb4a75ed191800364236348cd1127dad80edc4020080d6b781729",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            330.16,
+            198.97,
+            606.84,
+            422.15999999999997
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            137.53,
+            43.25,
+            291.69,
+            249.55
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "295478",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000295478.jpg",
+      "source_group": "coco2017:295478",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "4fa1dbdb30bf98d031fec1665acb43a878c3c8910dc2672cc529aa87bb6d96c3",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            48.65,
+            492.77,
+            140.14,
+            576.64
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "309484",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000309484.jpg",
+      "source_group": "coco2017:309484",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "c742ff1f3ba502879c187041139fbbbd5bd41b2aed8250934b166a41f393a1a0",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            2.59,
+            19.39,
+            533.0,
+            629.66
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "338901",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000338901.jpg",
+      "source_group": "coco2017:338901",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "fb4cdfbf97b016f3a71e51a0201dc19b2afff8fa4e629eabd132185c467d8e7a",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            272.48,
+            140.61,
+            640.0,
+            369.45000000000005
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "366611",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000366611.jpg",
+      "source_group": "coco2017:366611",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "e8e687042df531bfe645dace733410998ebf4c36a10068bb789a9b5c240c116b",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0.0,
+            165.76,
+            172.5,
+            377.77
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "366884",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000366884.jpg",
+      "source_group": "coco2017:366884",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "9b7baa358386ffeb5ca1bb22a503bf4b63fb86441298f773edf1abf0d288a35d",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            297.7,
+            399.52,
+            404.36,
+            480.0
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            89.29,
+            445.56,
+            182.15,
+            480.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "372819",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000372819.jpg",
+      "source_group": "coco2017:372819",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "dc5ed62c9f2853aa937cf12ef1b013d835bc647f6da5288eb63d1f6764dafb78",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            427.94,
+            192.69,
+            468.33,
+            278.03
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            216.0,
+            223.86,
+            274.32,
+            321.35
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            226.5,
+            139.08,
+            268.29,
+            231.08
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            280.26,
+            109.24,
+            314.16999999999996,
+            186.0
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "412240",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000412240.jpg",
+      "source_group": "coco2017:412240",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "30f23a1669bc2d1f8abcf23778b344af699e594dda1743d4c11a03d180604eee",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            148.79,
+            47.01,
+            411.43999999999994,
+            292.21
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "415990",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000415990.jpg",
+      "source_group": "coco2017:415990",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6eae2ef72e0314592b01458ed6e8a44bb23b4688a5b84b1e5e030eb44f7c9cf8",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            484.56,
+            278.0,
+            499.91,
+            366.33
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "419974",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000419974.jpg",
+      "source_group": "coco2017:419974",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6787ac7089308687af937c42df6c5fa40a78f0bb4cadcbb65e4406741759bf0f",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            61.68,
+            389.34,
+            192.45000000000002,
+            527.81
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "424162",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000424162.jpg",
+      "source_group": "coco2017:424162",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "c016337a89787c84e12869d2d20f5762eaaa16c8edf54fe0b491e82bb8f9a8dd",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            76.39,
+            294.14,
+            235.35000000000002,
+            478.91999999999996
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "432553",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000432553.jpg",
+      "source_group": "coco2017:432553",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "34b4c050abb90c8f53054b22cb98df382a062ca0703b1a1faf06ef6fa64e41e8",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0.35,
+            197.05,
+            217.26999999999998,
+            472.82
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            1.29,
+            213.68,
+            109.68,
+            461.42
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "482917",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000482917.jpg",
+      "source_group": "coco2017:482917",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "f82d029f8e8f20d9bfeb88901b87acda88f731e8facaba116eb8db15c0963186",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            15.09,
+            76.5,
+            271.83,
+            359.66
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "498286",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000498286.jpg",
+      "source_group": "coco2017:498286",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "2a269eed9bea85c64c17d7fff45b46b985558792a385b8d4ac88806c06918b92",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0.97,
+            9.8,
+            468.41,
+            473.38
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "511398",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000511398.jpg",
+      "source_group": "coco2017:511398",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6ada05536594d7f06bf6d66f19954c1447a26ac5454ca37ae35acf638869c7c4",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            12.03,
+            46.52,
+            526.66,
+            402.21
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "530624",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000530624.jpg",
+      "source_group": "coco2017:530624",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "d16a0f401918f9aa9d021a03b299502b5b2c224e342dc2888c8d1f67e23177ff",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            96.57,
+            107.19,
+            615.1199999999999,
+            301.28
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "549220",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000549220.jpg",
+      "source_group": "coco2017:549220",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "7c1f4e5b75e17c462a2d1f8717d80e3c40ead593e2bf8a2340b1fc3b417d67ad",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0.0,
+            86.63,
+            451.23,
+            480.96999999999997
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "562561",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000562561.jpg",
+      "source_group": "coco2017:562561",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "0d1b613464b693c5d89dcb3f12bf4cce5453f7907bf543bd61df324d805c3da7",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            190.06,
+            42.67,
+            607.03,
+            475.15000000000003
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            90.97,
+            180.58,
+            253.55,
+            409.94000000000005
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "579321",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000579321.jpg",
+      "source_group": "coco2017:579321",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "583a960b4744f7097cdd6f619d8726d5dd9fe67358a651e3b7b871ce67f3a0fc",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            200.61,
+            89.65,
+            600.83,
+            340.67
+          ]
+        }
+      ],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "30213",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000030213.jpg",
+      "source_group": "coco2017:30213",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "4caee2dd97a17bce49e2e7c629b904ad5d8e19541aecc95043967da806abc580",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "54628",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000054628.jpg",
+      "source_group": "coco2017:54628",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "e96a341a78c2ef23e228f795eaa96144e599c77bcc62e7032ac68d5627b61c2c",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "66038",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000066038.jpg",
+      "source_group": "coco2017:66038",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "b778390839f6ee6a8edbe437a0c181e145400d40dcc41368d575394faf5d9872",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "167353",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000167353.jpg",
+      "source_group": "coco2017:167353",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "e6a264c004985c5069e62a18ced6c8d6e4e6cba90df21b1e57b4fdefa7c3d714",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "214224",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000214224.jpg",
+      "source_group": "coco2017:214224",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "6eebe984b5366b51e614bc83628872eedef3a08e6e2728542ce0f3be7430836e",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "216277",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000216277.jpg",
+      "source_group": "coco2017:216277",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "f098b58fb87db915c885cfa4ff2a0fe62cb58b9ffdfe0f9d0f8f2db7a3174484",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "224051",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000224051.jpg",
+      "source_group": "coco2017:224051",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "8ed2d3f83f4cd443b236803e5dd656895458591c5bccf298374afff454c66317",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "232088",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000232088.jpg",
+      "source_group": "coco2017:232088",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "484e26e44729f49734c3dda4f9751b719ae473eb2c351db317e4ee7ffc572b10",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "249180",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000249180.jpg",
+      "source_group": "coco2017:249180",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "b2bd9afea4fb8b9687f9c3c0bc5faca4dd1788a63a45432c95430bcef0130c01",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "274411",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000274411.jpg",
+      "source_group": "coco2017:274411",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "ea7a3e1547fc15650df28722668f251578e44b1c5e9ccc5827f8d6336a6c904e",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "276921",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000276921.jpg",
+      "source_group": "coco2017:276921",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "57f9ea285c8048f3dec048fddad29e2d726c1d01086f35e32d54264a62719dbe",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "323263",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000323263.jpg",
+      "source_group": "coco2017:323263",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "bbc71b503e11db3e1959b90d136a45a4400cd39d9427d743abff46b140296ebe",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "323828",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000323828.jpg",
+      "source_group": "coco2017:323828",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "b19a1826c10be2d8b2070793c468f186d0ba5ce397b450503fe4a0a222ab0f4a",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "333956",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000333956.jpg",
+      "source_group": "coco2017:333956",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "65a9a8864220f818a913a281ba6233f95d5af591a895625730363da4fe27c8ee",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "389315",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000389315.jpg",
+      "source_group": "coco2017:389315",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "2904ad7dc1f19d5905e40f222c57aeb4c77207c53f659bc56b7cead5dd5fc05b",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "406611",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000406611.jpg",
+      "source_group": "coco2017:406611",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "a59a7d9c0990cf398e605375c8f3b4f4f3d571fa10d736bef8eb1dd2b1a13c92",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "411953",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000411953.jpg",
+      "source_group": "coco2017:411953",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "2a336c545dd5be8c4ade45a896388b592753cef996b496395d30fe94533b36be",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "473237",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000473237.jpg",
+      "source_group": "coco2017:473237",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "977861519efa418aa47792e4109528f06b2c7bb6bb9e7df587ddad83136e558d",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "511999",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000511999.jpg",
+      "source_group": "coco2017:511999",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "49e4fd6806356e762474b52e824d283dfb004af583eba8cb238494f9369f0e8b",
+      "truths": [],
+      "annotations_frozen": true
+    },
+    {
+      "image_id": "572678",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\coco_external\\images\\000000572678.jpg",
+      "source_group": "coco2017:572678",
+      "split": "pilot",
+      "retrospective": true,
+      "conditions": [],
+      "content_sha256": "fe0fb041b3a148e5988afba467e2b673953a2957e94481d78eb1ec53073dfb93",
+      "truths": [],
+      "annotations_frozen": true
+    }
+  ]
+}
