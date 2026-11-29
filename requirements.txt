@@ -6,6 +6,7 @@ numpy
 pandas
 matplotlib
 scikit-learn
+scipy
 Pillow
 flask
 tqdm

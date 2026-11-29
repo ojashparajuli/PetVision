@@ -3,14 +3,22 @@ from pathlib import Path
 import cv2
 import torch
 from ultralytics import YOLO
+from ultralytics.cfg import DEFAULT_CFG_DICT
 
 
 class YOLODetector:
 
-    def __init__(self, model_path="models/yolo11n.pt", confidence=0.25):
+    def __init__(self, model_path="models/yolo11n.pt", confidence=0.25, *,
+                 device=None, imgsz=640, iou=0.7, max_det=300):
         self.model = YOLO(str(model_path))
         self.confidence = confidence
-        self.device = 0 if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"
+        self.device = device if device is not None else (
+            0 if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu")
+        self.settings = dict(imgsz=imgsz, iou=iou, max_det=max_det,
+                             augment=False, agnostic_nms=False)
+        # Newer Ultralytics calls FP32 quantize=32; older versions use half=False.
+        # Record the actual setting passed while preserving baseline precision.
+        self.settings.update({"quantize": 32} if "quantize" in DEFAULT_CFG_DICT else {"half": False})
 
     def detect(self, image):
         results = self.model.predict(
@@ -18,7 +26,8 @@ class YOLODetector:
             device=self.device,
             classes=[15, 16],
             conf=self.confidence,
-            verbose=False
+            verbose=False,
+            **self.settings
         )
 
         detections = []

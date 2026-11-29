@@ -125,18 +125,24 @@ class PetVisionPipeline:
                     f"Could not load {species} classifier from {model_dir}") from exc
         return self._classifiers[species]
 
-    def predict(self, image, *, adaptive_enhancement=None):
+    def predict(self, image, *, adaptive_enhancement=None, measure_quality=True):
         """Return image quality, enhancement, timing, and every pet prediction.
 
         A missing detector model raises ``ModelLoadError`` at construction.
         A breed-model or inference failure is recorded on its detection and
         does not discard other animals.
+
+        ``measure_quality=False`` skips diagnostic measurement when enhancement
+        is disabled and returns ``image_quality=None``. Adaptive mode always
+        measures quality because the frozen policy needs it.
         """
         start = time.perf_counter()
         enabled = self.adaptive_enhancement if adaptive_enhancement is None \
             else adaptive_enhancement
         if not isinstance(enabled, bool):
             raise ValueError("adaptive_enhancement must be a bool")
+        if not isinstance(measure_quality, bool):
+            raise ValueError("measure_quality must be a bool")
         original = _bgr_image(image)
 
         try:
@@ -147,7 +153,7 @@ class PetVisionPipeline:
                 action = enhanced.action.value
             else:
                 selected = original
-                quality = self.enhancer.analyzer.measure(original)
+                quality = self.enhancer.analyzer.measure(original) if measure_quality else None
                 action = Enhancement.NONE.value
         except (TypeError, ValueError) as exc:
             raise InvalidImageError(f"Could not assess image quality: {exc}") from exc
@@ -189,7 +195,7 @@ class PetVisionPipeline:
                 item["classification_error_type"] = "inference_error"
             detections.append(item)
 
-        return {"image_quality": asdict(quality),
+        return {"image_quality": asdict(quality) if quality is not None else None,
                 "enhancement_action": action,
                 "adaptive_enhancement_enabled": enabled,
                 "detections": detections,
