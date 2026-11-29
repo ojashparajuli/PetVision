@@ -122,6 +122,10 @@ class ResNetBreedClassifier:
                          "effective_config": self.config, "device": str(self.device)}
 
     def __call__(self, image, top_k=3):
+        return self.predict_evidence(image, top_k=top_k)["predictions"]
+
+    def predict_evidence(self, image, top_k=3):
+        """Return original top-k results and raw logits from ONE forward pass."""
         if type(top_k) is not int or not 1 <= top_k <= len(self.class_names):
             raise ValueError("top_k is outside the class count")
         if isinstance(image, Image.Image):
@@ -137,5 +141,6 @@ class ResNetBreedClassifier:
             probabilities = logits.softmax(dim=1)[0].cpu()
         # Stable ordering resolves equal scores using the checkpoint's class index.
         indices = torch.argsort(probabilities, descending=True, stable=True)[:top_k]
-        return [{"breed": self.class_names[i], "confidence": float(probabilities[i]) * 100}
-                for i in indices.tolist()]
+        return {"predictions": [
+            {"breed": self.class_names[i], "confidence": float(probabilities[i]) * 100}
+            for i in indices.tolist()], "logits": logits[0].detach().cpu().tolist()}

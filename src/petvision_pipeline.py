@@ -9,6 +9,7 @@ from importlib import import_module
 from pathlib import Path
 import math
 import time
+import copy
 
 import cv2
 import numpy as np
@@ -86,7 +87,12 @@ class PetVisionPipeline:
 
     def __init__(self, *, detector=None, enhancer=None, classifiers=None,
                  detector_model_path=None, detection_confidence=0.25,
-                 adaptive_enhancement=True):
+                 adaptive_enhancement=True, rejection_policy=None, model_root=None):
+        self.rejection_policy = copy.deepcopy(rejection_policy)
+        self.model_root = Path(model_root) if model_root is not None else PROJECT_ROOT / "models"
+        if rejection_policy is not None:
+            from src.rejection import validate_policy
+            validate_policy(rejection_policy)
         if not isinstance(adaptive_enhancement, bool):
             raise ValueError("adaptive_enhancement must be a bool")
         if not isinstance(detection_confidence, (int, float)) or \
@@ -95,12 +101,23 @@ class PetVisionPipeline:
                 not 0 < detection_confidence < 1:
             raise ValueError("detection_confidence must be between 0 and 1")
 
-        model_path = Path(detector_model_path or PROJECT_ROOT / "models/yolo11n.pt")
+        model_path = Path(detector_model_path or self.model_root / "yolo11n.pt")
+        context = (self.rejection_policy or {}).get("context")
+        if context:
+            from src.breed_classifier import file_sha256
+            if context.get("detector_sha256") != file_sha256(model_path):
+                raise ValueError("Rejection policy detector checkpoint mismatch")
+            if context.get("detector_confidence") != detection_confidence:
+                raise ValueError("Rejection policy detector confidence mismatch")
+            if context.get("adaptive") != adaptive_enhancement:
+                raise ValueError("Rejection policy enhancement mode mismatch")
         if detector is None:
             if not model_path.is_file():
                 raise ModelLoadError(f"YOLO checkpoint is missing: {model_path}")
             try:
-                detector = YOLODetector(model_path, confidence=detection_confidence)
+                detector = (YOLODetector(model_path, confidence=detection_confidence,
+                                         device=context["device"]) if context else
+                            YOLODetector(model_path, confidence=detection_confidence))
             except Exception as exc:
                 raise ModelLoadError(f"Could not load YOLO checkpoint: {model_path}") from exc
 
@@ -108,22 +125,42 @@ class PetVisionPipeline:
         self.enhancer = enhancer if enhancer is not None else AdaptiveEnhancer()
         self.adaptive_enhancement = adaptive_enhancement
         self._classifiers = dict(classifiers) if classifiers is not None else {}
+        if context:
+            if getattr(detector, "settings", None) != context.get("detector_settings"):
+                raise ValueError("Rejection policy detector settings mismatch")
+            if asdict(self.enhancer.thresholds) != context.get("enhancement_thresholds"):
+                raise ValueError("Rejection policy enhancement thresholds mismatch")
 
     def _classifier_for(self, species):
         if species not in self._classifiers:
             module_name, function_name, folder = CLASSIFIER_MODULES[species]
-            model_dir = PROJECT_ROOT / "models" / folder
+            model_dir = self.model_root / folder
             for name in ("best_model.pth", "class_names.json", "model_config.json"):
                 path = model_dir / name
                 if not path.is_file():
                     raise ModelLoadError(f"{species} classifier file is missing: {path}")
             try:
-                self._classifiers[species] = getattr(
-                    import_module(module_name), function_name)
+                if self.rejection_policy is not None or self.model_root != PROJECT_ROOT / "models":
+                    from src.breed_classifier import ResNetBreedClassifier
+                    self._classifiers[species] = ResNetBreedClassifier(
+                        model_dir / "best_model.pth", model_dir / "class_names.json",
+                        model_dir / "model_config.json",
+                        device=(self.rejection_policy or {}).get("context", {}).get("device", "auto"))
+                else:
+                    self._classifiers[species] = getattr(
+                        import_module(module_name), function_name)
             except Exception as exc:
                 raise ModelLoadError(
                     f"Could not load {species} classifier from {model_dir}") from exc
-        return self._classifiers[species]
+        classifier = self._classifiers[species]
+        context = (self.rejection_policy or {}).get("context")
+        if context:
+            metadata = getattr(classifier, "metadata", {})
+            if metadata.get("sha256") != context.get("models", {}).get(species) or \
+                    getattr(classifier, "class_names", None) != context.get("class_names", {}).get(species) or \
+                    getattr(classifier, "config", None) != context.get("preprocessing", {}).get(species):
+                raise ModelLoadError("Rejection policy classifier provenance mismatch")
+        return classifier
 
     def predict(self, image, *, adaptive_enhancement=None, measure_quality=True):
         """Return image quality, enhancement, timing, and every pet prediction.
@@ -141,6 +178,9 @@ class PetVisionPipeline:
             else adaptive_enhancement
         if not isinstance(enabled, bool):
             raise ValueError("adaptive_enhancement must be a bool")
+        context = (self.rejection_policy or {}).get("context")
+        if context and enabled != context.get("adaptive"):
+            raise ValueError("Per-call enhancement differs from rejection policy")
         if not isinstance(measure_quality, bool):
             raise ValueError("measure_quality must be a bool")
         original = _bgr_image(image)
@@ -162,8 +202,18 @@ class PetVisionPipeline:
         height, width = original.shape[:2]
         # Some detector implementations may modify their input array. Keep
         # the working original intact for aligned breed crops in both modes.
-        for raw in self.detector.detect(selected.copy()):
-            species, detection_confidence, bbox = _detection_fields(raw, width, height)
+        try:
+            raw_detections = list(self.detector.detect(selected.copy()))
+            checked = [(raw, _detection_fields(raw, width, height)) for raw in raw_detections]
+        except Exception as exc:
+            if self.rejection_policy is None:
+                raise
+            return {"state": "execution_error", "detections": [],
+                    "execution_error": str(exc), "enhancement_action": action,
+                    "adaptive_enhancement_enabled": enabled,
+                    "image_quality": asdict(quality) if quality is not None else None,
+                    "processing_time_ms": (time.perf_counter() - start) * 1000}
+        for raw, (species, detection_confidence, bbox) in checked:
             x1, y1, x2, y2 = bbox
             crop = original[y1:y2, x1:x2]
             pil_crop = Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
@@ -174,7 +224,14 @@ class PetVisionPipeline:
                     "breed_predictions": []}
             try:
                 classifier = self._classifier_for(species)
-                predictions = classifier(pil_crop, top_k=3)
+                if self.rejection_policy is None:
+                    predictions = classifier(pil_crop, top_k=3)
+                else:
+                    from src.rejection import evidence_scores, decide
+                    evidence = classifier.predict_evidence(pil_crop, top_k=3)
+                    predictions = evidence["predictions"]
+                    item["evidence"] = {"logits": evidence["logits"],
+                                        "scores": evidence_scores(evidence["logits"], detection_confidence)}
                 if len(predictions) != 3:
                     raise ValueError("classifier did not return three breeds")
                 for prediction in predictions:
@@ -185,6 +242,11 @@ class PetVisionPipeline:
                         "breed": str(prediction["breed"]),
                         "confidence_percent": score,
                     })
+                if self.rejection_policy is not None:
+                    item.update(decide(item["evidence"]["scores"], species, self.rejection_policy))
+                    item["candidate_breed_predictions"] = item["breed_predictions"]
+                    if item["state"] == "rejected":
+                        item["breed_predictions"] = []
             except ModelLoadError as exc:
                 item["breed_predictions"] = []
                 item["classification_error"] = str(exc)
@@ -193,10 +255,18 @@ class PetVisionPipeline:
                 item["breed_predictions"] = []
                 item["classification_error"] = str(exc)
                 item["classification_error_type"] = "inference_error"
+            if self.rejection_policy is not None and "classification_error" in item:
+                item.update(state="execution_error", rejection_reasons=[])
             detections.append(item)
 
-        return {"image_quality": asdict(quality) if quality is not None else None,
+        result = {"image_quality": asdict(quality) if quality is not None else None,
                 "enhancement_action": action,
                 "adaptive_enhancement_enabled": enabled,
                 "detections": detections,
                 "processing_time_ms": (time.perf_counter() - start) * 1000}
+        if self.rejection_policy is not None:
+            states = {item["state"] for item in detections}
+            result["state"] = ("execution_error" if "execution_error" in states else
+                               "accepted" if "accepted" in states else
+                               "rejected" if detections else "no_detection")
+        return result
