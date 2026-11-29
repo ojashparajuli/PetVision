@@ -15,3 +15,6 @@ datasets
 
 # Testing
 pytest
+
+# Demonstration UI
+streamlit>=1.60

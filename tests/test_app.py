@@ -1,0 +1,49 @@
+import cv2
+import numpy as np
+from PIL import Image
+
+from app import annotated_image, apply_playground_transforms, crop_rgb, quality_rows, sample_thumbnail
+
+
+def test_annotated_image_draws_detection_without_changing_dimensions():
+    image = np.zeros((60, 80, 3), dtype=np.uint8)
+    rendered = annotated_image(image, [{"species": "cat", "confidence": 0.9,
+                                        "detection_confidence": 0.9,
+                                        "bbox": [10, 12, 50, 45]}])
+    assert rendered.shape == (60, 80, 3)
+    assert rendered.dtype == np.uint8
+    assert rendered.sum() > 0
+
+
+def test_crop_rgb_uses_original_bbox():
+    image = np.zeros((20, 20, 3), dtype=np.uint8)
+    image[2:8, 3:9] = (10, 20, 30)
+    crop = crop_rgb(image, [3, 2, 9, 8])
+    assert crop.shape == (6, 6, 3)
+    assert tuple(crop[0, 0]) == (30, 20, 10)
+
+
+def test_quality_rows_is_empty_when_pipeline_skips_measurement():
+    assert quality_rows(None) == []
+
+
+def test_sample_thumbnail_normalizes_preview_aspect_ratio(tmp_path):
+    source = tmp_path / "wide.png"
+    Image.new("RGB", (1200, 500), (230, 110, 50)).save(source)
+    thumbnail = sample_thumbnail(source)
+    assert thumbnail.shape == (480, 640, 3)
+
+
+def test_playground_transforms_change_pixels_without_changing_shape():
+    image = np.full((32, 40, 3), 120, dtype=np.uint8)
+    transformed = apply_playground_transforms(image, brightness=20, contrast=1.1, blur_sigma=1.0, noise=4)
+    assert transformed.shape == image.shape
+    assert transformed.dtype == np.uint8
+    assert not np.array_equal(transformed, image)
+
+
+def test_playground_transform_is_repeatable_for_safe_preview_updates():
+    image = np.full((24, 24, 3), 100, dtype=np.uint8)
+    first = apply_playground_transforms(image, 0, 1.0, 0, 8)
+    second = apply_playground_transforms(image, 0, 1.0, 0, 8)
+    assert np.array_equal(first, second)

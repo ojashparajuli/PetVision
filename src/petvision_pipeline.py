@@ -89,9 +89,14 @@ class PetVisionPipeline:
     def __init__(self, *, detector=None, enhancer=None, classifiers=None,
                  detector_model_path=None, detection_confidence=0.25,
                  adaptive_enhancement=True, rejection_policy=None, model_root=None,
-                 enhancement_policy="v1"):
+                 enhancement_policy="v1", detector_device=None,
+                 classifier_device=None, classifier_model_paths=None):
         self.rejection_policy = copy.deepcopy(rejection_policy)
         self.model_root = Path(model_root) if model_root is not None else PROJECT_ROOT / "models"
+        self.classifier_device = classifier_device
+        self.classifier_model_paths = {
+            species: Path(path) for species, path in (classifier_model_paths or {}).items()
+        }
         if rejection_policy is not None:
             from src.rejection import validate_policy
             validate_policy(rejection_policy)
@@ -115,13 +120,17 @@ class PetVisionPipeline:
                 raise ValueError("Rejection policy detector confidence mismatch")
             if context.get("adaptive") != adaptive_enhancement:
                 raise ValueError("Rejection policy enhancement mode mismatch")
+            if detector_device is not None and detector_device != context.get("device"):
+                raise ValueError("Rejection policy detector device mismatch")
         if detector is None:
             if not model_path.is_file():
                 raise ModelLoadError(f"YOLO checkpoint is missing: {model_path}")
             try:
-                detector = (YOLODetector(model_path, confidence=detection_confidence,
-                                         device=context["device"]) if context else
-                            YOLODetector(model_path, confidence=detection_confidence))
+                detector_kwargs = {"confidence": detection_confidence}
+                selected_device = context.get("device") if context else detector_device
+                if selected_device is not None:
+                    detector_kwargs["device"] = selected_device
+                detector = YOLODetector(model_path, **detector_kwargs)
             except Exception as exc:
                 raise ModelLoadError(f"Could not load YOLO checkpoint: {model_path}") from exc
 
@@ -146,18 +155,23 @@ class PetVisionPipeline:
     def _classifier_for(self, species):
         if species not in self._classifiers:
             module_name, function_name, folder = CLASSIFIER_MODULES[species]
-            model_dir = self.model_root / folder
+            model_dir = Path(self.classifier_model_paths.get(
+                species, self.model_root / folder))
             for name in ("best_model.pth", "class_names.json", "model_config.json"):
                 path = model_dir / name
                 if not path.is_file():
                     raise ModelLoadError(f"{species} classifier file is missing: {path}")
             try:
-                if self.rejection_policy is not None or self.model_root != PROJECT_ROOT / "models":
+                if (self.rejection_policy is not None or
+                        self.classifier_device is not None or
+                        species in self.classifier_model_paths or
+                        self.model_root != PROJECT_ROOT / "models"):
                     from src.breed_classifier import ResNetBreedClassifier
                     self._classifiers[species] = ResNetBreedClassifier(
                         model_dir / "best_model.pth", model_dir / "class_names.json",
                         model_dir / "model_config.json",
-                        device=(self.rejection_policy or {}).get("context", {}).get("device", "auto"))
+                        device=self.classifier_device or
+                        (self.rejection_policy or {}).get("context", {}).get("device", "auto"))
                 else:
                     self._classifiers[species] = getattr(
                         import_module(module_name), function_name)
@@ -168,9 +182,16 @@ class PetVisionPipeline:
         context = (self.rejection_policy or {}).get("context")
         if context:
             metadata = getattr(classifier, "metadata", {})
-            if metadata.get("sha256") != context.get("models", {}).get(species) or \
-                    getattr(classifier, "class_names", None) != context.get("class_names", {}).get(species) or \
-                    getattr(classifier, "config", None) != context.get("preprocessing", {}).get(species):
+            expected_hashes = context.get("models", {}).get(species, {})
+            actual_hashes = metadata.get("sha256", {})
+            if isinstance(expected_hashes, dict):
+                hashes_match = all(actual_hashes.get(name) == value
+                                   for name, value in expected_hashes.items())
+            else:
+                hashes_match = actual_hashes == expected_hashes
+            if not hashes_match or \
+                    metadata.get("class_names") != context.get("class_names", {}).get(species) or \
+                    metadata.get("effective_config") != context.get("preprocessing", {}).get(species):
                 raise ModelLoadError("Rejection policy classifier provenance mismatch")
         return classifier
 
