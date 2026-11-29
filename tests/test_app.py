@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 from PIL import Image
+import app
 
 from app import annotated_image, apply_playground_transforms, crop_rgb, quality_rows, sample_thumbnail
 
@@ -47,3 +48,34 @@ def test_playground_transform_is_repeatable_for_safe_preview_updates():
     first = apply_playground_transforms(image, 0, 1.0, 0, 8)
     second = apply_playground_transforms(image, 0, 1.0, 0, 8)
     assert np.array_equal(first, second)
+
+
+def test_device_selection_prefers_cuda_and_falls_back(monkeypatch):
+    monkeypatch.setattr(app.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(app.torch.cuda, "device_count", lambda: 1)
+    assert app.resolve_device("Auto") == "cuda:0"
+    assert app.resolve_device("GPU (CUDA)") == "cuda:0"
+    monkeypatch.setattr(app.torch.cuda, "is_available", lambda: False)
+    assert app.resolve_device("Auto") == "cpu"
+    assert app.resolve_device("GPU (CUDA)") == "cpu"
+    assert app.resolve_device("CPU") == "cpu"
+
+
+def test_device_description_includes_gpu_name(monkeypatch):
+    monkeypatch.setattr(app.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(app.torch.cuda, "get_device_name", lambda index: "Test GPU")
+    assert app.device_description("cuda:0").startswith("cuda:0")
+    assert app.device_description("cuda:0").endswith("Test GPU")
+    assert app.device_description("cpu").startswith("cpu")
+
+
+def test_rejection_compatibility_is_limited_to_frozen_context():
+    compatible, reason = app.rejection_compatible("Standard", "cuda:0")
+    assert compatible is True
+    assert reason == ""
+    compatible, reason = app.rejection_compatible("Adaptive V1", "cuda:0")
+    assert compatible is False
+    assert "Standard" in reason
+    compatible, reason = app.rejection_compatible("Standard", "cpu")
+    assert compatible is False
+    assert "cuda:0" in reason

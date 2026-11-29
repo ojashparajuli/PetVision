@@ -1,4 +1,4 @@
-"""Smoke-test the Streamlit loader and its cached CPU pipeline resource."""
+"""Smoke-test the Streamlit loader and its device-keyed pipeline resource."""
 
 import json
 import os
@@ -13,7 +13,8 @@ import app
 
 def main():
     paths = app.model_paths()
-    args = (0.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), "Standard", False)
+    device = app.resolve_device("Auto")
+    args = (0.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), "Standard", False, device)
     first = app.load_pipeline(*args)
     second = app.load_pipeline(*args)
     result = first.predict(Path(r"C:\Users\crisu\Desktop\PetVision\test_images\guess_cat.jpg"),
@@ -22,6 +23,7 @@ def main():
         "same_cached_object": first is second,
         "detector_device": str(first.detector.device),
         "classifier_device": first.classifier_device,
+        "inference_device": app.device_description(device),
         "detector_checkpoint": str(app.model_paths()["detector"]),
         "detections": len(result["detections"]),
         "has_three_breed_predictions": all(

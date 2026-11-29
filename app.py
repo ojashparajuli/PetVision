@@ -6,6 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 import cv2
 import numpy as np
+import torch
 from PIL import Image
 import streamlit as st
 import streamlit.components.v1 as components
@@ -53,24 +54,38 @@ def rejection_policy() -> dict | None:
         return None
     return json.loads(REJECTION_POLICY_PATH.read_text(encoding="utf-8"))
 
-def rejection_compatible(mode: str) -> tuple[bool, str]:
+def resolve_device(selection: str) -> str:
+    if selection == "Auto":
+        return "cuda:0" if torch.cuda.is_available() and torch.cuda.device_count() else "cpu"
+    if selection == "GPU (CUDA)":
+        return "cuda:0" if torch.cuda.is_available() and torch.cuda.device_count() else "cpu"
+    return "cpu"
+
+def device_description(device: str) -> str:
+    if device.startswith("cuda") and torch.cuda.is_available():
+        index = int(device.split(":", 1)[1]) if ":" in device else 0
+        return f"{device} · {torch.cuda.get_device_name(index)}"
+    return "cpu · CPU"
+
+def rejection_compatible(mode: str, device: str) -> tuple[bool, str]:
     policy = rejection_policy()
     if policy is None:
         return False, "The frozen rejection policy artifact is unavailable."
     context = policy.get("context", {})
     if context.get("adaptive") is not MODE_CONFIG[mode]["adaptive"]:
         return False, "The frozen rejection benchmark was collected with Standard (no adaptive enhancement)."
-    if context.get("device") != "cpu":
-        return False, f"The frozen rejection benchmark requires {context.get('device')}; this app is configured for CPU inference."
+    if context.get("device") != device:
+        return False, f"The frozen rejection benchmark requires {context.get('device')}; selected runtime is {device}."
     return True, ""
 
-@st.cache_resource(show_spinner="Loading PetVision models in CPU mode...")
+@st.cache_resource(show_spinner="Loading PetVision models...")
 def load_pipeline(confidence: float, detector_checkpoint: str, cat_checkpoint: str,
-                  dog_checkpoint: str, mode: str, rejection_enabled: bool) -> PetVisionPipeline:
+                  dog_checkpoint: str, mode: str, rejection_enabled: bool,
+                  device: str) -> PetVisionPipeline:
     paths = {"detector": Path(detector_checkpoint), "cat": Path(cat_checkpoint), "dog": Path(dog_checkpoint)}
     return PetVisionPipeline(
         detector_model_path=paths["detector"], detection_confidence=confidence,
-        detector_device="cpu", classifier_device="cpu",
+        detector_device=device, classifier_device=device,
         classifier_model_paths={"cat": paths["cat"].parent, "dog": paths["dog"].parent},
         adaptive_enhancement=MODE_CONFIG[mode]["adaptive"],
         enhancement_policy=MODE_CONFIG[mode]["policy"],
@@ -124,8 +139,45 @@ def apply_playground_transforms(image_bgr: np.ndarray, brightness: int, contrast
 def inject_theme(dark: bool) -> None:
     bg, surface, ink, muted, sidebar = ("#111827", "#182840", "#f8fafc", "#b5c1d2", "#142238") if dark else ("#fbf4e8", "#fffdf8", "#17263d", "#5d6b7d", "#f4e6d5")
     st.markdown(f'''<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');:root{{--bg:{bg};--surface:{surface};--ink:{ink};--muted:{muted};--orange:#e66f32;--line:rgba(23,38,61,.13);--shadow:0 18px 50px rgba(36,31,24,.10)}}.stApp{{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.55}}.block-container{{max-width:1480px;padding:1.4rem 3.4rem 5rem}}#MainMenu,footer{{visibility:hidden}}h1,h2,h3,h4{{font-family:'Space Grotesk',sans-serif!important;color:var(--ink)!important;letter-spacing:-.035em}}h1{{font-size:clamp(2.65rem,5vw,3.7rem)!important;line-height:1.06!important}}h2{{font-size:clamp(1.65rem,3vw,2.3rem)!important}}p,label,.stCaption{{color:var(--ink)}}.stCaption,.footnote{{font-size:14px!important;color:var(--muted)!important;line-height:1.5}}[data-testid="stSidebar"]{{background:{sidebar};border-right:1px solid var(--line)}}[data-testid="stSidebar"] .stButton>button{{justify-content:flex-start;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);box-shadow:none;font-size:15px;min-height:48px}}[data-testid="stSidebar"] .stButton>button:hover{{background:#e66f321f;border-color:#e66f3240;transform:translateX(3px)}}[data-testid="stSidebar"] .stButton>button[kind="primary"]{{background:var(--orange);color:#fffaf2;box-shadow:0 8px 20px #e66f3238}}.brand{{display:flex;align-items:center;gap:12px;margin-bottom:1rem}}.brand-mark{{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#e66f32,#f3a15d);box-shadow:0 8px 18px #e66f3245}}.brand-name{{font:700 1.35rem 'Space Grotesk'}}.brand-name span{{color:var(--orange)}}.hero{{position:relative;overflow:hidden;padding:3.1rem 3.2rem;border:1px solid var(--line);border-radius:32px;background:linear-gradient(135deg,{surface} 0%,{('#243654' if dark else '#f9dfc2')} 100%);box-shadow:var(--shadow)}}.hero:after{{content:'⌁  +  ⌁  +  ⌁';position:absolute;right:2.3rem;top:1.5rem;color:var(--orange);opacity:.5;font-size:1.6rem;transform:rotate(18deg)}}.hero-copy{{max-width:720px;color:var(--muted)!important;font-size:18px;line-height:1.65}}.eyebrow{{color:var(--orange)!important;font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}}.card,[data-testid="stVerticalBlockBorderWrapper"]{{border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}}.card{{padding:1.25rem 1.4rem}}.card:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover{{transform:translateY(-3px);box-shadow:0 24px 54px #241f1826;border-color:#e66f3280}}.mini-label{{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700}}.big-number{{font:700 2rem 'Space Grotesk'}}.pill{{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;margin:0 4px 4px 0}}.pill.orange{{background:#fde1c8;color:#a74a1d}}.pill.green{{background:#d9f2e7;color:#1c7559}}.pill.blue{{background:#dce8fa;color:#31527f}}.section-kicker{{display:flex;align-items:center;gap:.65rem;margin:2.1rem 0 1rem}}.section-kicker:after{{content:'';height:1px;background:var(--line);flex:1}}.sample-card-title{{font:700 15px 'Space Grotesk';margin:.65rem 0 .15rem}}.sample-status{{min-height:1.4rem;color:var(--orange);font-size:13px;font-weight:700;margin-bottom:.35rem}}.stage-row{{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}}.stage{{flex:1 1 135px;padding:1rem;border-radius:18px;background:var(--surface);border:1px solid var(--line);transition:all .2s ease}}.stage:hover{{transform:translateY(-3px);border-color:var(--orange)}}.stage-num{{color:var(--orange);font:700 1.35rem 'Space Grotesk'}}.stage-title{{font-weight:700;margin-top:.25rem}}.stage-copy{{color:var(--muted);font-size:14px;margin-top:.3rem;line-height:1.45}}.stButton>button,.stDownloadButton>button{{min-height:44px;border-radius:13px;border:1px solid #e3d5c4;background:#fffdf8;color:#17263d!important;font-weight:700;font-size:15px;transition:all .2s ease;box-shadow:0 3px 10px #3226180d}}.stButton>button:hover,.stDownloadButton>button:hover{{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 8px 18px #e66f3228}}.stButton>button[kind="primary"]{{background:var(--orange);color:#fffaf2!important;border-color:var(--orange)}}button:focus-visible,input:focus-visible{{outline:3px solid #f3a15d!important;outline-offset:3px}}div[data-testid="stFileUploaderDropzone"]{{border:1.5px dashed var(--orange);border-radius:22px;background:{('#182840' if dark else '#fffdf8')};min-height:130px}}div[data-testid="stFileUploaderDropzone"] *{{color:var(--ink)!important}}[data-testid="stMetric"]{{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}}[data-testid="stMetricValue"]{{font-family:'Space Grotesk'}}.stProgress>div>div>div>div{{background:linear-gradient(90deg,#e66f32,#f3a15d)}}@media(max-width:800px){{.block-container{{padding:1rem 1rem 3rem}}.hero{{padding:2rem 1.4rem;border-radius:24px}}.hero:after{{display:none}}h1{{font-size:2.65rem!important}}.hero-copy{{font-size:16px}}}}
-</style>''', unsafe_allow_html=True)
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');:root{{--bg:{bg};--surface:{surface};--ink:{ink};--muted:{muted};--orange:#e66f32;--line:rgba(23,38,61,.13);--shadow:0 18px 50px rgba(36,31,24,.10)}}.stApp{{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.55}}.block-container{{max-width:1480px;padding:1.4rem 3.4rem 5rem}}#MainMenu,footer{{visibility:hidden}}h1,h2,h3,h4{{font-family:'Space Grotesk',sans-serif!important;color:var(--ink)!important;letter-spacing:-.035em}}p,label,.stCaption{{color:var(--ink)}}.stCaption,.footnote{{font-size:14px!important;color:var(--muted)!important;line-height:1.5}}[data-testid="stSidebar"]{{background:{sidebar};border-right:1px solid var(--line)}}[data-testid="stSidebar"] .stButton>button{{justify-content:flex-start;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);box-shadow:none;font-size:15px;min-height:48px}}[data-testid="stSidebar"] .stButton>button:hover{{background:#e66f321f;border-color:#e66f3240;transform:translateX(3px)}}[data-testid="stSidebar"] .stButton>button[kind="primary"]{{background:var(--orange);color:#fffaf2;box-shadow:0 8px 20px #e66f3238}}.brand{{display:flex;align-items:center;gap:12px;margin-bottom:1rem}}.brand-mark{{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#e66f32,#f3a15d);box-shadow:0 8px 18px #e66f3245}}.brand-name{{font:700 1.35rem 'Space Grotesk'}}.brand-name span{{color:var(--orange)}}.hero{{position:relative;overflow:hidden;padding:3.1rem 3.2rem;border:1px solid var(--line);border-radius:32px;background:linear-gradient(135deg,{surface} 0%,{('#243654' if dark else '#f9dfc2')} 100%);box-shadow:var(--shadow)}}.hero-copy{{max-width:720px;color:var(--muted)!important;font-size:18px;line-height:1.65}}.eyebrow{{color:var(--orange)!important;font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}}.card,[data-testid="stVerticalBlockBorderWrapper"]{{border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}}.card{{padding:1.25rem 1.4rem}}.mini-label{{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700}}.pill{{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;margin:0 4px 4px 0}}.pill.orange{{background:#fde1c8;color:#a74a1d}}.pill.green{{background:#d9f2e7;color:#1c7559}}.pill.blue{{background:#dce8fa;color:#31527f}}.section-kicker{{display:flex;align-items:center;gap:.65rem;margin:2.1rem 0 1rem}}.section-kicker:after{{content:'';height:1px;background:var(--line);flex:1}}.stage{{padding:1rem;border-radius:18px;background:var(--surface);border:1px solid var(--line)}}.stage-num{{color:var(--orange);font:700 1.35rem 'Space Grotesk'}}.stage-copy{{color:var(--muted);font-size:14px;line-height:1.45}}.stButton>button,.stDownloadButton>button{{min-height:44px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;font-weight:700;font-size:15px;transition:all .2s ease;box-shadow:0 3px 10px #3226180d}}.stButton>button:hover,.stDownloadButton>button:hover{{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 8px 18px #e66f3228}}.stButton>button[kind="primary"]{{background:var(--orange);color:#fffaf2!important;border-color:var(--orange)}}button:focus-visible,input:focus-visible{{outline:3px solid #f3a15d!important;outline-offset:3px}}div[data-testid="stFileUploaderDropzone"]{{border:1.5px dashed var(--orange);border-radius:22px;background:{('#182840' if dark else '#fffdf8')};min-height:130px}}div[data-testid="stFileUploaderDropzone"] *{{color:var(--ink)!important}}[data-testid="stMetric"]{{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}}[data-testid="stMetricValue"]{{font-family:'Space Grotesk'}}.stProgress>div>div>div>div{{background:linear-gradient(90deg,#e66f32,#f3a15d)}}@media(max-width:800px){{.block-container{{padding:1rem 1rem 3rem}}.hero{{padding:2rem 1.4rem;border-radius:24px}}h1{{font-size:2.65rem!important}}}}
+ .hero:after{{content:'+';position:absolute;right:2.3rem;top:1.5rem;color:var(--orange);opacity:.5;font-size:1.6rem}}.card:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover{{transform:translateY(-3px);box-shadow:0 24px 54px #241f1826;border-color:#e66f3280}}.sample-card-title{{font:700 15px 'Space Grotesk';margin:.65rem 0 .15rem}}.sample-status{{min-height:1.4rem;color:var(--orange);font-size:13px;font-weight:700;margin-bottom:.35rem}}.stage-row{{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0}}.stage:hover{{transform:translateY(-3px);border-color:var(--orange)}}.stage-title{{font-weight:700;margin-top:.25rem}} .big-number{{font:700 2rem 'Space Grotesk'}}
+/* Centralized theme contract. Streamlit and BaseWeb selectors are explicit to prevent inherited component colors. */
+:root{{--control-bg:{surface};--control-ink:{ink};--control-border:{'#42506a' if dark else '#b8a995'};--control-hover:{'#243654' if dark else '#f4e6d5'};--disabled-bg:{'#202c40' if dark else '#ece7df'};--disabled-border:{'#35445b' if dark else '#d5cec3'};--disabled-ink:{'#8290a5' if dark else '#857e75'};--menu-bg:{'#182840' if dark else '#fffdf8'};--menu-ink:{'#f8fafc' if dark else '#17263d'};--focus:#f3a15d;--control-shadow:0 3px 10px #3226180d;--menu-shadow:0 12px 30px #0004}}
+header[data-testid="stHeader"]{{background:var(--bg)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}}
+header[data-testid="stHeader"] button,header[data-testid="stHeader"] svg{{color:var(--ink)!important;fill:var(--ink)!important}}
+body,.stApp,[data-testid="stAppViewContainer"],section.main{{background:var(--bg)!important;color:var(--ink)!important}}
+p,span,label,legend,small,li,div{{color:inherit}}
+.brand-name,.brand-name span{{color:var(--ink)!important;font-size:1.35rem!important}}
+.brand-name span{{color:var(--orange)!important}}
+.stButton>button,.stDownloadButton>button{{min-height:44px!important;padding:.55rem 1rem!important;font-size:16px!important;font-weight:700!important;border:1px solid var(--control-border)!important;border-radius:13px!important;background:var(--control-bg)!important;color:var(--control-ink)!important;box-shadow:var(--control-shadow)!important}}
+.stButton>button:hover,.stDownloadButton>button:hover{{background:var(--control-hover)!important;border-color:var(--orange)!important;color:var(--control-ink)!important}}
+.stButton>button:focus-visible,.stDownloadButton>button:focus-visible,button:focus-visible,input:focus-visible{{outline:3px solid var(--focus)!important;outline-offset:2px!important}}
+.stButton>button[kind="primary"],.stDownloadButton>button[kind="primary"]{{background:var(--orange)!important;border-color:var(--orange)!important;color:#fff!important}}
+.stButton>button:disabled,.stDownloadButton>button:disabled{{background:var(--disabled-bg)!important;border-color:var(--disabled-border)!important;color:var(--disabled-ink)!important;opacity:1!important;cursor:not-allowed!important}}
+[data-testid="stSegmentedControl"]{{background:var(--control-bg)!important;border:1px solid var(--control-border)!important;border-radius:14px!important;padding:4px!important}}
+[data-testid="stSegmentedControl"] button,[data-testid="stSegmentedControl"] [role="radio"],div[role="radiogroup"] button{{min-height:44px!important;padding:.55rem 1rem!important;font-size:16px!important;font-weight:700!important;background:var(--control-bg)!important;color:var(--control-ink)!important;border:1px solid transparent!important;border-radius:10px!important}}
+[data-testid="stSegmentedControl"] button:hover,div[role="radiogroup"] button:hover{{background:var(--control-hover)!important;color:var(--control-ink)!important}}
+[data-testid="stSegmentedControl"] button[aria-checked="true"],[data-testid="stSegmentedControl"] [role="radio"][aria-checked="true"],div[role="radiogroup"] button[aria-checked="true"]{{background:var(--orange)!important;color:#fff!important;border-color:var(--orange)!important}}
+[data-testid="stSelectbox"] label,[data-testid="stSegmentedControl"] label{{font-size:16px!important;font-weight:700!important;color:var(--ink)!important}}
+[data-baseweb="select"]{{background:var(--control-bg)!important;border:1px solid var(--control-border)!important;border-radius:12px!important;min-height:44px!important}}
+[data-baseweb="select"] *{{color:var(--control-ink)!important;font-size:16px!important}}
+[data-baseweb="select"] svg{{fill:var(--control-ink)!important}}
+[data-baseweb="menu"],[role="listbox"]{{background:var(--menu-bg)!important;border:1px solid var(--control-border)!important;box-shadow:var(--menu-shadow)!important}}
+[data-baseweb="menu"] *,[role="listbox"] *{{color:var(--menu-ink)!important;font-size:16px!important}}
+[data-baseweb="option"]:hover,[role="option"]:hover{{background:var(--control-hover)!important}}
+[aria-selected="true"]{{background:var(--orange)!important;color:#fff!important}}
+div[data-testid="stFileUploader"]{{background:var(--control-bg)!important;border:1px solid var(--control-border)!important;border-radius:16px!important;padding:.4rem!important}}
+div[data-testid="stFileUploaderDropzone"]{{background:var(--control-bg)!important;border:2px dashed var(--orange)!important;min-height:130px!important}}
+div[data-testid="stFileUploaderDropzone"] *,div[data-testid="stFileUploader"] button{{color:var(--control-ink)!important;font-size:16px!important}}
+div[data-testid="stFileUploader"] button{{background:var(--control-bg)!important;border:1px solid var(--control-border)!important;min-height:44px!important}}
+[data-testid="stImage"] img{{max-height:450px!important;width:auto!important;max-width:100%!important;object-fit:contain!important;margin-left:auto!important;margin-right:auto!important}}
+[data-testid="stMetric"],[data-testid="stVerticalBlockBorderWrapper"],.card,.stage{{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}}
+.stCaption,.footnote,[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p{{color:var(--muted)!important}}
+[data-testid="stSidebar"] p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] [data-testid="stCaptionContainer"]{{color:var(--muted)!important}}
+[data-testid="stSidebar"] [role="combobox"],[data-testid="stSidebar"] [role="combobox"] input,[data-testid="stSidebar"] [data-baseweb="select"]{{background:var(--control-bg)!important;color:var(--control-ink)!important}}
+[data-testid="stSidebar"] [role="combobox"] input{{-webkit-text-fill-color:var(--control-ink)!important}}
+@media(max-width:800px){{.block-container{{padding:1rem 1rem 3rem}}[data-testid="stSegmentedControl"] button,div[role="radiogroup"] button{{font-size:15px!important;padding:.5rem .65rem!important}}}}
+ </style>''', unsafe_allow_html=True)
 
 def logo_html() -> str:
     return '<div class="brand"><div class="brand-mark"><svg width="27" height="27" viewBox="0 0 40 40" fill="none" aria-label="PetVision paw logo"><circle cx="12" cy="10" r="4" fill="#fff7e8"/><circle cx="28" cy="10" r="4" fill="#fff7e8"/><circle cx="7" cy="20" r="4" fill="#fff7e8"/><circle cx="33" cy="20" r="4" fill="#fff7e8"/><path d="M20 18c-7 0-11 5-11 10 0 5 5 8 11 8s11-3 11-8c0-5-4-10-11-10Z" fill="#fff7e8"/></svg></div><div class="brand-name">Pet<span>Vision</span></div></div>'
@@ -161,7 +213,7 @@ def render_pet_detail(index: int, item: dict, original_bgr: np.ndarray) -> None:
 
 def render_analysis(result: dict, original_bgr: np.ndarray, enhanced_bgr: np.ndarray, image_label: str) -> None:
     detections = result["detections"]; species = ", ".join(sorted({item["species"].title() for item in detections})) or "None"; st.markdown('<div class="section-kicker"><span class="eyebrow">Live result</span></div>', unsafe_allow_html=True)
-    a, b, c, d = st.columns(4); a.metric("Pets found", len(detections)); b.metric("Species", species); c.metric("Enhancement", result["enhancement_action"].title()); d.metric("Inference", f"{result['processing_time_ms']:.0f} ms"); st.caption(f"{image_label} · CPU inference · breed models use original-image crops")
+    a, b, c, d = st.columns(4); a.metric("Pets found", len(detections)); b.metric("Species", species); c.metric("Enhancement", result["enhancement_action"].title()); d.metric("Inference", f"{result['processing_time_ms']:.0f} ms"); st.caption(f"{image_label} · {result.get('inference_device', 'configured device')} · breed models use original-image crops")
     if not detections: st.markdown('<div class="card"><h3>Nothing furry in this frame</h3><p>No cat or dog cleared the detector threshold. Try a closer, brighter image or adjust the confidence setting.</p></div>', unsafe_allow_html=True)
     else:
         selected = st.session_state.get("selected_pet", 0); st.image(annotated_image(original_bgr, detections, selected), width="stretch"); labels = [f"{i + 1} · {item['species'].title()} · {item['detection_confidence']:.0%}" for i, item in enumerate(detections)]; choice = st.selectbox("Focus a detection", labels, index=min(selected, len(labels) - 1)); st.session_state["selected_pet"] = labels.index(choice); render_pet_detail(st.session_state["selected_pet"], detections[st.session_state["selected_pet"]], original_bgr)
@@ -190,10 +242,11 @@ def render_home() -> None:
     st.image(cv2.cvtColor(source, cv2.COLOR_BGR2RGB), caption=f"Ready to analyze · {label}", width="stretch")
     if source_key != st.session_state.get("source_key"): st.session_state.update(last_result=None, source_key=source_key)
     mode = st.segmented_control("Detection mode", list(MODE_CONFIG), default="Adaptive V1", key="home_mode")
-    compatible, reason = rejection_compatible(mode)
+    runtime_device = st.session_state["runtime_device"]
+    compatible, reason = rejection_compatible(mode, runtime_device)
     rejection_enabled = st.checkbox("Enable frozen unknown-animal rejection", value=False,
                                     disabled=not compatible, key="home_rejection")
-    if not compatible: st.caption(f"Rejection unavailable in this CPU configuration: {reason}")
+    if not compatible: st.caption(f"Rejection unavailable for this configuration: {reason}")
     if not compatible: rejection_enabled = False
     c1, c2 = st.columns([1.1, 1])
     with c1: analyze = st.button("Analyze a Pet", type="primary", width="stretch")
@@ -204,10 +257,10 @@ def render_home() -> None:
     if analyze:
         paths = model_paths()
         try:
-            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled)
+            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device)
             with st.status("Running the real PetVision pipeline", expanded=True) as status:
                 st.write("Measuring image quality"); result = pipeline.predict(source); st.write("Detecting cats and dogs"); st.write("Classifying original-image crops"); status.update(label="Analysis complete", state="complete", expanded=False)
-            enhanced = pipeline.enhancer.process(source).image if MODE_CONFIG[mode]["adaptive"] else source; st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline)
+            result["inference_device"] = device_description(runtime_device); enhanced = pipeline.enhancer.process(source).image if MODE_CONFIG[mode]["adaptive"] else source; st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline)
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"PetVision could not complete this run: {exc}")
     if st.session_state.get("last_result") is not None: render_analysis(st.session_state["last_result"], st.session_state["last_original"], st.session_state["last_enhanced"], st.session_state.get("last_label", "Image"))
 
@@ -225,15 +278,16 @@ def render_quality_lab() -> None:
     if analyzer: render_quality(analyzer.measure(source), "Original measurements"); render_quality(analyzer.measure(modified), "Modified measurements")
     left, right = st.columns(2); left.image(cv2.cvtColor(source, cv2.COLOR_BGR2RGB), caption="Original", width="stretch"); right.image(cv2.cvtColor(modified, cv2.COLOR_BGR2RGB), caption="Modified in memory", width="stretch")
     mode = st.segmented_control("Run modified image with", list(MODE_CONFIG), default="Adaptive V1", key="lab_mode")
-    compatible, reason = rejection_compatible(mode)
+    runtime_device = st.session_state["runtime_device"]
+    compatible, reason = rejection_compatible(mode, runtime_device)
     rejection_enabled = st.checkbox("Enable frozen unknown-animal rejection", value=False,
                                     disabled=not compatible, key="lab_rejection")
-    if not compatible: st.caption(f"Rejection unavailable in this CPU configuration: {reason}")
+    if not compatible: st.caption(f"Rejection unavailable for this configuration: {reason}")
     if not compatible: rejection_enabled = False
     if st.button("Analyze modified image", type="primary", width="stretch"):
         paths = model_paths()
         try:
-            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled); result = pipeline.predict(modified); enhanced = pipeline.enhancer.process(modified).image if MODE_CONFIG[mode]["adaptive"] else modified; st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
+            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device); result = pipeline.predict(modified); result["inference_device"] = device_description(runtime_device); enhanced = pipeline.enhancer.process(modified).image if MODE_CONFIG[mode]["adaptive"] else modified; st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"Lab analysis failed: {exc}")
 
 def render_how() -> None:
@@ -305,13 +359,22 @@ def render_about() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="PetVision · Discover the story", page_icon="🐾", layout="wide", initial_sidebar_state="expanded")
-    for key, default in (("dark_mode", False), ("section", "home"), ("selected_pet", 0), ("last_result", None), ("uploader_version", 0)): st.session_state.setdefault(key, default)
+    for key, default in (("dark_mode", False), ("section", "home"), ("selected_pet", 0), ("last_result", None), ("uploader_version", 0), ("device_preference", "Auto")): st.session_state.setdefault(key, default)
     inject_theme(st.session_state["dark_mode"])
     with st.sidebar:
         st.markdown(logo_html(), unsafe_allow_html=True); st.caption("A curious lens for cats, dogs and the pixels around them."); st.divider()
         for key, (number, label) in NAV_ITEMS.items():
             if st.button(f"{number}   {label}", key=f"nav_{key}", type="primary" if st.session_state["section"] == key else "secondary", width="stretch"): st.session_state["section"] = key; st.rerun()
-        st.divider(); st.toggle("Night mode", key="dark_mode", help="Use the deeper navy canvas for low-light demos."); st.caption("Runtime: CPU-only\n\nModels: cached\n\nBackend: PetVisionPipeline")
+        st.divider()
+        st.selectbox("Inference device", ["Auto", "CPU", "GPU (CUDA)"], key="device_preference", help="Auto prefers CUDA when it is available.")
+        runtime_device = resolve_device(st.session_state["device_preference"])
+        st.session_state["runtime_device"] = runtime_device
+        if st.session_state["device_preference"] == "GPU (CUDA)" and runtime_device == "cpu":
+            st.warning("CUDA is unavailable in this environment, so inference is falling back to CPU. Frozen unknown-animal rejection requires CUDA and remains unavailable.")
+        elif st.session_state["device_preference"] == "Auto" and runtime_device == "cpu":
+            st.caption("CUDA is unavailable; Auto is using CPU. Frozen unknown-animal rejection requires CUDA.")
+        st.caption(f"Runtime: {device_description(runtime_device)}\n\nModels: cached per device\n\nBackend: PetVisionPipeline")
+        st.toggle("Night mode", key="dark_mode", help="Use the deeper navy canvas for low-light demos.")
     {"home": render_home, "lab": render_quality_lab, "how": render_how, "performance": render_performance_final, "about": render_about}[st.session_state["section"]]()
 
 if __name__ == "__main__": main()
