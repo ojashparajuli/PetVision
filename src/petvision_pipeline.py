@@ -17,6 +17,7 @@ from PIL import Image
 
 from src.detection.yolo_detector import YOLODetector
 from src.preprocessing.adaptive_enhancer import AdaptiveEnhancer, Enhancement
+from src.preprocessing.adaptive_enhancer_v2 import AdaptiveEnhancerV2, EnhancementV2
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -87,7 +88,8 @@ class PetVisionPipeline:
 
     def __init__(self, *, detector=None, enhancer=None, classifiers=None,
                  detector_model_path=None, detection_confidence=0.25,
-                 adaptive_enhancement=True, rejection_policy=None, model_root=None):
+                 adaptive_enhancement=True, rejection_policy=None, model_root=None,
+                 enhancement_policy="v1"):
         self.rejection_policy = copy.deepcopy(rejection_policy)
         self.model_root = Path(model_root) if model_root is not None else PROJECT_ROOT / "models"
         if rejection_policy is not None:
@@ -100,6 +102,8 @@ class PetVisionPipeline:
                 not math.isfinite(detection_confidence) or \
                 not 0 < detection_confidence < 1:
             raise ValueError("detection_confidence must be between 0 and 1")
+        if enhancement_policy not in ("v1", "v2"):
+            raise ValueError("enhancement_policy must be 'v1' or 'v2'")
 
         model_path = Path(detector_model_path or self.model_root / "yolo11n.pt")
         context = (self.rejection_policy or {}).get("context")
@@ -122,12 +126,20 @@ class PetVisionPipeline:
                 raise ModelLoadError(f"Could not load YOLO checkpoint: {model_path}") from exc
 
         self.detector = detector
-        self.enhancer = enhancer if enhancer is not None else AdaptiveEnhancer()
+        if enhancer is not None:
+            self.enhancer = enhancer
+        elif enhancement_policy == "v2":
+            self.enhancer = AdaptiveEnhancerV2()
+        else:
+            self.enhancer = AdaptiveEnhancer()
         self.adaptive_enhancement = adaptive_enhancement
+        self.enhancement_policy = enhancement_policy
         self._classifiers = dict(classifiers) if classifiers is not None else {}
         if context:
             if getattr(detector, "settings", None) != context.get("detector_settings"):
                 raise ValueError("Rejection policy detector settings mismatch")
+            if context.get("enhancement_policy", enhancement_policy) != enhancement_policy:
+                raise ValueError("Rejection policy enhancement policy mismatch")
             if asdict(self.enhancer.thresholds) != context.get("enhancement_thresholds"):
                 raise ValueError("Rejection policy enhancement thresholds mismatch")
 
@@ -162,7 +174,8 @@ class PetVisionPipeline:
                 raise ModelLoadError("Rejection policy classifier provenance mismatch")
         return classifier
 
-    def predict(self, image, *, adaptive_enhancement=None, measure_quality=True):
+    def predict(self, image, *, adaptive_enhancement=None, measure_quality=True,
+                enhancement_policy=None):
         """Return image quality, enhancement, timing, and every pet prediction.
 
         A missing detector model raises ``ModelLoadError`` at construction.
@@ -183,17 +196,30 @@ class PetVisionPipeline:
             raise ValueError("Per-call enhancement differs from rejection policy")
         if not isinstance(measure_quality, bool):
             raise ValueError("measure_quality must be a bool")
+        policy = self.enhancement_policy if enhancement_policy is None \
+            else enhancement_policy
+        if policy not in ("v1", "v2"):
+            raise ValueError("enhancement_policy must be 'v1' or 'v2'")
+        if context and context.get("enhancement_policy", self.enhancement_policy) != policy:
+            raise ValueError("Per-call enhancement policy differs from rejection policy")
+        if enhancement_policy is not None and enhancement_policy != self.enhancement_policy:
+            if self.enhancer.__class__ in (AdaptiveEnhancer, AdaptiveEnhancerV2):
+                enhancer = AdaptiveEnhancerV2() if policy == "v2" else AdaptiveEnhancer()
+            else:
+                enhancer = self.enhancer
+        else:
+            enhancer = self.enhancer
         original = _bgr_image(image)
 
         try:
             if enabled:
-                enhanced = self.enhancer.process(original)
+                enhanced = enhancer.process(original)
                 selected = enhanced.image
                 quality = enhanced.measurements
                 action = enhanced.action.value
             else:
                 selected = original
-                quality = self.enhancer.analyzer.measure(original) if measure_quality else None
+                quality = enhancer.analyzer.measure(original) if measure_quality else None
                 action = Enhancement.NONE.value
         except (TypeError, ValueError) as exc:
             raise InvalidImageError(f"Could not assess image quality: {exc}") from exc
@@ -262,6 +288,7 @@ class PetVisionPipeline:
         result = {"image_quality": asdict(quality) if quality is not None else None,
                 "enhancement_action": action,
                 "adaptive_enhancement_enabled": enabled,
+                "enhancement_policy": policy,
                 "detections": detections,
                 "processing_time_ms": (time.perf_counter() - start) * 1000}
         if self.rejection_policy is not None:
