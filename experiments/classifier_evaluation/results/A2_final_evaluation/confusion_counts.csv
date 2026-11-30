@@ -1,0 +1,556 @@
+arm,scope,true_label,predicted_label,count
+A,cat,cat::Abyssinian,cat::Abyssinian,9
+A,cat,cat::Abyssinian,cat::American Bobtail,2
+A,cat,cat::Abyssinian,cat::American Shorthair,4
+A,cat,cat::Abyssinian,cat::Bengal,5
+A,cat,cat::Abyssinian,cat::Bombay,3
+A,cat,cat::Abyssinian,cat::British Shorthair,1
+A,cat,cat::Abyssinian,cat::Devon Rex,2
+A,cat,cat::Abyssinian,cat::Egyptian Mau,1
+A,cat,cat::Abyssinian,cat::Himalayan,1
+A,cat,cat::Abyssinian,cat::Manx,5
+A,cat,cat::Abyssinian,cat::Ocicat,1
+A,cat,cat::Abyssinian,cat::Russian Blue,1
+A,cat,cat::American Bobtail,cat::Abyssinian,2
+A,cat,cat::American Bobtail,cat::American Bobtail,13
+A,cat,cat::American Bobtail,cat::American Shorthair,21
+A,cat,cat::American Bobtail,cat::Bengal,15
+A,cat,cat::American Bobtail,cat::Bombay,9
+A,cat,cat::American Bobtail,cat::British Shorthair,2
+A,cat,cat::American Bobtail,cat::Egyptian Mau,4
+A,cat,cat::American Bobtail,cat::Japanese Bobtail,1
+A,cat,cat::American Bobtail,cat::Maine Coon,13
+A,cat,cat::American Bobtail,cat::Manx,36
+A,cat,cat::American Bobtail,cat::Munchkin,1
+A,cat,cat::American Bobtail,cat::Norwegian Forest Cat,9
+A,cat,cat::American Bobtail,cat::Oriental Short Hair,3
+A,cat,cat::American Bobtail,cat::Persian,2
+A,cat,cat::American Bobtail,cat::Pixiebob,1
+A,cat,cat::American Bobtail,cat::Ragdoll,2
+A,cat,cat::American Bobtail,cat::Russian Blue,2
+A,cat,cat::American Bobtail,cat::Scottish Fold,1
+A,cat,cat::American Bobtail,cat::Siamese,2
+A,cat,cat::American Bobtail,cat::Tonkinese,1
+A,cat,cat::American Bobtail,cat::Turkish Angora,4
+A,cat,cat::American Bobtail,cat::Turkish Van,4
+A,cat,cat::American Curl,cat::American Shorthair,4
+A,cat,cat::American Curl,cat::Bombay,1
+A,cat,cat::American Curl,cat::British Shorthair,1
+A,cat,cat::American Curl,cat::Burmese,1
+A,cat,cat::American Curl,cat::Exotic Shorthair,3
+A,cat,cat::American Curl,cat::Maine Coon,1
+A,cat,cat::American Curl,cat::Manx,1
+A,cat,cat::American Curl,cat::Norwegian Forest Cat,2
+A,cat,cat::American Curl,cat::Persian,1
+A,cat,cat::American Curl,cat::Russian Blue,1
+A,cat,cat::American Curl,cat::Scottish Fold,3
+A,cat,cat::American Curl,cat::Siamese,1
+A,cat,cat::American Curl,cat::Siberian,1
+A,cat,cat::American Curl,cat::Turkish Van,1
+A,cat,cat::American Shorthair,cat::Abyssinian,5
+A,cat,cat::American Shorthair,cat::American Bobtail,24
+A,cat,cat::American Shorthair,cat::American Shorthair,372
+A,cat,cat::American Shorthair,cat::Bengal,50
+A,cat,cat::American Shorthair,cat::Bombay,78
+A,cat,cat::American Shorthair,cat::British Shorthair,8
+A,cat,cat::American Shorthair,cat::Burmese,3
+A,cat,cat::American Shorthair,cat::Devon Rex,1
+A,cat,cat::American Shorthair,cat::Egyptian Mau,10
+A,cat,cat::American Shorthair,cat::Exotic Shorthair,6
+A,cat,cat::American Shorthair,cat::Maine Coon,22
+A,cat,cat::American Shorthair,cat::Manx,50
+A,cat,cat::American Shorthair,cat::Munchkin,2
+A,cat,cat::American Shorthair,cat::Norwegian Forest Cat,2
+A,cat,cat::American Shorthair,cat::Oriental Short Hair,4
+A,cat,cat::American Shorthair,cat::Persian,4
+A,cat,cat::American Shorthair,cat::Pixiebob,1
+A,cat,cat::American Shorthair,cat::Ragdoll,2
+A,cat,cat::American Shorthair,cat::Russian Blue,25
+A,cat,cat::American Shorthair,cat::Scottish Fold,1
+A,cat,cat::American Shorthair,cat::Siamese,10
+A,cat,cat::American Shorthair,cat::Snowshoe,6
+A,cat,cat::American Shorthair,cat::Sphynx - Hairless Cat,3
+A,cat,cat::American Shorthair,cat::Turkish Angora,10
+A,cat,cat::American Shorthair,cat::Turkish Van,33
+A,cat,cat::Balinese,cat::Balinese,4
+A,cat,cat::Balinese,cat::British Shorthair,1
+A,cat,cat::Balinese,cat::Cornish Rex,1
+A,cat,cat::Balinese,cat::Himalayan,3
+A,cat,cat::Balinese,cat::Maine Coon,1
+A,cat,cat::Balinese,cat::Ragdoll,17
+A,cat,cat::Balinese,cat::Scottish Fold,1
+A,cat,cat::Balinese,cat::Siamese,5
+A,cat,cat::Balinese,cat::Snowshoe,2
+A,cat,cat::Balinese,cat::Turkish Angora,2
+A,cat,cat::Balinese,cat::Turkish Van,1
+A,cat,cat::Bengal,cat::Abyssinian,4
+A,cat,cat::Bengal,cat::American Bobtail,1
+A,cat,cat::Bengal,cat::American Shorthair,26
+A,cat,cat::Bengal,cat::Bengal,277
+A,cat,cat::Bengal,cat::Birman,1
+A,cat,cat::Bengal,cat::Bombay,4
+A,cat,cat::Bengal,cat::British Shorthair,2
+A,cat,cat::Bengal,cat::Egyptian Mau,8
+A,cat,cat::Bengal,cat::Exotic Shorthair,4
+A,cat,cat::Bengal,cat::Maine Coon,4
+A,cat,cat::Bengal,cat::Manx,16
+A,cat,cat::Bengal,cat::Munchkin,1
+A,cat,cat::Bengal,cat::Norwegian Forest Cat,2
+A,cat,cat::Bengal,cat::Ocicat,6
+A,cat,cat::Bengal,cat::Oriental Short Hair,1
+A,cat,cat::Bengal,cat::Persian,2
+A,cat,cat::Bengal,cat::Pixiebob,2
+A,cat,cat::Bengal,cat::Ragdoll,1
+A,cat,cat::Bengal,cat::Siamese,5
+A,cat,cat::Bengal,cat::Snowshoe,1
+A,cat,cat::Birman,cat::Balinese,2
+A,cat,cat::Birman,cat::Burmese,1
+A,cat,cat::Birman,cat::Himalayan,6
+A,cat,cat::Birman,cat::Persian,1
+A,cat,cat::Birman,cat::Ragdoll,20
+A,cat,cat::Birman,cat::Snowshoe,1
+A,cat,cat::Birman,cat::Tonkinese,2
+A,cat,cat::Bombay,cat::American Bobtail,6
+A,cat,cat::Bombay,cat::American Shorthair,26
+A,cat,cat::Bombay,cat::Bengal,2
+A,cat,cat::Bombay,cat::Bombay,203
+A,cat,cat::Bombay,cat::British Shorthair,1
+A,cat,cat::Bombay,cat::Cornish Rex,1
+A,cat,cat::Bombay,cat::Havana,2
+A,cat,cat::Bombay,cat::Maine Coon,3
+A,cat,cat::Bombay,cat::Manx,9
+A,cat,cat::Bombay,cat::Oriental Short Hair,7
+A,cat,cat::Bombay,cat::Persian,2
+A,cat,cat::Bombay,cat::Ragdoll,1
+A,cat,cat::Bombay,cat::Scottish Fold,2
+A,cat,cat::Bombay,cat::Siamese,1
+A,cat,cat::Bombay,cat::Turkish Angora,1
+A,cat,cat::British Shorthair,cat::American Bobtail,3
+A,cat,cat::British Shorthair,cat::American Shorthair,15
+A,cat,cat::British Shorthair,cat::Bengal,1
+A,cat,cat::British Shorthair,cat::Bombay,8
+A,cat,cat::British Shorthair,cat::British Shorthair,14
+A,cat,cat::British Shorthair,cat::Burmese,1
+A,cat,cat::British Shorthair,cat::Chartreux,1
+A,cat,cat::British Shorthair,cat::Exotic Shorthair,3
+A,cat,cat::British Shorthair,cat::Havana,1
+A,cat,cat::British Shorthair,cat::Korat,1
+A,cat,cat::British Shorthair,cat::Maine Coon,1
+A,cat,cat::British Shorthair,cat::Manx,6
+A,cat,cat::British Shorthair,cat::Norwegian Forest Cat,1
+A,cat,cat::British Shorthair,cat::Oriental Short Hair,2
+A,cat,cat::British Shorthair,cat::Persian,4
+A,cat,cat::British Shorthair,cat::Ragdoll,1
+A,cat,cat::British Shorthair,cat::Russian Blue,7
+A,cat,cat::British Shorthair,cat::Scottish Fold,2
+A,cat,cat::British Shorthair,cat::Siamese,3
+A,cat,cat::British Shorthair,cat::Snowshoe,1
+A,cat,cat::British Shorthair,cat::Turkish Angora,2
+A,cat,cat::British Shorthair,cat::Turkish Van,7
+A,cat,cat::Burmese,cat::American Shorthair,4
+A,cat,cat::Burmese,cat::Bengal,1
+A,cat,cat::Burmese,cat::Bombay,9
+A,cat,cat::Burmese,cat::Burmese,12
+A,cat,cat::Burmese,cat::Chartreux,1
+A,cat,cat::Burmese,cat::Himalayan,1
+A,cat,cat::Burmese,cat::Maine Coon,1
+A,cat,cat::Burmese,cat::Manx,1
+A,cat,cat::Burmese,cat::Ragdoll,3
+A,cat,cat::Burmese,cat::Russian Blue,2
+A,cat,cat::Burmese,cat::Siamese,10
+A,cat,cat::Burmese,cat::Snowshoe,2
+A,cat,cat::Burmese,cat::Tonkinese,3
+A,cat,cat::Chartreux,cat::American Shorthair,1
+A,cat,cat::Chartreux,cat::British Shorthair,1
+A,cat,cat::Chartreux,cat::Persian,1
+A,cat,cat::Chartreux,cat::Russian Blue,7
+A,cat,cat::Chartreux,cat::Siamese,2
+A,cat,cat::Cornish Rex,cat::American Bobtail,1
+A,cat,cat::Cornish Rex,cat::American Shorthair,1
+A,cat,cat::Cornish Rex,cat::Bengal,1
+A,cat,cat::Cornish Rex,cat::Cornish Rex,12
+A,cat,cat::Cornish Rex,cat::Devon Rex,1
+A,cat,cat::Cornish Rex,cat::Manx,1
+A,cat,cat::Cornish Rex,cat::Oriental Short Hair,1
+A,cat,cat::Cornish Rex,cat::Sphynx - Hairless Cat,3
+A,cat,cat::Cornish Rex,cat::Turkish Van,3
+A,cat,cat::Devon Rex,cat::Cornish Rex,4
+A,cat,cat::Devon Rex,cat::Devon Rex,3
+A,cat,cat::Devon Rex,cat::Manx,2
+A,cat,cat::Devon Rex,cat::Norwegian Forest Cat,1
+A,cat,cat::Devon Rex,cat::Oriental Short Hair,1
+A,cat,cat::Devon Rex,cat::Ragdoll,1
+A,cat,cat::Devon Rex,cat::Selkirk Rex,1
+A,cat,cat::Devon Rex,cat::Sphynx - Hairless Cat,1
+A,cat,cat::Devon Rex,cat::Turkish Angora,2
+A,cat,cat::Devon Rex,cat::Turkish Van,2
+A,cat,cat::Egyptian Mau,cat::American Shorthair,8
+A,cat,cat::Egyptian Mau,cat::Bengal,11
+A,cat,cat::Egyptian Mau,cat::Bombay,2
+A,cat,cat::Egyptian Mau,cat::Egyptian Mau,15
+A,cat,cat::Egyptian Mau,cat::Manx,3
+A,cat,cat::Egyptian Mau,cat::Ocicat,3
+A,cat,cat::Egyptian Mau,cat::Oriental Short Hair,1
+A,cat,cat::Egyptian Mau,cat::Pixiebob,1
+A,cat,cat::Exotic Shorthair,cat::American Bobtail,3
+A,cat,cat::Exotic Shorthair,cat::American Shorthair,6
+A,cat,cat::Exotic Shorthair,cat::Bengal,5
+A,cat,cat::Exotic Shorthair,cat::Bombay,2
+A,cat,cat::Exotic Shorthair,cat::British Shorthair,4
+A,cat,cat::Exotic Shorthair,cat::Egyptian Mau,1
+A,cat,cat::Exotic Shorthair,cat::Exotic Shorthair,16
+A,cat,cat::Exotic Shorthair,cat::Himalayan,3
+A,cat,cat::Exotic Shorthair,cat::Japanese Bobtail,1
+A,cat,cat::Exotic Shorthair,cat::Manx,3
+A,cat,cat::Exotic Shorthair,cat::Munchkin,1
+A,cat,cat::Exotic Shorthair,cat::Ocicat,1
+A,cat,cat::Exotic Shorthair,cat::Oriental Short Hair,1
+A,cat,cat::Exotic Shorthair,cat::Persian,11
+A,cat,cat::Exotic Shorthair,cat::Ragdoll,1
+A,cat,cat::Exotic Shorthair,cat::Russian Blue,1
+A,cat,cat::Exotic Shorthair,cat::Scottish Fold,3
+A,cat,cat::Exotic Shorthair,cat::Siamese,1
+A,cat,cat::Exotic Shorthair,cat::Turkish Angora,3
+A,cat,cat::Exotic Shorthair,cat::Turkish Van,3
+A,cat,cat::Havana,cat::American Shorthair,3
+A,cat,cat::Havana,cat::Bombay,12
+A,cat,cat::Havana,cat::Havana,8
+A,cat,cat::Havana,cat::Maine Coon,1
+A,cat,cat::Havana,cat::Manx,1
+A,cat,cat::Havana,cat::Nebelung,1
+A,cat,cat::Havana,cat::Persian,1
+A,cat,cat::Himalayan,cat::Burmese,1
+A,cat,cat::Himalayan,cat::Exotic Shorthair,1
+A,cat,cat::Himalayan,cat::Himalayan,85
+A,cat,cat::Himalayan,cat::Maine Coon,6
+A,cat,cat::Himalayan,cat::Nebelung,1
+A,cat,cat::Himalayan,cat::Persian,34
+A,cat,cat::Himalayan,cat::Ragdoll,53
+A,cat,cat::Himalayan,cat::Russian Blue,1
+A,cat,cat::Himalayan,cat::Scottish Fold,1
+A,cat,cat::Himalayan,cat::Siamese,4
+A,cat,cat::Himalayan,cat::Snowshoe,1
+A,cat,cat::Himalayan,cat::Turkish Angora,3
+A,cat,cat::Himalayan,cat::Turkish Van,2
+A,cat,cat::Japanese Bobtail,cat::Abyssinian,1
+A,cat,cat::Japanese Bobtail,cat::American Bobtail,2
+A,cat,cat::Japanese Bobtail,cat::American Shorthair,2
+A,cat,cat::Japanese Bobtail,cat::Bengal,1
+A,cat,cat::Japanese Bobtail,cat::Bombay,3
+A,cat,cat::Japanese Bobtail,cat::Manx,3
+A,cat,cat::Japanese Bobtail,cat::Munchkin,1
+A,cat,cat::Japanese Bobtail,cat::Russian Blue,1
+A,cat,cat::Japanese Bobtail,cat::Siamese,2
+A,cat,cat::Japanese Bobtail,cat::Turkish Angora,1
+A,cat,cat::Japanese Bobtail,cat::Turkish Van,2
+A,cat,cat::Korat,cat::American Shorthair,1
+A,cat,cat::Korat,cat::British Shorthair,1
+A,cat,cat::Korat,cat::Havana,1
+A,cat,cat::Korat,cat::Nebelung,1
+A,cat,cat::Korat,cat::Russian Blue,5
+A,cat,cat::Korat,cat::Tonkinese,1
+A,cat,cat::Maine Coon,cat::American Bobtail,4
+A,cat,cat::Maine Coon,cat::American Curl,1
+A,cat,cat::Maine Coon,cat::American Shorthair,10
+A,cat,cat::Maine Coon,cat::Bengal,8
+A,cat,cat::Maine Coon,cat::Bombay,6
+A,cat,cat::Maine Coon,cat::British Shorthair,1
+A,cat,cat::Maine Coon,cat::Exotic Shorthair,1
+A,cat,cat::Maine Coon,cat::Maine Coon,112
+A,cat,cat::Maine Coon,cat::Manx,11
+A,cat,cat::Maine Coon,cat::Norwegian Forest Cat,18
+A,cat,cat::Maine Coon,cat::Ocicat,1
+A,cat,cat::Maine Coon,cat::Persian,13
+A,cat,cat::Maine Coon,cat::Ragdoll,6
+A,cat,cat::Maine Coon,cat::Selkirk Rex,1
+A,cat,cat::Maine Coon,cat::Siamese,1
+A,cat,cat::Maine Coon,cat::Siberian,2
+A,cat,cat::Maine Coon,cat::Turkish Angora,3
+A,cat,cat::Maine Coon,cat::Turkish Van,1
+A,cat,cat::Manx,cat::Abyssinian,1
+A,cat,cat::Manx,cat::American Bobtail,17
+A,cat,cat::Manx,cat::American Shorthair,62
+A,cat,cat::Manx,cat::Bengal,22
+A,cat,cat::Manx,cat::Bombay,24
+A,cat,cat::Manx,cat::British Shorthair,8
+A,cat,cat::Manx,cat::Devon Rex,2
+A,cat,cat::Manx,cat::Egyptian Mau,4
+A,cat,cat::Manx,cat::Exotic Shorthair,4
+A,cat,cat::Manx,cat::Maine Coon,18
+A,cat,cat::Manx,cat::Manx,75
+A,cat,cat::Manx,cat::Munchkin,1
+A,cat,cat::Manx,cat::Nebelung,3
+A,cat,cat::Manx,cat::Norwegian Forest Cat,2
+A,cat,cat::Manx,cat::Ocicat,1
+A,cat,cat::Manx,cat::Oriental Short Hair,2
+A,cat,cat::Manx,cat::Persian,5
+A,cat,cat::Manx,cat::Pixiebob,7
+A,cat,cat::Manx,cat::Ragdoll,1
+A,cat,cat::Manx,cat::Russian Blue,6
+A,cat,cat::Manx,cat::Scottish Fold,1
+A,cat,cat::Manx,cat::Siamese,2
+A,cat,cat::Manx,cat::Snowshoe,5
+A,cat,cat::Manx,cat::Turkish Angora,4
+A,cat,cat::Manx,cat::Turkish Van,25
+A,cat,cat::Munchkin,cat::American Bobtail,1
+A,cat,cat::Munchkin,cat::American Shorthair,3
+A,cat,cat::Munchkin,cat::Bengal,2
+A,cat,cat::Munchkin,cat::Bombay,2
+A,cat,cat::Munchkin,cat::British Shorthair,3
+A,cat,cat::Munchkin,cat::Egyptian Mau,1
+A,cat,cat::Munchkin,cat::Exotic Shorthair,1
+A,cat,cat::Munchkin,cat::Japanese Bobtail,1
+A,cat,cat::Munchkin,cat::Maine Coon,1
+A,cat,cat::Munchkin,cat::Manx,3
+A,cat,cat::Munchkin,cat::Munchkin,1
+A,cat,cat::Munchkin,cat::Norwegian Forest Cat,1
+A,cat,cat::Munchkin,cat::Persian,2
+A,cat,cat::Munchkin,cat::Ragdoll,1
+A,cat,cat::Munchkin,cat::Russian Blue,1
+A,cat,cat::Munchkin,cat::Scottish Fold,1
+A,cat,cat::Munchkin,cat::Siamese,1
+A,cat,cat::Munchkin,cat::Turkish Angora,1
+A,cat,cat::Nebelung,cat::American Bobtail,1
+A,cat,cat::Nebelung,cat::American Shorthair,2
+A,cat,cat::Nebelung,cat::Bombay,1
+A,cat,cat::Nebelung,cat::Manx,1
+A,cat,cat::Nebelung,cat::Nebelung,14
+A,cat,cat::Nebelung,cat::Russian Blue,2
+A,cat,cat::Nebelung,cat::Turkish Angora,1
+A,cat,cat::Norwegian Forest Cat,cat::American Bobtail,4
+A,cat,cat::Norwegian Forest Cat,cat::American Shorthair,5
+A,cat,cat::Norwegian Forest Cat,cat::Bengal,2
+A,cat,cat::Norwegian Forest Cat,cat::Bombay,1
+A,cat,cat::Norwegian Forest Cat,cat::British Shorthair,1
+A,cat,cat::Norwegian Forest Cat,cat::Maine Coon,15
+A,cat,cat::Norwegian Forest Cat,cat::Manx,4
+A,cat,cat::Norwegian Forest Cat,cat::Nebelung,2
+A,cat,cat::Norwegian Forest Cat,cat::Norwegian Forest Cat,28
+A,cat,cat::Norwegian Forest Cat,cat::Oriental Short Hair,1
+A,cat,cat::Norwegian Forest Cat,cat::Persian,8
+A,cat,cat::Norwegian Forest Cat,cat::Pixiebob,1
+A,cat,cat::Norwegian Forest Cat,cat::Ragdoll,5
+A,cat,cat::Norwegian Forest Cat,cat::Selkirk Rex,1
+A,cat,cat::Norwegian Forest Cat,cat::Siberian,3
+A,cat,cat::Norwegian Forest Cat,cat::Turkish Angora,3
+A,cat,cat::Norwegian Forest Cat,cat::Turkish Van,3
+A,cat,cat::Ocicat,cat::American Shorthair,2
+A,cat,cat::Ocicat,cat::Bengal,12
+A,cat,cat::Ocicat,cat::Egyptian Mau,1
+A,cat,cat::Ocicat,cat::Manx,1
+A,cat,cat::Ocicat,cat::Pixiebob,1
+A,cat,cat::Oriental Long Hair,cat::Bengal,1
+A,cat,cat::Oriental Long Hair,cat::Bombay,1
+A,cat,cat::Oriental Long Hair,cat::Manx,2
+A,cat,cat::Oriental Long Hair,cat::Snowshoe,1
+A,cat,cat::Oriental Short Hair,cat::Abyssinian,1
+A,cat,cat::Oriental Short Hair,cat::American Bobtail,5
+A,cat,cat::Oriental Short Hair,cat::American Shorthair,13
+A,cat,cat::Oriental Short Hair,cat::Bengal,2
+A,cat,cat::Oriental Short Hair,cat::Bombay,13
+A,cat,cat::Oriental Short Hair,cat::Devon Rex,1
+A,cat,cat::Oriental Short Hair,cat::Egyptian Mau,2
+A,cat,cat::Oriental Short Hair,cat::Exotic Shorthair,1
+A,cat,cat::Oriental Short Hair,cat::Havana,1
+A,cat,cat::Oriental Short Hair,cat::Manx,6
+A,cat,cat::Oriental Short Hair,cat::Ocicat,2
+A,cat,cat::Oriental Short Hair,cat::Oriental Short Hair,7
+A,cat,cat::Oriental Short Hair,cat::Ragdoll,3
+A,cat,cat::Oriental Short Hair,cat::Russian Blue,2
+A,cat,cat::Oriental Short Hair,cat::Siamese,5
+A,cat,cat::Oriental Short Hair,cat::Snowshoe,1
+A,cat,cat::Oriental Short Hair,cat::Sphynx - Hairless Cat,1
+A,cat,cat::Oriental Short Hair,cat::Tonkinese,1
+A,cat,cat::Oriental Short Hair,cat::Turkish Angora,1
+A,cat,cat::Oriental Short Hair,cat::Turkish Van,3
+A,cat,cat::Persian,cat::American Bobtail,5
+A,cat,cat::Persian,cat::American Shorthair,5
+A,cat,cat::Persian,cat::Bengal,1
+A,cat,cat::Persian,cat::British Shorthair,2
+A,cat,cat::Persian,cat::Exotic Shorthair,8
+A,cat,cat::Persian,cat::Himalayan,19
+A,cat,cat::Persian,cat::Maine Coon,11
+A,cat,cat::Persian,cat::Manx,3
+A,cat,cat::Persian,cat::Nebelung,2
+A,cat,cat::Persian,cat::Norwegian Forest Cat,10
+A,cat,cat::Persian,cat::Persian,496
+A,cat,cat::Persian,cat::Ragamuffin,1
+A,cat,cat::Persian,cat::Ragdoll,10
+A,cat,cat::Persian,cat::Scottish Fold,2
+A,cat,cat::Persian,cat::Selkirk Rex,1
+A,cat,cat::Persian,cat::Siamese,2
+A,cat,cat::Persian,cat::Siberian,3
+A,cat,cat::Persian,cat::Snowshoe,2
+A,cat,cat::Persian,cat::Turkish Angora,10
+A,cat,cat::Persian,cat::Turkish Van,1
+A,cat,cat::Pixiebob,cat::American Bobtail,1
+A,cat,cat::Pixiebob,cat::Bengal,3
+A,cat,cat::Pixiebob,cat::British Shorthair,1
+A,cat,cat::Pixiebob,cat::Egyptian Mau,1
+A,cat,cat::Pixiebob,cat::Manx,3
+A,cat,cat::Pixiebob,cat::Norwegian Forest Cat,2
+A,cat,cat::Pixiebob,cat::Pixiebob,4
+A,cat,cat::Ragamuffin,cat::American Bobtail,1
+A,cat,cat::Ragamuffin,cat::American Shorthair,1
+A,cat,cat::Ragamuffin,cat::Balinese,1
+A,cat,cat::Ragamuffin,cat::Maine Coon,4
+A,cat,cat::Ragamuffin,cat::Manx,3
+A,cat,cat::Ragamuffin,cat::Norwegian Forest Cat,5
+A,cat,cat::Ragamuffin,cat::Ragdoll,2
+A,cat,cat::Ragamuffin,cat::Russian Blue,1
+A,cat,cat::Ragamuffin,cat::Turkish Angora,1
+A,cat,cat::Ragamuffin,cat::Turkish Van,1
+A,cat,cat::Ragdoll,cat::American Bobtail,2
+A,cat,cat::Ragdoll,cat::American Shorthair,8
+A,cat,cat::Ragdoll,cat::Balinese,13
+A,cat,cat::Ragdoll,cat::Birman,1
+A,cat,cat::Ragdoll,cat::Bombay,3
+A,cat,cat::Ragdoll,cat::British Shorthair,1
+A,cat,cat::Ragdoll,cat::Burmese,3
+A,cat,cat::Ragdoll,cat::Devon Rex,1
+A,cat,cat::Ragdoll,cat::Himalayan,34
+A,cat,cat::Ragdoll,cat::Maine Coon,6
+A,cat,cat::Ragdoll,cat::Manx,2
+A,cat,cat::Ragdoll,cat::Nebelung,1
+A,cat,cat::Ragdoll,cat::Norwegian Forest Cat,13
+A,cat,cat::Ragdoll,cat::Persian,23
+A,cat,cat::Ragdoll,cat::Ragdoll,223
+A,cat,cat::Ragdoll,cat::Russian Blue,1
+A,cat,cat::Ragdoll,cat::Scottish Fold,1
+A,cat,cat::Ragdoll,cat::Siamese,17
+A,cat,cat::Ragdoll,cat::Siberian,3
+A,cat,cat::Ragdoll,cat::Snowshoe,27
+A,cat,cat::Ragdoll,cat::Turkish Angora,7
+A,cat,cat::Ragdoll,cat::Turkish Van,3
+A,cat,cat::Russian Blue,cat::American Bobtail,2
+A,cat,cat::Russian Blue,cat::American Shorthair,16
+A,cat,cat::Russian Blue,cat::Bombay,2
+A,cat,cat::Russian Blue,cat::British Shorthair,5
+A,cat,cat::Russian Blue,cat::Burmese,1
+A,cat,cat::Russian Blue,cat::Chartreux,3
+A,cat,cat::Russian Blue,cat::Korat,4
+A,cat,cat::Russian Blue,cat::Maine Coon,2
+A,cat,cat::Russian Blue,cat::Manx,7
+A,cat,cat::Russian Blue,cat::Nebelung,11
+A,cat,cat::Russian Blue,cat::Norwegian Forest Cat,1
+A,cat,cat::Russian Blue,cat::Oriental Short Hair,2
+A,cat,cat::Russian Blue,cat::Ragamuffin,1
+A,cat,cat::Russian Blue,cat::Russian Blue,209
+A,cat,cat::Russian Blue,cat::Siamese,1
+A,cat,cat::Russian Blue,cat::Sphynx - Hairless Cat,1
+A,cat,cat::Russian Blue,cat::Tonkinese,1
+A,cat,cat::Scottish Fold,cat::American Curl,1
+A,cat,cat::Scottish Fold,cat::American Shorthair,5
+A,cat,cat::Scottish Fold,cat::Bengal,2
+A,cat,cat::Scottish Fold,cat::Bombay,1
+A,cat,cat::Scottish Fold,cat::British Shorthair,4
+A,cat,cat::Scottish Fold,cat::Egyptian Mau,2
+A,cat,cat::Scottish Fold,cat::Exotic Shorthair,5
+A,cat,cat::Scottish Fold,cat::Himalayan,1
+A,cat,cat::Scottish Fold,cat::Maine Coon,2
+A,cat,cat::Scottish Fold,cat::Persian,7
+A,cat,cat::Scottish Fold,cat::Russian Blue,1
+A,cat,cat::Scottish Fold,cat::Scottish Fold,23
+A,cat,cat::Scottish Fold,cat::Siamese,1
+A,cat,cat::Scottish Fold,cat::Turkish Van,2
+A,cat,cat::Selkirk Rex,cat::British Shorthair,1
+A,cat,cat::Selkirk Rex,cat::Manx,1
+A,cat,cat::Selkirk Rex,cat::Norwegian Forest Cat,1
+A,cat,cat::Selkirk Rex,cat::Persian,3
+A,cat,cat::Selkirk Rex,cat::Ragdoll,1
+A,cat,cat::Selkirk Rex,cat::Scottish Fold,1
+A,cat,cat::Selkirk Rex,cat::Selkirk Rex,2
+A,cat,cat::Selkirk Rex,cat::Tonkinese,1
+A,cat,cat::Siamese,cat::American Bobtail,2
+A,cat,cat::Siamese,cat::American Shorthair,19
+A,cat,cat::Siamese,cat::Balinese,5
+A,cat,cat::Siamese,cat::Bengal,3
+A,cat,cat::Siamese,cat::Bombay,2
+A,cat,cat::Siamese,cat::Burmese,5
+A,cat,cat::Siamese,cat::Devon Rex,1
+A,cat,cat::Siamese,cat::Egyptian Mau,1
+A,cat,cat::Siamese,cat::Himalayan,7
+A,cat,cat::Siamese,cat::Maine Coon,1
+A,cat,cat::Siamese,cat::Manx,6
+A,cat,cat::Siamese,cat::Ocicat,1
+A,cat,cat::Siamese,cat::Oriental Short Hair,4
+A,cat,cat::Siamese,cat::Persian,2
+A,cat,cat::Siamese,cat::Ragdoll,18
+A,cat,cat::Siamese,cat::Russian Blue,1
+A,cat,cat::Siamese,cat::Siamese,260
+A,cat,cat::Siamese,cat::Snowshoe,39
+A,cat,cat::Siamese,cat::Sphynx - Hairless Cat,2
+A,cat,cat::Siamese,cat::Tonkinese,12
+A,cat,cat::Siamese,cat::Turkish Angora,1
+A,cat,cat::Siamese,cat::Turkish Van,9
+A,cat,cat::Siberian,cat::Bengal,2
+A,cat,cat::Siberian,cat::Bombay,1
+A,cat,cat::Siberian,cat::Maine Coon,3
+A,cat,cat::Siberian,cat::Manx,1
+A,cat,cat::Siberian,cat::Nebelung,2
+A,cat,cat::Siberian,cat::Norwegian Forest Cat,1
+A,cat,cat::Siberian,cat::Persian,11
+A,cat,cat::Siberian,cat::Ragdoll,3
+A,cat,cat::Siberian,cat::Siamese,2
+A,cat,cat::Siberian,cat::Snowshoe,1
+A,cat,cat::Siberian,cat::Turkish Angora,1
+A,cat,cat::Snowshoe,cat::Abyssinian,1
+A,cat,cat::Snowshoe,cat::American Bobtail,1
+A,cat,cat::Snowshoe,cat::American Shorthair,5
+A,cat,cat::Snowshoe,cat::Cornish Rex,1
+A,cat,cat::Snowshoe,cat::Egyptian Mau,1
+A,cat,cat::Snowshoe,cat::Manx,2
+A,cat,cat::Snowshoe,cat::Munchkin,1
+A,cat,cat::Snowshoe,cat::Ragdoll,36
+A,cat,cat::Snowshoe,cat::Russian Blue,2
+A,cat,cat::Snowshoe,cat::Siamese,32
+A,cat,cat::Snowshoe,cat::Snowshoe,146
+A,cat,cat::Snowshoe,cat::Tonkinese,6
+A,cat,cat::Snowshoe,cat::Turkish Angora,4
+A,cat,cat::Snowshoe,cat::Turkish Van,3
+A,cat,cat::Somali,cat::Abyssinian,1
+A,cat,cat::Somali,cat::Maine Coon,2
+A,cat,cat::Somali,cat::Manx,1
+A,cat,cat::Somali,cat::Turkish Angora,1
+A,cat,cat::Sphynx - Hairless Cat,cat::Cornish Rex,3
+A,cat,cat::Sphynx - Hairless Cat,cat::Devon Rex,1
+A,cat,cat::Sphynx - Hairless Cat,cat::Oriental Short Hair,1
+A,cat,cat::Sphynx - Hairless Cat,cat::Persian,1
+A,cat,cat::Sphynx - Hairless Cat,cat::Sphynx - Hairless Cat,25
+A,cat,cat::Tonkinese,cat::American Bobtail,1
+A,cat,cat::Tonkinese,cat::Burmese,4
+A,cat,cat::Tonkinese,cat::Manx,2
+A,cat,cat::Tonkinese,cat::Oriental Short Hair,1
+A,cat,cat::Tonkinese,cat::Ragdoll,2
+A,cat,cat::Tonkinese,cat::Russian Blue,2
+A,cat,cat::Tonkinese,cat::Siamese,13
+A,cat,cat::Tonkinese,cat::Tonkinese,13
+A,cat,cat::Turkish Angora,cat::American Bobtail,2
+A,cat,cat::Turkish Angora,cat::American Shorthair,6
+A,cat,cat::Turkish Angora,cat::Bombay,5
+A,cat,cat::Turkish Angora,cat::British Shorthair,2
+A,cat,cat::Turkish Angora,cat::Maine Coon,3
+A,cat,cat::Turkish Angora,cat::Manx,7
+A,cat,cat::Turkish Angora,cat::Norwegian Forest Cat,4
+A,cat,cat::Turkish Angora,cat::Oriental Short Hair,2
+A,cat,cat::Turkish Angora,cat::Persian,5
+A,cat,cat::Turkish Angora,cat::Ragdoll,8
+A,cat,cat::Turkish Angora,cat::Russian Blue,2
+A,cat,cat::Turkish Angora,cat::Siamese,1
+A,cat,cat::Turkish Angora,cat::Snowshoe,1
+A,cat,cat::Turkish Angora,cat::Turkish Angora,52
+A,cat,cat::Turkish Angora,cat::Turkish Van,11
+A,cat,cat::Turkish Van,cat::American Bobtail,1
+A,cat,cat::Turkish Van,cat::American Shorthair,13
+A,cat,cat::Turkish Van,cat::Bengal,1
+A,cat,cat::Turkish Van,cat::Egyptian Mau,1
+A,cat,cat::Turkish Van,cat::Maine Coon,2
+A,cat,cat::Turkish Van,cat::Manx,4
+A,cat,cat::Turkish Van,cat::Munchkin,1
+A,cat,cat::Turkish Van,cat::Norwegian Forest Cat,1
+A,cat,cat::Turkish Van,cat::Oriental Short Hair,3
+A,cat,cat::Turkish Van,cat::Persian,1
+A,cat,cat::Turkish Van,cat::Ragdoll,4
+A,cat,cat::Turkish Van,cat::Siamese,4
+A,cat,cat::Turkish Van,cat::Turkish Angora,13
+A,cat,cat::Turkish Van,cat::Turkish Van,71
