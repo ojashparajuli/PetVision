@@ -1,0 +1,6 @@
+Experiment,Method,Validation_Accuracy,Validation_Macro_F1,Validation_Weighted_F1,Zero_Recall_Classes,Selected
+Baseline,Original classifier,52.6426,23.4915,48.0695,16,No
+A0,Control fine-tuning,55.1141,26.6619,51.5071,16,No
+A1,Weighted cross entropy,53.5361,30.2149,51.6232,8,No
+A2,Weighted random sampler,53.2700,30.2157,51.9495,9,Yes
+A4,Weight decay and LR scheduler,55.1141,26.6582,51.5112,16,No

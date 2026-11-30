@@ -1,0 +1,2 @@
+arm,approach,scope,n,top1_accuracy,top3_accuracy,species_accuracy,no_detection_rate,conditional_species_n,conditional_top1_accuracy,conditional_top3_accuracy,execution_error_rows,latency_mean_ms,latency_median_ms,latency_p95_ms,macro_precision,weighted_precision,macro_recall,weighted_recall,macro_f1,weighted_f1
+A,oracle_species_full_image,cat,5260,0.5330798479087453,0.7625475285171103,,,,,,0,5.260847300397185,5.096800000501389,6.75291999896217,0.3164073826459263,0.5110821198676391,0.3153683210352453,0.5330798479087453,0.3094349409169429,0.5179317615755473
