@@ -1,0 +1,3052 @@
+{
+  "rows": [
+    {
+      "image_id": "00d5f936f9a4606a",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Turkish Angora\\20449441_2527.jpg",
+      "source_group": "images:Turkish Angora",
+      "split": "held_out",
+      "conditions": [
+        "low_contrast",
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            21.8702951108688,
+            43.51203612087544,
+            269.3702996609295,
+            191.3176509590874
+          ]
+        }
+      ],
+      "content_sha256": "fe0ca07a584f7ee6e37c9129a0eb24b1cf7679a29ac7c0ad0c9bb9efd93d0105",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "08aa8b54a2e3fb36",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Long Hair\\46560969_17455.jpg",
+      "source_group": "images:Domestic Long Hair",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24.85222287653218,
+            59.51339210934382,
+            270.3642755828173,
+            244.42512739177985
+          ]
+        }
+      ],
+      "content_sha256": "5be5071b19346361fe01d200ed0b23914be32e832fc86091e77ae68f617f49c1",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 307,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "0a3c80ae9f20c96d",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46611914_10428.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            68,
+            0,
+            264,
+            308
+          ]
+        }
+      ],
+      "content_sha256": "77a09a0da2c2ce538e04b60ab8b016bf8571a2fb680c3394b1f8fdd3449fa6e3",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "0b012efc84fb6fc9",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tiger\\44522541_2238.jpg",
+      "source_group": "images:Tiger",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            18,
+            282,
+            216
+          ]
+        }
+      ],
+      "content_sha256": "9e787e90954c24a45e2005de9e3283dd9b4140715c8766bf3e07088a5e8851d9",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "0ca43aa274c271b3",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46408697_34119.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion",
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            8,
+            279,
+            392
+          ]
+        }
+      ],
+      "content_sha256": "9fa173ad2808bd470ffb3a3bd9719aa25a6ef42ba65e9ea6d4dc55e126391e5e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "12d7ccf471598967",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tuxedo\\44269797_6435.jpg",
+      "source_group": "images:Tuxedo",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            42,
+            12,
+            273,
+            291
+          ]
+        }
+      ],
+      "content_sha256": "0ff7dbd23e92734062716058e15c5d446577198798165777288e01b7772af2e1",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "12da246bb0fb5468",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46455734_29200.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            30,
+            18,
+            285,
+            211.5
+          ]
+        }
+      ],
+      "content_sha256": "e341f3a85cdfb9c9cdafdafd9087bd6ca2c6fba652fc39b02b15653d61b51ca1",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "136cee0ce6aef23a",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46592929_13125.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            300,
+            375
+          ]
+        }
+      ],
+      "content_sha256": "62c1e9de351f229d7a2c73b8edc9ebf84ad198d04cd108ddb2ac9f2d66a76707",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "147e54a2c7e3abbf",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46141918_57698.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            6,
+            8.32,
+            294,
+            407.68
+          ]
+        }
+      ],
+      "content_sha256": "d95ef42f508533591eb399b20283623f89565acdb2c650a6f21dd031a94f1f6e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 416,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "1650f588bc2f23ab",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46738887_3512.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            9,
+            6.24,
+            291,
+            201.76
+          ]
+        }
+      ],
+      "content_sha256": "c38f6e967fde31b27b9e460a13f1591474020d3bfba2e30b89b2b22324ea6a7c",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 208,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "16abcba4f4e4d2f0",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Extra-Toes Cat - Hemingway Polydactyl\\44691045_815.jpg",
+      "source_group": "images:Extra-Toes Cat - Hemingway Polydactyl",
+      "split": "held_out",
+      "conditions": [
+        "occlusion",
+        "complex_background"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            59,
+            3.98,
+            300,
+            200
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            73,
+            105
+          ]
+        }
+      ],
+      "content_sha256": "1e255521253026c79b30644cb990dd62a5ae2b7448c0a92952405613273fd0c6",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 199,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "possible second cat; review both boxes"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "19008206479dd7ec",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Manx\\33429507_4181.jpg",
+      "source_group": "images:Manx",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            30,
+            0,
+            273,
+            168
+          ]
+        }
+      ],
+      "content_sha256": "21ea50b02a69a330ba5cc7fd628bf22c2e39364531a74f96d9269d631daaf56a",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 168,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "1e0caf62f9d5e8fd",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Abyssinian\\44482899_112.jpg",
+      "source_group": "images:Abyssinian",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            15.8,
+            279,
+            379.2
+          ]
+        }
+      ],
+      "content_sha256": "d7bb434a1a1d756bc80b19f1826a687a729f70898833a4e78c4c00e826b7286d",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 395,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "1e6a2e3140e1c866",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46384034_28855.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "small_distant"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            72,
+            93,
+            221,
+            252
+          ]
+        }
+      ],
+      "content_sha256": "c52488296ae603d5d099a296139329c3c3024d40572aab8b5586f3cfffc1c57c",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 402,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "small/distant box"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "2357503fa6c3e708",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46531903_20926.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            16,
+            300,
+            392
+          ]
+        }
+      ],
+      "content_sha256": "c6ead3a2a645950f2f384d125ede66eb328759594c0ecf1f77bf1b5e631b7ee2",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "2748dc61a01ed047",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Munchkin\\30033078_395.jpg",
+      "source_group": "images:Munchkin",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            300,
+            400
+          ]
+        }
+      ],
+      "content_sha256": "40da5ef74ddf0fe23ec3342d6bbd03df867ac22c82ecd2916e0aa29655c6909a",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "297e567c601ca000",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tiger\\41227776_6133.jpg",
+      "source_group": "images:Tiger",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            15.92,
+            282,
+            189.05
+          ]
+        }
+      ],
+      "content_sha256": "236005bf278ccd5a45286b3356aebf0c39d57194f620096a507c4dfb8e3d25f8",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 199,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "2b02c1bf06341774",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Medium Hair\\46562048_17259.jpg",
+      "source_group": "images:Domestic Medium Hair",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            96,
+            300,
+            384
+          ]
+        }
+      ],
+      "content_sha256": "3cbe8ebe5341a7ff5beb87aedf568d33177b6b080feb0e7f33fc3949038487f9",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "2e671ffa34f3f79b",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tiger\\38607112_8944.jpg",
+      "source_group": "images:Tiger",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            18,
+            11.25,
+            288,
+            216
+          ]
+        }
+      ],
+      "content_sha256": "fa023df0f5bd65c36ffd8d1070b383743ea48616ea70dedd5de7cbedaf820a07",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "2fa8c1f5f270b97f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46731057_5421.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            60,
+            44.64,
+            273,
+            368.28
+          ]
+        }
+      ],
+      "content_sha256": "f62fce0ebcd200693da66f7b7bc4bc810dc9eae088be353b401339d028290032",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 372,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "3395b2f7464f46c6",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tuxedo\\45128731_4450.jpg",
+      "source_group": "images:Tuxedo",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            15,
+            24.48,
+            282,
+            293.76
+          ]
+        }
+      ],
+      "content_sha256": "85b9084a2827b750f9c4a22707b2c2b3017866158b580be5d7bc9549a5304f62",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 306,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "35cc6bb6187059b7",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46602579_11753.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            48,
+            273,
+            304
+          ]
+        }
+      ],
+      "content_sha256": "30c2140dd26c743b1d60ee5b92f59b20e2add725d3a5f544f357e55fc89e4843",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "37dd9607133ae8b8",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Persian\\41835823_1725.jpg",
+      "source_group": "images:Persian",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            30,
+            9,
+            282,
+            216
+          ]
+        }
+      ],
+      "content_sha256": "d573c4f60122967c743538f463735433ea61c45832aba8daa4c2a457665331e3",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "3939e91a5957dca2",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tabby\\46368415_37996.jpg",
+      "source_group": "images:Tabby",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            6,
+            0,
+            288,
+            399
+          ]
+        }
+      ],
+      "content_sha256": "d033c4c5ebe51bb4486587631203f0c4bb32c560c783212e6ea16df6a42881ed",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 399,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "3a0dc3bda66b5663",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46236038_49888.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            54,
+            7.5,
+            273,
+            367.5
+          ]
+        }
+      ],
+      "content_sha256": "40bf11d6c58ec726fe8e65b94dd2cd2265b14ef5e80ce72654fdad98e731020e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "3f12d211836e8dc9",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tonkinese\\24853135_487.jpg",
+      "source_group": "images:Tonkinese",
+      "split": "held_out",
+      "conditions": [
+        "crowded",
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            29,
+            45,
+            294,
+            188
+          ]
+        }
+      ],
+      "content_sha256": "9417222bc23baf8ed52c509d6af21e6bc6d769788a9b9ec03a4a9c26d922e608",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 200,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "multiple cats; rear animal partly occluded"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "3f897d13e280093f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Himalayan\\36960816_1865.jpg",
+      "source_group": "images:Himalayan",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            4,
+            282,
+            392
+          ]
+        }
+      ],
+      "content_sha256": "bf9962b48242b8e8589da2dbffbe6c42b103a394de2a6a9d685df9e8bddf2f4e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "3f9e2c9d65a36cde",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46639301_6123.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "unusual_angle"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            24,
+            300,
+            384
+          ]
+        }
+      ],
+      "content_sha256": "7f4c0b88ec4b3b12d63ba2326aec1a13264772617a98e61f40dfd319d4fe7f65",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "4159ebde0a858eb2",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46535392_20379.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            33.8,
+            282,
+            263.64
+          ]
+        }
+      ],
+      "content_sha256": "5f6447d7a10386eab1da5d6b4562aa6f28bf78decb45abcfff016c31cfe82a66",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 338,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "42c466cd711c0a9f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Medium Hair\\46450680_29742.jpg",
+      "source_group": "images:Domestic Medium Hair",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            15,
+            8,
+            288,
+            360
+          ]
+        }
+      ],
+      "content_sha256": "23cb5662ddfe9357dbc5bf7ca2d7cf4e6178bdba932104293613e92ec65a9180",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "44ac5e6b50efe747",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tiger\\38719179_8766.jpg",
+      "source_group": "images:Tiger",
+      "split": "held_out",
+      "conditions": [
+        "occlusion",
+        "complex_background"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            105,
+            237,
+            246
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            139,
+            4,
+            249,
+            169
+          ]
+        }
+      ],
+      "content_sha256": "0c963ecb2832140cca37552cbf7e0488e26b163758f2d15b45c7cbc2410c003c",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 246,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "two kittens overlap"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "46245dac1c797964",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46162809_55991.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            48,
+            0,
+            261,
+            279
+          ]
+        }
+      ],
+      "content_sha256": "eae03adc179f5ef974d1b39fc535ae66a2695dfcd342f856b453eb5abfcdd239",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "4649044af28a478d",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02089973-English_foxhound\\n02089973_382.jpg",
+      "source_group": "Images:n02089973-English_foxhound",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            27.8,
+            40,
+            250.2,
+            235
+          ]
+        }
+      ],
+      "content_sha256": "e6e1b38ea672634cf992ad831fd56dada3e140bc22440c5270e34a52ffd4ffee",
+      "annotations_frozen": true,
+      "width": 278,
+      "height": 250,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "4a17c0ab7734f43b",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46666109_1100.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            51,
+            13.5,
+            249,
+            216
+          ]
+        }
+      ],
+      "content_sha256": "e31523971f7ef146e36f200780b53e797c0f44f3f1233a18d9ffe2ced1361a6a",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "4a37cb6ac2fb672d",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tiger\\41995071_5265.jpg",
+      "source_group": "images:Tiger",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            48,
+            279,
+            376
+          ]
+        }
+      ],
+      "content_sha256": "dabc6f8b4c40d08b7652a834af1ff40f0e43a6512c1519a666257c314bea4399",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "4e4a40d676f387ef",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46685061_7372.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "unusual_angle"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            300,
+            400
+          ]
+        }
+      ],
+      "content_sha256": "5ca41dd68384c4ec16348a82aec3313cd7d1da3a4638406060db10af71cc6af6",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "502a96a0024a8f47",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02099849-Chesapeake_Bay_retriever\\n02099849_1657.jpg",
+      "source_group": "Images:n02099849-Chesapeake_Bay_retriever",
+      "split": "held_out",
+      "conditions": [
+        "small_distant"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            90,
+            105,
+            430,
+            341.25
+          ]
+        }
+      ],
+      "content_sha256": "63be7e67630d01dbb48c92f38bd2ac48c6af18a0d1ca7a5c5e42f8175aa8be0d",
+      "annotations_frozen": true,
+      "width": 500,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "50faa32f16664767",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Manx\\24604701_7163.jpg",
+      "source_group": "images:Manx",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            66,
+            33.75,
+            273,
+            193.5
+          ]
+        }
+      ],
+      "content_sha256": "9533f24a35aebb9685a018e344b66fb1c1fe6fc28c248359974199cd21b1c0d1",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "51bcc7467603033e",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46644068_5217.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            300,
+            400
+          ]
+        }
+      ],
+      "content_sha256": "bbd0e958d63fca6f60505f6f89e8b7c547d6439d197b0aedf80e00f07eb33410",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "5370b86d6215a0a3",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Long Hair\\46435223_31345.jpg",
+      "source_group": "images:Domestic Long Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            27,
+            288,
+            204.75
+          ]
+        }
+      ],
+      "content_sha256": "d3b318d69ec16a30286615f1c5ab2fa9827bb61e99126e39717a5a8fd76b9f0a",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "53c51ccd80dc538a",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46307517_43534.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            18,
+            300,
+            211.5
+          ]
+        }
+      ],
+      "content_sha256": "f7eec8f90ab8c1a1b9e349fb484af3b63ca29f73484b9a844fc35a8b7c0bf798",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "55749e820bd32a10",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Long Hair\\46156285_56521.jpg",
+      "source_group": "images:Domestic Long Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            12,
+            0,
+            294,
+            288
+          ]
+        }
+      ],
+      "content_sha256": "7e3b0ed05c5948f7200f8ae58fc716f6d5a4fd68d093d7de723af341d7370fa8",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "562f8f2012364376",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Norwegian Forest Cat\\20429606_2740.jpg",
+      "source_group": "images:Norwegian Forest Cat",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            45.28,
+            15,
+            268.85,
+            367.5
+          ]
+        }
+      ],
+      "content_sha256": "ecc72679e21dbc20e274ddf7ac5172f5f8f8257140b73491395d39cb610edfb6",
+      "annotations_frozen": true,
+      "width": 283,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "56f7519bd01c1ae3",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02085620-Chihuahua\\n02085620_1298.jpg",
+      "source_group": "Images:n02085620-Chihuahua",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion",
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            151,
+            90,
+            440,
+            234
+          ]
+        }
+      ],
+      "content_sha256": "7ba3351ac97a547c5d973c8027f70c560dc229e1c07403e81e165d462262f2b4",
+      "annotations_frozen": true,
+      "width": 480,
+      "height": 333,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "second animal identity/extent uncertain"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "5b8365e2baf3a347",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Manx\\32906908_4340.jpg",
+      "source_group": "images:Manx",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            45,
+            12,
+            272,
+            391
+          ]
+        }
+      ],
+      "content_sha256": "fad43007f82d5ffa7413ab7dc7cceaa73872cb73eee75da00e8c9b7a95ba9383",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 414,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "5e0f3be68c6398b8",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Calico\\44466925_7348.jpg",
+      "source_group": "images:Calico",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            241,
+            200
+          ]
+        }
+      ],
+      "content_sha256": "d7d04271d81c7f1ee4d8bb025ff7fded1bd20cb4c53ce129795d5bc9929df80b",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 200,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "609667db743483fe",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Dilute Tortoiseshell\\44527195_1085.jpg",
+      "source_group": "images:Dilute Tortoiseshell",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            16,
+            8,
+            302,
+            264
+          ]
+        }
+      ],
+      "content_sha256": "58036ed508c01fe796f49d46ee46b6a607c5c4f141f2ee8aeac20145b1219bda",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "63e36aca2dd3146d",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46356381_39187.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            88,
+            13,
+            254,
+            286
+          ]
+        }
+      ],
+      "content_sha256": "c4d3824acb7ec22aa5c6c715dc4c6e464c299145ccea06a2e473ccf621c4dfe5",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 285,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "664153196a0d0886",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Manx\\34106721_3949.jpg",
+      "source_group": "images:Manx",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            76,
+            127,
+            177,
+            377
+          ]
+        }
+      ],
+      "content_sha256": "94dc639d9a97249ab4e21bd5353f5cdf1c21606b7ef133f8590b186743ddf8eb",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "66ed851264b9715f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02102177-Welsh_springer_spaniel\\n02102177_4311.jpg",
+      "source_group": "Images:n02102177-Welsh_springer_spaniel",
+      "split": "held_out",
+      "conditions": [
+        "complex_background",
+        "partial_occlusion"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            146,
+            210,
+            438,
+            405
+          ]
+        },
+        {
+          "class_id": 16,
+          "bbox": [
+            0,
+            150,
+            112,
+            352
+          ]
+        }
+      ],
+      "content_sha256": "2fbde5e07587e83ac346d1a9c55ae54c62452e739be7c1efcb5cad3766ddec9c",
+      "annotations_frozen": true,
+      "width": 540,
+      "height": 405,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "multiple dogs; review all instances"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "671672685372f2cb",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02108551-Tibetan_mastiff\\n02108551_2778.jpg",
+      "source_group": "Images:n02108551-Tibetan_mastiff",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            81,
+            18,
+            412,
+            308
+          ]
+        }
+      ],
+      "content_sha256": "70bcfa251e3e3bd0e12b3f76989a706b82cb9a25a03dc3f7ba89bf71921f354c",
+      "annotations_frozen": true,
+      "width": 440,
+      "height": 345,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "6ec93ba88a6bb402",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Himalayan\\35339640_2223.jpg",
+      "source_group": "images:Himalayan",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            5,
+            16,
+            202,
+            384
+          ]
+        }
+      ],
+      "content_sha256": "1886b3fd755152d7ea063b1ff2fb0aceb417269ec5116af2b9a640a269737356",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "6fbd2c00b1ab5703",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Extra-Toes Cat - Hemingway Polydactyl\\45994686_338.jpg",
+      "source_group": "images:Extra-Toes Cat - Hemingway Polydactyl",
+      "split": "held_out",
+      "conditions": [
+        "unusual_angle"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            274,
+            369
+          ]
+        }
+      ],
+      "content_sha256": "8b875d9f632fb1835d1846f3d420d47778cfa99bc3a569c12bd94b6f93231910",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 533,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "7368c1266704f51f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tuxedo\\45320571_3775.jpg",
+      "source_group": "images:Tuxedo",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            81,
+            28.48,
+            252,
+            286
+          ]
+        }
+      ],
+      "content_sha256": "2dd771a2ff56cdace38ef772fd728225b4ce37b6d8f4360bb95fec2b1d814269",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 356,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "74ef2e2a5acf03ca",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Ocicat\\21548108_478.jpg",
+      "source_group": "images:Ocicat",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            9,
+            0,
+            288,
+            219.84
+          ]
+        }
+      ],
+      "content_sha256": "876c1193bc51da0595313ab19de9b8af93da3d61fb7715a4c5afec6d8ccf05fe",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 229,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "757557ae20a510c3",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Long Hair\\46664116_1452.jpg",
+      "source_group": "images:Domestic Long Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            300,
+            334
+          ]
+        }
+      ],
+      "content_sha256": "8f8669af3ffe089012101518d72fbbe4dfc4d968cdb781fb2141179813ff1885",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 334,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "7995e1a9c137d745",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Abyssinian\\46301725_13.jpg",
+      "source_group": "images:Abyssinian",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            20,
+            4,
+            265,
+            165
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            168,
+            65,
+            296,
+            160
+          ]
+        }
+      ],
+      "content_sha256": "01b84c6193f092bcfec9b029d2f20dad44bcc4be0b77e7f665a3e139a8343c79",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 193,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "adult and kitten boxes"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "7b3e48bccf228972",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Himalayan\\34722344_2386.jpg",
+      "source_group": "images:Himalayan",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            6.48,
+            300,
+            311.04
+          ]
+        }
+      ],
+      "content_sha256": "c0f59abc182e68156ba5ef7432a973accd15a2c322726d1ead490758dda1b3b4",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 324,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "7ca13d066738a7e7",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Bombay\\34453715_4213.jpg",
+      "source_group": "images:Bombay",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            28,
+            228,
+            280
+          ]
+        }
+      ],
+      "content_sha256": "9c0e32eb04f8019ee58d95798d410c2fb309fceecc7070a3e3c8ea26d355e1e7",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 280,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "8856725d2db2a2ef",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02097130-giant_schnauzer\\n02097130_3385.jpg",
+      "source_group": "Images:n02097130-giant_schnauzer",
+      "split": "held_out",
+      "conditions": [
+        "small_distant"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            113,
+            41,
+            382,
+            352
+          ]
+        }
+      ],
+      "content_sha256": "2822a1b536d1effe1cf02682003d9ebfda41d6aff8a924d664517fa06a2a10f9",
+      "annotations_frozen": true,
+      "width": 500,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "93d1784d0fc90149",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46204374_52509.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            62,
+            24,
+            300,
+            226
+          ]
+        }
+      ],
+      "content_sha256": "cc38a8c131f73968a352297271baa3ec056825b7ad69882ce8c7c68816b4c09f",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 224,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "9971dbc061179fa9",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46423542_32623.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting",
+        "partial_occlusion"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            13.5,
+            300,
+            220.5
+          ]
+        }
+      ],
+      "content_sha256": "a84bfd4cf7d087be3cbe244947cfee8c96f7b8ba2970523f95ba8a801596200e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "998f5125eb12f730",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Turkish Van\\32347076_2067.jpg",
+      "source_group": "images:Turkish Van",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            6.4,
+            240,
+            294.4
+          ]
+        }
+      ],
+      "content_sha256": "7a03fb09cb5728dcc36aee3686cd26a2c31ef0dc0414a1705824a4f7b9fd4ab5",
+      "annotations_frozen": true,
+      "width": 240,
+      "height": 320,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "9a2b3491c8334b8f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02088238-basset\\n02088238_9332.jpg",
+      "source_group": "Images:n02088238-basset",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            25,
+            37.5,
+            475,
+            352.5
+          ]
+        }
+      ],
+      "content_sha256": "34a245764af566aea8148fbe365d264fec7ad363088dfa394e868766d2b37e15",
+      "annotations_frozen": true,
+      "width": 500,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "9a8756f3e08f9709",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02111129-Leonberg\\n02111129_4878.jpg",
+      "source_group": "Images:n02111129-Leonberg",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            58.5,
+            9.9,
+            591.5,
+            450.45
+          ]
+        }
+      ],
+      "content_sha256": "cf4cc98f8c1ac7410c94d78d428adb6c8f03a1ec779e5305658fb6f06c9616b6",
+      "annotations_frozen": true,
+      "width": 650,
+      "height": 495,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "9c330df77d39c1f4",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46419332_33108.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            24,
+            288,
+            392
+          ]
+        }
+      ],
+      "content_sha256": "d85e2cb7fd14abe1cb15a977c74ea838ea0a7e56360490cba7ddb4a38c8a935e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "9d43d293cd5d4539",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Himalayan\\45578129_230.jpg",
+      "source_group": "images:Himalayan",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            9.72,
+            282,
+            235.71
+          ]
+        }
+      ],
+      "content_sha256": "1551ab9932e8e5f97083ada525a4075b77ca3f41b0d9a05c30534122304c80ac",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 243,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "a60a2da5b122d2e0",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Medium Hair\\46500985_24450.jpg",
+      "source_group": "images:Domestic Medium Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            16.32,
+            288,
+            189.72
+          ]
+        }
+      ],
+      "content_sha256": "23cc9cadf6cf966b736915a5749764d34dba083e019979cea9294536fb1b46ac",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 204,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "ac857094bb86e17d",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46365793_38252.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            36,
+            300,
+            270
+          ]
+        }
+      ],
+      "content_sha256": "9f24ea7e57803f24e82e213e9f41bcf022e87a64324bb12c320d9b3f009618d6",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "af222e14cecf5f1b",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46179664_54561.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion",
+        "unusual_angle"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            236,
+            420
+          ]
+        }
+      ],
+      "content_sha256": "29b313a83009237392ac57ce2035ef6bb2a138b409fe6f7e988ab42c1ef287d9",
+      "annotations_frozen": true,
+      "width": 236,
+      "height": 420,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "animal partly behind bars"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "b0a9d370bc09407f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tortoiseshell\\44882328_4329.jpg",
+      "source_group": "images:Tortoiseshell",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            27.2,
+            276,
+            329.8
+          ]
+        }
+      ],
+      "content_sha256": "069491343471957d7c8f2bf866450383ef18b3a6ae3563369ff481c8263089f5",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 340,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "b3ce44f31c372f85",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Egyptian Mau\\45956823_40.jpg",
+      "source_group": "images:Egyptian Mau",
+      "split": "held_out",
+      "conditions": [
+        "crowded"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            90,
+            162,
+            290,
+            368
+          ]
+        }
+      ],
+      "content_sha256": "0afbace3503eabb8c97aa87d634859ea4544243279a4337c87bff09af4db650d",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "partial second cat"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "b6a178992f0f6696",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46410039_33970.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            54,
+            31.5,
+            252,
+            211.5
+          ]
+        }
+      ],
+      "content_sha256": "5c9bf1777f3a6b54fca932c45191e267577b4dc2d6d4b43742b6773db4b80a93",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "b71ab60a912004a0",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02094114-Norfolk_terrier\\n02094114_2779.jpg",
+      "source_group": "Images:n02094114-Norfolk_terrier",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0,
+            0,
+            463,
+            500
+          ]
+        }
+      ],
+      "content_sha256": "9a20829a72b8e0fd50794e82cad4905ec9958fde4957fba7f303fbc274eedd9a",
+      "annotations_frozen": true,
+      "width": 463,
+      "height": 500,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "b81bba2d457599e6",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Medium Hair\\46567440_16629.jpg",
+      "source_group": "images:Domestic Medium Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            15,
+            12,
+            288,
+            288
+          ]
+        }
+      ],
+      "content_sha256": "0d3d8c701e60161dd779c5e1e4135b8960561d8f78a799868e4401a860a3dc7a",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "bebb32a2e854bb17",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\American Shorthair\\45996291_2092.jpg",
+      "source_group": "images:American Shorthair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            18,
+            300,
+            220.5
+          ]
+        }
+      ],
+      "content_sha256": "0a9433b4ca774f4bc49edd93a1bc9b2a81b61e66f1a396236a6cbc5f16c27861",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "c3740b5384ec1309",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Dilute Tortoiseshell\\39757626_2831.jpg",
+      "source_group": "images:Dilute Tortoiseshell",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            8.62,
+            282,
+            422.38
+          ]
+        }
+      ],
+      "content_sha256": "3e1c948615f54c361e6974a2eb0f983d89021b69cf7d300465c2d951a31cf17a",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 431,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "c3e8108510129d42",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46163781_55915.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "small_distant"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            107,
+            125,
+            245,
+            263
+          ]
+        }
+      ],
+      "content_sha256": "a2c6255ed661f3746ce139b28ab46aaff9d565fd0edb43ab16923de4838a49af",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "partial second cat at lower edge"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "c83690145f35c292",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Long Hair\\46643796_5258.jpg",
+      "source_group": "images:Domestic Long Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            24,
+            2945,
+            384
+          ]
+        }
+      ],
+      "content_sha256": "3ba7298759523d810594e03914019762a58aeb448ef6ddb0bfcc377af8d0afff",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "c8c86e5dda8a56b7",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46687514_6745.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "small_distant"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            188,
+            149,
+            245,
+            263
+          ]
+        }
+      ],
+      "content_sha256": "109a2279a71622507bb2e86311106f4c91a91044bf80eb06fe8e727cb36d4f1f",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "cat partly occluded by furniture"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "cd9ccdf88ef9f17b",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tuxedo\\46589066_13657.jpg",
+      "source_group": "images:Tuxedo",
+      "split": "held_out",
+      "conditions": [
+        "partial_occlusion"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            44,
+            258,
+            196
+          ]
+        }
+      ],
+      "content_sha256": "d593e1928e2163373512d24342a6b9ec38fc47c6b4b2bb277d1f461d210c6150",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 200,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "d22029c0e9ceff6b",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Torbie\\32820070_7841.jpg",
+      "source_group": "images:Torbie",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            300,
+            372
+          ]
+        }
+      ],
+      "content_sha256": "5e429b1fda31618f538a43b925f6c8c0b5c39836ed72650eda9bfb57f4c4177e",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 372,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "d263f18b81de2e41",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02099429-curly-coated_retriever\\n02099429_121.jpg",
+      "source_group": "Images:n02099429-curly-coated_retriever",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            69.12,
+            21.28,
+            353.28,
+            521.36
+          ]
+        }
+      ],
+      "content_sha256": "3640fa68b3eb3e38994c67a755981c31526c72283465e2a2908ac873b5245a1c",
+      "annotations_frozen": true,
+      "width": 384,
+      "height": 532,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "db0f59474410d5ce",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46468119_28001.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            36,
+            300,
+            193.5
+          ]
+        }
+      ],
+      "content_sha256": "e903fbfac865222313ab5acf8c42980a968025475db91d4df556b4600f460758",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "df226aa8639e89d9",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02113978-Mexican_hairless\\n02113978_3843.jpg",
+      "source_group": "Images:n02113978-Mexican_hairless",
+      "split": "held_out",
+      "conditions": [
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            29,
+            19,
+            317,
+            345
+          ]
+        }
+      ],
+      "content_sha256": "3a9551c5e72f299a8219f711d0df9e94502758223052c4e2dc1bdf3656ce6020",
+      "annotations_frozen": true,
+      "width": 340,
+      "height": 360,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "ai_assigned_severity"
+      ],
+      "uncertain": false,
+      "severity_source": "ai_visual_inspection",
+      "severity_review_status": "pending_human_verification"
+    },
+    {
+      "image_id": "e1c3e6a55bd463d7",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tuxedo\\45632750_2990.jpg",
+      "source_group": "images:Tuxedo",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            6.74,
+            300,
+            337
+          ]
+        }
+      ],
+      "content_sha256": "54b13284cb855a3469e65ade506b1e8dfc4fd9974aabd2549a7b5e3ff84c8056",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 337,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "e319ca460711bf64",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Tabby\\46323796_42103.jpg",
+      "source_group": "images:Tabby",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            14,
+            0,
+            266,
+            209.25
+          ]
+        }
+      ],
+      "content_sha256": "66c2ddff3519612357c92d2f690d231afc692db2de1ca8e75b1705917d92e9a5",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "e3a9dfaea47273fe",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Manx\\30898171_5042.jpg",
+      "source_group": "images:Manx",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting",
+        "motion_blur"
+      ],
+      "severity": "severe",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            43,
+            44,
+            225,
+            282
+          ]
+        }
+      ],
+      "content_sha256": "9f9bf3b313d5c6aed6a9a862d6f6a0914ddff650a76a888cbc61f60bbf96b6a3",
+      "annotations_frozen": true,
+      "width": 281,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "e3bebad98af2bc85",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Medium Hair\\46561033_17442.jpg",
+      "source_group": "images:Domestic Medium Hair",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting",
+        "motion_blur"
+      ],
+      "severity": "severe",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            25,
+            65,
+            290,
+            485
+          ]
+        }
+      ],
+      "content_sha256": "22d27c0308e3d91512f3cde2989a394460e61b70a67198428b0f8298c19c41d1",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 500,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "blurred/low-light extent uncertain"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "e41597248c6ade22",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46695397_4680.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            67,
+            0,
+            239,
+            201
+          ]
+        }
+      ],
+      "content_sha256": "8491e22a6ef57c5c7d94b2428c16d82801000f830d507574f78ca949664d8ee4",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 200,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "e53c112dc9e65243",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46439488_30911.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            0,
+            302,
+            356
+          ]
+        }
+      ],
+      "content_sha256": "2dab3ba5d29ac1a4fd6bbd7a8ea00916e0974fa3648201b806af7da27c1d8da2",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "e681ea872c5b1324",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02092002-Scottish_deerhound\\n02092002_2269.jpg",
+      "source_group": "Images:n02092002-Scottish_deerhound",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0,
+            0,
+            287,
+            363
+          ]
+        }
+      ],
+      "content_sha256": "23cd7ca740c5de946c82446729387430dcb2a44884d9057b96f1b6bf95d61461",
+      "annotations_frozen": true,
+      "width": 287,
+      "height": 363,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "e973ee08a06a307d",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46381125_36798.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            18,
+            23.28,
+            288,
+            279.36
+          ]
+        }
+      ],
+      "content_sha256": "a36a442fa42262875e19e78856be92822f8131211439a90b08a59c3ac000d766",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 291,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "eb62211b9b5272d6",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46578162_15177.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            42,
+            13.52,
+            282,
+            331.24
+          ]
+        }
+      ],
+      "content_sha256": "5e34747196789701ccc86dd2e778d1240e4b51e31093666253ab026e45153651",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 338,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "ebefbffa6072d13e",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02105412-kelpie\\n02105412_2320.jpg",
+      "source_group": "Images:n02105412-kelpie",
+      "split": "held_out",
+      "conditions": [
+        "small_distant",
+        "complex_background"
+      ],
+      "severity": "mild",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            210,
+            37.5,
+            450,
+            307.5
+          ]
+        }
+      ],
+      "content_sha256": "5771dce45d494dfba0921119cb98c6391473b1a6e5572fd9520631cb12ef7da1",
+      "annotations_frozen": true,
+      "width": 500,
+      "height": 375,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "ef865374485d8f3e",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46697020_728.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            18,
+            300,
+            225
+          ]
+        }
+      ],
+      "content_sha256": "7ae7f829698999621e8fa5d6808cc5d2babc42d7831360bbc507071c8b6c3a6f",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "f043733037006a26",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Long Hair\\46648433_4451.jpg",
+      "source_group": "images:Domestic Long Hair",
+      "split": "held_out",
+      "conditions": [
+        "crowded",
+        "partial_occlusion"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            91,
+            21,
+            248,
+            218
+          ]
+        },
+        {
+          "class_id": 15,
+          "bbox": [
+            0,
+            103,
+            104,
+            213
+          ]
+        }
+      ],
+      "content_sha256": "1232db59b8716517a7376976662866a7e80130aded9daa49ac874745cdd19d77",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 225,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required",
+        "partial second cat at left"
+      ],
+      "uncertain": true
+    },
+    {
+      "image_id": "f3fd67773700cc99",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46651657_3826.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            24,
+            12,
+            288,
+            288
+          ]
+        }
+      ],
+      "content_sha256": "35380b44904e72a40da0c27039512cdff65f375467b8a6bb85b9c859c7c3e507",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 300,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    },
+    {
+      "image_id": "f455823588baa222",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\cat_breeds_v2\\raw\\images\\Domestic Short Hair\\46643922_5242.jpg",
+      "source_group": "images:Domestic Short Hair",
+      "split": "held_out",
+      "conditions": [
+        "low_lighting"
+      ],
+      "severity": "moderate",
+      "truths": [
+        {
+          "class_id": 15,
+          "bbox": [
+            30,
+            0,
+            270,
+            400
+          ]
+        }
+      ],
+      "content_sha256": "5757173611a9c77cf640e8000e0094cff5996248fd8074f2bd501cf4ce370087",
+      "annotations_frozen": true,
+      "width": 300,
+      "height": 400,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false
+    },
+    {
+      "image_id": "fb87b2f31156b14f",
+      "path": "C:\\Users\\crisu\\Desktop\\PetVision\\data\\stanford_dogs\\Images\\n02111129-Leonberg\\n02111129_2072.jpg",
+      "source_group": "Images:n02111129-Leonberg",
+      "split": "held_out",
+      "conditions": [],
+      "severity": "none",
+      "truths": [
+        {
+          "class_id": 16,
+          "bbox": [
+            0,
+            25.68,
+            450,
+            308.16
+          ]
+        }
+      ],
+      "content_sha256": "99e5b345fc0433e34f4750f395ffa1f1ef25b4f5eba6336f47449dd88201d1ad",
+      "annotations_frozen": true,
+      "width": 450,
+      "height": 321,
+      "reviewed": true,
+      "review_flags": [
+        "visual_draft_review_required"
+      ],
+      "uncertain": false,
+      "severity_source": "condition_rule"
+    }
+  ],
+  "status": "approved_fresh",
+  "annotation_source": "manual_mouse_ui",
+  "annotation_disclosure": "AI-assisted annotations with partial human verification. The nine condition-bearing severity values marked ai_visual_inspection were assigned by direct visual inspection and remain pending human verification.",
+  "severity_completion": {
+    "ai_assigned_image_ids": [],
+    "ai_assigned_count": 0,
+    "remaining_condition_severity_missing": [],
+    "completed_at_utc": "2026-11-28T22:05:56.060925+00:00"
+  }
+}

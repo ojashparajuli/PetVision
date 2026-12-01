@@ -6,6 +6,15 @@ numpy
 pandas
 matplotlib
 scikit-learn
+scipy
 Pillow
 flask
 tqdm
+PyYAML
+datasets
+
+# Testing
+pytest
+
+# Demonstration UI
+streamlit>=1.60

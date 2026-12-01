@@ -1,0 +1,29 @@
+{
+  "policy": "adaptive_v2",
+  "thresholds": {
+    "dark_brightness": 79.99378070467768,
+    "low_contrast": 29.31564930922094,
+    "blur_sharpness": 0.03499306038412607,
+    "max_relative_noise": 0.16206897056032118,
+    "ambiguity_margin": 0.15,
+    "min_contrast": 5.0,
+    "clahe_clip_limit": 1.5,
+    "sharpen_amount": 0.25
+  },
+  "provenance": {
+    "source": "original development partition only",
+    "images": 134,
+    "percentiles": {
+      "brightness": 10,
+      "contrast": 2,
+      "sharpness": 2,
+      "relative_noise": 95
+    },
+    "min_contrast": "fixed safety floor",
+    "ambiguity_margin": 0.15,
+    "intensity": {
+      "clahe_clip_limit": 1.5,
+      "sharpen_amount": 0.25
+    }
+  }
+}

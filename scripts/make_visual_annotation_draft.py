@@ -1,0 +1,30 @@
+"""Materialize manually reviewed visual draft boxes; never freezes or approves rows."""
+import copy, json
+from pathlib import Path
+
+SOURCE=Path('artifacts/natural_robustness/fresh_candidates.annotated.json')
+OUTPUT=Path('artifacts/natural_robustness/fresh_candidates.visual_draft.json')
+
+# Normalized pixel boxes estimated from direct visual inspection. These are
+# deliberately drafts and remain review-required; they are not model output.
+B={
+1:[(15,.07,.08,.91,.86)],2:[(15,.08,.12,.91,.80)],3:[(15,.16,.04,.89,.98)],4:[(15,.08,.08,.94,.96)],5:[(15,.08,.02,.93,.98)],6:[(15,.14,.04,.91,.97)],7:[(15,.10,.08,.95,.94)],8:[(15,.00,.00,1,1)],9:[(15,.02,.02,.98,.98)],10:[(15,.03,.03,.97,.97)],11:[(15,.00,.02,.98,.98),(15,.00,.00,.38,.28)],12:[(15,.10,.00,.91,1)],13:[(15,.08,.04,.93,.96)],14:[(15,.28,.14,.82,.78)],15:[(15,.00,.04,1,.98)],16:[(15,.00,.00,1,1)],17:[(15,.08,.08,.94,.95)],18:[(15,.00,.24,1,.96)],19:[(15,.06,.05,.96,.96)],20:[(15,.20,.12,.91,.99)],21:[(15,.05,.08,.94,.96)],22:[(15,.08,.12,.91,.76)],23:[(15,.10,.04,.94,.96)],24:[(15,.02,.00,.96,1)],25:[(15,.18,.02,.91,.98)],26:[(15,.15,.08,.70,.94),(15,.48,.02,.98,.62)],27:[(15,.08,.01,.94,.98)],28:[(15,.00,.06,1,.96)],29:[(15,.08,.10,.94,.78)],30:[(15,.05,.02,.96,.90)],31:[(15,.00,.08,.82,.98),(15,.12,.00,.65,.55)],32:[(15,.16,.00,.87,.93)],33:[(16,.10,.16,.90,.94)],34:[(15,.17,.06,.83,.96)],35:[(15,.08,.12,.93,.94)],36:[(15,.00,.00,1,1)],37:[(16,.18,.28,.86,.91)],38:[(15,.22,.15,.91,.86)],39:[(15,.00,.00,1,1)],40:[(15,.08,.12,.96,.91)],41:[(15,.00,.08,1,.94)],42:[(15,.04,.00,.98,.96)],43:[(15,.16,.04,.95,.98)],44:[(16,.02,.18,.83,.85),(16,.49,.17,.98,.74)],45:[(15,.17,.00,.94,.98)],46:[(15,.00,.10,1,.98)],47:[(15,.16,.08,.91,.98)],48:[(15,.20,.08,.91,.94)],49:[(15,.12,.20,.92,.98)],50:[(16,.48,.14,.99,.90),(16,.00,.18,.46,.86),(16,.22,.15,.66,.72)],51:[(16,.00,.10,.96,.90)],52:[(15,.00,.00,.98,.96)],53:[(15,.00,.02,1,.92)],54:[(15,.22,.08,.84,.97)],55:[(15,.03,.00,.96,.96)],56:[(15,.00,.00,1,1)],57:[(15,.02,.10,.66,.94),(15,.51,.22,.99,.90)],58:[(15,.00,.02,1,.96)],59:[(15,.00,.02,1,.96)],60:[(16,.00,.02,1,.97)],61:[(15,.04,.04,.91,.96)],62:[(15,.00,.06,1,.98)],63:[(15,.00,.02,1,.92)],64:[(16,.05,.10,.95,.94)],65:[(16,.09,.02,.91,.91)],66:[(15,.00,.06,.96,.98)],67:[(15,.00,.04,.94,.97)],68:[(15,.08,.08,.96,.93)],69:[(15,.00,.12,1,.90)],70:[(15,.00,.00,1,1)],71:[(15,.08,.08,.92,.97)],72:[(15,.00,.10,.68,.94),(15,.62,.00,1,.72)],73:[(15,.18,.14,.84,.94)],74:[(16,.00,.00,1,1)],75:[(15,.05,.04,.96,.96)],76:[(15,.00,.08,1,.98)],77:[(15,.08,.02,.94,.98)],78:[(15,.00,.06,.92,.95),(15,.00,.74,.30,1)],79:[(15,.08,.06,.96,.96)],80:[(15,.65,.25,.98,.98)],81:[(15,.08,.22,.86,.98)],82:[(15,.00,.00,1,1)],83:[(16,.18,.04,.92,.98)],84:[(15,.00,.16,1,.86)],85:[(16,.08,.08,.94,.93)],86:[(15,.00,.02,1,1)],87:[(15,.00,.08,1,.93)],88:[(15,.18,.10,.84,.95)],89:[(15,.00,.00,1,1)],90:[(15,.08,.08,.94,.94)],91:[(15,.00,.08,1,1)],92:[(16,.00,.00,1,1)],93:[(15,.06,.08,.96,.96)],94:[(15,.14,.04,.94,.98)],95:[(16,.42,.10,.90,.82)],96:[(15,.00,.08,1,1)],97:[(15,.00,.14,.68,.95),(15,.00,.00,.42,.50)],98:[(15,.08,.04,.96,.96)],99:[(15,.10,.00,.90,1)],100:[(16,.00,.08,1,.96)],
+}
+CONDITIONS={
+3:['complex_background'],5:['partial_occlusion','complex_background'],11:['crowded'],14:['small_distant'],16:['complex_background'],18:['low_lighting'],21:['complex_background'],22:['complex_background'],25:['partial_occlusion'],26:['crowded','complex_background'],28:['unusual_angle'],30:['low_lighting'],31:['crowded','complex_background'],33:['complex_background'],36:['unusual_angle'],37:['small_distant'],39:['partial_occlusion'],44:['crowded','partial_occlusion'],49:['low_lighting'],50:['crowded','complex_background'],51:['complex_background'],52:['low_lighting'],53:['unusual_angle'],57:['crowded'],60:['small_distant'],62:['low_lighting','partial_occlusion'],64:['complex_background'],70:['partial_occlusion','low_lighting'],72:['crowded'],78:['crowded','complex_background'],80:['partial_occlusion','complex_background'],81:['partial_occlusion'],83:['complex_background'],85:['complex_background'],88:['low_lighting','motion_blur'],89:['low_lighting','motion_blur'],95:['small_distant','complex_background'],97:['crowded'],99:['low_lighting'],}
+SEVERITY={3:'mild',5:'mild',11:'mild',14:'moderate',18:'moderate',25:'mild',26:'mild',28:'mild',30:'moderate',31:'mild',37:'mild',39:'mild',44:'moderate',49:'moderate',50:'mild',52:'moderate',53:'mild',57:'mild',60:'mild',62:'moderate',70:'moderate',72:'mild',78:'mild',80:'mild',81:'mild',88:'severe',89:'severe',95:'mild',97:'mild',99:'moderate'}
+UNCERTAIN={11:['possible second cat; review both boxes'],14:['small/distant box'],26:['multiple cats; rear animal partly occluded'],31:['two kittens overlap'],44:['second animal identity/extent uncertain'],50:['multiple dogs; review all instances'],57:['adult and kitten boxes'],70:['animal partly behind bars'],72:['partial second cat'],78:['partial second cat at lower edge'],80:['cat partly occluded by furniture'],89:['blurred/low-light extent uncertain'],97:['partial second cat at left'],}
+
+def main():
+    doc=json.loads(SOURCE.read_text(encoding='utf-8')); rows=doc.get('rows',doc); out=copy.deepcopy(doc)
+    out['status']='draft_visual_annotations'; out['annotation_source']='direct_visual_inspection'; out['annotations_frozen']=False
+    for n,r in enumerate(rows,1):
+        r=out['rows'][n-1] if isinstance(out,dict) else out[n-1]
+        if not r.get('truths'):
+            r['truths']=[{'class_id':c,'bbox':[round(x*r['width'],2),round(y*r['height'],2),round(z*r['width'],2),round(q*r['height'],2)]} for c,x,y,z,q in B[n]]
+        if not r.get('conditions'): r['conditions']=CONDITIONS.get(n,[])
+        if not r.get('severity'): r['severity']=SEVERITY.get(n,'')
+        r['reviewed']=False; r['annotations_frozen']=False; r['review_flags']=['visual_draft_review_required']+UNCERTAIN.get(n,[]); r['uncertain']=bool(UNCERTAIN.get(n))
+    OUTPUT.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
+    print(f'Wrote {OUTPUT} ({len(rows)} rows; all unfrozen)')
+if __name__=='__main__': main()

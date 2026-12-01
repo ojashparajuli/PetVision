@@ -1,0 +1,3 @@
+category,partition,source_url
+# Add one manually reviewed iNaturalist observation or Wikimedia Commons file URL per row.
+# partition must be development, held_out, or review_pending.
