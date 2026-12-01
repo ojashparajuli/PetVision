@@ -4,8 +4,8 @@ This worktree evaluates saved predictions only. It never downloads images and
 never invokes YOLO during the regression suite. Images remain in the original
 PetVision tree; manifests contain explicit paths, hashes and source groups.
 
-The frozen assets are `C:\Users\crisu\Desktop\PetVision\models\yolo11n.pt` and
-`runs\adaptive_enhancement\selected_policy.json`. The detector configuration is
+The frozen assets are `models/yolo11n.pt` and
+`runs/adaptive_enhancement/selected_policy.json`. The detector configuration is
 classes 15/16, 640px, confidence 0.25, NMS IoU 0.7, max 300, no augmentation.
 
 Create a review manifest from a JSON list of roughly 80–120 natural photographs:
@@ -81,7 +81,7 @@ treated as exploratory, not independently verified ground truth.
 Reproduce the final run with the PetVision virtual environment:
 
 ```powershell
-$py = 'C:\Users\crisu\Desktop\PetVision\.venv\Scripts\python.exe'
+$py = 'python'
 & $py -m scripts.run_natural_robustness_inference artifacts/natural_robustness/fresh_candidates.visual_draft.json runs/natural_robustness/fresh_ai_assisted --device 0
 & $py -m scripts.evaluate_natural_robustness artifacts/natural_robustness/fresh_candidates.visual_draft.json runs/natural_robustness/fresh_ai_assisted/predictions.json runs/natural_robustness/fresh_ai_assisted/metrics --bootstrap 1000
 & $py -m scripts.report_natural_robustness artifacts/natural_robustness/fresh_candidates.visual_draft.json runs/natural_robustness/fresh_ai_assisted/predictions.json runs/natural_robustness/fresh_ai_assisted/report

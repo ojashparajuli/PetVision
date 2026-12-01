@@ -24,5 +24,5 @@ def main():
     a=ap.parse_args(); rows=json.loads(Path(a.input).read_text())
     if a.hash:
         for r in rows: r["content_sha256"]=content_hash(r["path"])
-    validate(rows); Path(a.output).write_text(json.dumps({"schema":"natural-robustness-v1","policy":"C:/Users/crisu/Desktop/PetVision/runs/adaptive_enhancement/selected_policy.json","rows":rows},indent=2))
+    validate(rows); Path(a.output).write_text(json.dumps({"schema":"natural-robustness-v1","policy":"runs/adaptive_enhancement/selected_policy.json","rows":rows},indent=2))
 if __name__=='__main__': main()

@@ -87,11 +87,11 @@ Run from the rejection worktree using the ORIGINAL virtual environment. All
 outputs below belong to this worktree, never the original project's runs/data.
 
 ```powershell
-$python = 'C:/Users/crisu/Desktop/PetVision/.venv/Scripts/python.exe'
+$python = 'python'
 & $python -B -m scripts.rejection_benchmark validate --manifest data/rejection/manifest.json
-& $python -B -m scripts.rejection_benchmark collect --manifest data/rejection/manifest.json --partition development --model-root C:/Users/crisu/Desktop/PetVision/models --device cuda:0 --adaptive --output runs/rejection/development.json
+& $python -B -m scripts.rejection_benchmark collect --manifest data/rejection/manifest.json --partition development --model-root models --device cuda:0 --adaptive --output runs/rejection/development.json
 & $python -B -m scripts.rejection_benchmark develop --manifest data/rejection/manifest.json --scores runs/rejection/development.json --rule min_msp --max-known-rejection 0.05 --output runs/rejection/policy.json
-& $python -B -m scripts.rejection_benchmark collect --manifest data/rejection/manifest.json --partition heldout --model-root C:/Users/crisu/Desktop/PetVision/models --device cuda:0 --adaptive --output runs/rejection/heldout.json
+& $python -B -m scripts.rejection_benchmark collect --manifest data/rejection/manifest.json --partition heldout --model-root models --device cuda:0 --adaptive --output runs/rejection/heldout.json
 & $python -B -m scripts.rejection_benchmark evaluate --manifest data/rejection/manifest.json --scores runs/rejection/heldout.json --policy runs/rejection/policy.json --output runs/rejection/report.json
 ```
 

@@ -373,9 +373,9 @@ Git Bash preparation command (draft only until checkpoint provenance is complete
 ```bash
 ./.venv/Scripts/python.exe -m scripts.prepare_breed_evaluation_manifest \
   --cat-root data/cat_breeds_v2/raw/images \
-  --cat-train /c/Users/crisu/Downloads/cat_train_split.csv \
-  --cat-validation /c/Users/crisu/Downloads/cat_val_split.csv \
-  --cat-test /c/Users/crisu/Downloads/cat_test_split.csv \
+  --cat-train manifests/cat_train_split.csv \
+  --cat-validation manifests/cat_val_split.csv \
+  --cat-test manifests/cat_test_split.csv \
   --cat-provenance data/cat_breeds_v2/protocol_v1/cat_provenance.draft.json \
   --protocol cat-content-disjoint-v1 --draft \
   --output data/cat_breeds_v2/protocol_v1/cats_content_disjoint.draft.json

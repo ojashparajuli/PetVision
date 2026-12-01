@@ -14,7 +14,7 @@ from gradcam import GradCAM, overlay_heatmap
 from src.breed_classifier import ResNetBreedClassifier
 
 ROOT = Path(__file__).resolve().parent
-PROJECT = Path.home() / "Desktop/PetVision"
+PROJECT = Path(__file__).resolve().parents[2]
 MODEL = PROJECT / "models/dogs"
 
 PREDICTIONS = (

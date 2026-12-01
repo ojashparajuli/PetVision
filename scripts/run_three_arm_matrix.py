@@ -6,8 +6,8 @@ copied or modified. Synthetic variants are explicitly marked as such.
 import argparse, csv, json, os, shutil, subprocess, tempfile, sys
 from pathlib import Path
 
-ORIGINAL=Path(r"C:/Users/crisu/Desktop/PetVision")
-ENHANCEMENT=Path(r"C:/Users/crisu/Desktop/PetVision-enhancement")
+ORIGINAL=Path(__file__).resolve().parents[1]
+ENHANCEMENT=ORIGINAL
 COMPARE=ENHANCEMENT/"scripts/compare_detection_policies.py"
 V2_POLICY=ENHANCEMENT/"runs/adaptive_enhancement_v2/selected_policy.json"
 

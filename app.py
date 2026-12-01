@@ -14,7 +14,7 @@ from src.petvision_pipeline import DetectionError, InvalidImageError, ModelLoadE
 from src.preprocessing.adaptive_enhancer import AdaptiveEnhancer
 
 ROOT = Path(__file__).resolve().parent
-PETVISION_ROOT = Path(os.getenv("PETVISION_SOURCE_ROOT", r"C:\Users\crisu\Desktop\PetVision"))
+PETVISION_ROOT = Path(os.getenv("PETVISION_SOURCE_ROOT", ROOT))
 SAMPLE_IMAGES = {
     "Single dog": PETVISION_ROOT / "test_images" / "guess.jpeg",
     "Single cat": PETVISION_ROOT / "test_images" / "guess_cat.jpg",

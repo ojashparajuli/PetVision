@@ -14,7 +14,7 @@ Use the same detector checkpoint and select one arm explicitly at construction:
 ```python
 from src.petvision_pipeline import PetVisionPipeline
 
-common = {"detector_model_path": r"C:\Users\crisu\Desktop\PetVision\models\yolo11n.pt"}
+common = {"detector_model_path": "models/yolo11n.pt"}
 standard = PetVisionPipeline(adaptive_enhancement=False, **common)
 v1 = PetVisionPipeline(adaptive_enhancement=True, enhancement_policy="v1", **common)
 v2 = PetVisionPipeline(adaptive_enhancement=True, enhancement_policy="v2", **common)
@@ -57,28 +57,28 @@ The policy derivation and comparison entry points are
 and explicit paths below (Git Bash):
 
 ```bash
-cd /c/Users/crisu/Desktop/PetVision-enhancement
-export PYTHONPATH=/c/Users/crisu/Desktop/PetVision-enhancement
-PY=/c/Users/crisu/Desktop/PetVision/.venv/Scripts/python.exe
+cd PetVision
+export PYTHONPATH=.
+PY=python
 
 # Policy derivation (historical; do not rerun when using the frozen policy)
 "$PY" -m scripts.derive_adaptive_v2_policy \
-  --images /c/Users/crisu/Desktop/PetVision/data/coco/images \
-  --split /c/Users/crisu/Desktop/PetVision/runs/adaptive_enhancement/split.csv \
-  --output /c/Users/crisu/Desktop/PetVision-enhancement/configs/adaptive_enhancement_v2_policy.json
+  --images data/coco/images \
+  --split runs/adaptive_enhancement/split.csv \
+  --output runs/adaptive_enhancement_v2/selected_policy.json
 
 # Three-arm comparison with the frozen policy
 "$PY" -m scripts.compare_detection_policies \
-  --images /c/Users/crisu/Desktop/PetVision/data/coco/images \
-  --labels /c/Users/crisu/Desktop/PetVision/data/coco/labels \
-  --model /c/Users/crisu/Desktop/PetVision/models/yolo11n.pt \
-  --v2-policy /c/Users/crisu/Desktop/PetVision-enhancement/configs/adaptive_enhancement_v2_policy.json \
-  --output /c/Users/crisu/Desktop/PetVision-enhancement/runs/policy_comparison_suite \
+  --images data/coco/images \
+  --labels data/coco/labels \
+  --model models/yolo11n.pt \
+  --v2-policy configs/adaptive_enhancement_v2_policy.json \
+  --output runs/policy_comparison_suite \
   --device 0 --run-gpu
 
 "$PY" -m scripts.summarize_policy_comparison_suite \
-  --input /c/Users/crisu/Desktop/PetVision-enhancement/runs/policy_comparison_suite \
-  --output /c/Users/crisu/Desktop/PetVision-enhancement/runs/policy_comparison_suite
+  --input runs/policy_comparison_suite \
+  --output runs/policy_comparison_suite
 ```
 
 The derivation command is historical and must not be rerun for integration;
