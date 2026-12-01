@@ -16,7 +16,7 @@ from src.gradcam import generate_gradcam_for_classifier
 from src.breed_classifier import file_sha256
 
 ROOT = Path(__file__).resolve().parent
-PETVISION_ROOT = Path(os.getenv("PETVISION_SOURCE_ROOT", r"C:\Users\crisu\Desktop\PetVision"))
+PETVISION_ROOT = Path(os.getenv("PETVISION_SOURCE_ROOT", ROOT))
 SAMPLE_IMAGES = {
     "Single dog": PETVISION_ROOT / "test_images" / "guess.jpeg",
     "Single cat": PETVISION_ROOT / "test_images" / "guess_cat.jpg",

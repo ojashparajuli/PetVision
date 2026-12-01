@@ -2,7 +2,7 @@
 import argparse,csv,hashlib,json,sys,time
 from pathlib import Path
 import cv2,numpy as np
-ROOT=Path(r'C:/Users/crisu/Desktop/PetVision'); ENH=Path(r'C:/Users/crisu/Desktop/PetVision-enhancement')
+ROOT=Path(__file__).resolve().parents[1]; ENH=ROOT
 from src.evaluation.natural_robustness import map_metrics,bootstrap_delta,match
 sys.path.insert(0,str(ENH))
 from src.preprocessing.adaptive_enhancer import AdaptiveEnhancer

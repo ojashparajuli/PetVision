@@ -7,7 +7,7 @@ from src.petvision_pipeline import PetVisionPipeline
 
 
 def main():
-    root = Path(r"C:\Users\crisu\Desktop\PetVision")
+    root = Path(__file__).resolve().parents[1]
     pipeline = PetVisionPipeline(
         detector_model_path=root / "models/yolo11n.pt",
         detector_device="cpu",

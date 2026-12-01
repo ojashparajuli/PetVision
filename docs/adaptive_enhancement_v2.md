@@ -14,12 +14,12 @@ Use the original development images only—not generated variants, external COCO
 internal validation, or dog/cat test results:
 
 ```powershell
-export PYTHONPATH="/c/Users/crisu/Desktop/PetVision-enhancement"
-PY=/c/Users/crisu/Desktop/PetVision/.venv/Scripts/python.exe
+export PYTHONPATH="."
+PY=python
 "$PY" -m scripts.derive_adaptive_v2_policy \
-  --images /c/Users/crisu/Desktop/PetVision/data/coco/images \
-  --split /c/Users/crisu/Desktop/PetVision/runs/adaptive_enhancement/split.csv \
-  --output /c/Users/crisu/Desktop/PetVision-enhancement/runs/adaptive_enhancement_v2/selected_policy.json
+  --images data/coco/images \
+  --split runs/adaptive_enhancement/split.csv \
+  --output runs/adaptive_enhancement_v2/selected_policy.json
 ```
 
 The current checkout has no `.venv`, ignored `data/`, model weights, or `runs/`
@@ -29,14 +29,14 @@ at those explicit paths. It performs no model inference.
 ## GPU comparison (wait for authorization)
 
 ```powershell
-export PYTHONPATH="/c/Users/crisu/Desktop/PetVision-enhancement"
-PY=/c/Users/crisu/Desktop/PetVision/.venv/Scripts/python.exe
+export PYTHONPATH="."
+PY=python
 "$PY" -m scripts.compare_detection_policies \
-  --images /c/Users/crisu/Desktop/PetVision/data/coco/images \
-  --labels /c/Users/crisu/Desktop/PetVision/data/coco/labels \
-  --model /c/Users/crisu/Desktop/PetVision/models/yolo11n.pt \
-  --v2-policy /c/Users/crisu/Desktop/PetVision-enhancement/runs/adaptive_enhancement_v2/selected_policy.json \
-  --output /c/Users/crisu/Desktop/PetVision-enhancement/runs/policy_comparison \
+  --images data/coco/images \
+  --labels data/coco/labels \
+  --model models/yolo11n.pt \
+  --v2-policy runs/adaptive_enhancement_v2/selected_policy.json \
+  --output runs/policy_comparison \
   --device 0 --run-gpu
 ```
 

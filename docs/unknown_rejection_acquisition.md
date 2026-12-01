@@ -6,7 +6,7 @@ the requested category batch, and writes under ignored `data/rejection/commons`.
 It never invokes the detector or classifier.
 
 ```powershell
-$py = 'C:/Users/crisu/Desktop/PetVision/.venv/Scripts/python.exe'
+$py = 'python'
 & $py -B scripts/acquire_commons.py `
   --root data/rejection/commons `
   --per-category 25 --delay 1
