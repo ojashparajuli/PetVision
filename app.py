@@ -12,6 +12,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 from src.petvision_pipeline import DetectionError, InvalidImageError, ModelLoadError, PetVisionPipeline
 from src.preprocessing.adaptive_enhancer import AdaptiveEnhancer
+from src.gradcam import generate_gradcam_for_classifier
+from src.breed_classifier import file_sha256
 
 ROOT = Path(__file__).resolve().parent
 PETVISION_ROOT = Path(os.getenv("PETVISION_SOURCE_ROOT", r"C:\Users\crisu\Desktop\PetVision"))
@@ -29,7 +31,7 @@ MODE_CONFIG = {
     "Adaptive V2": {"adaptive": True, "policy": "v2"},
 }
 REJECTION_POLICY_PATH = ROOT / "docs" / "rejection_results" / "policy_v2.json"
-EXTENSIONS = {"Unknown-animal rejection": "Available only when the frozen benchmark configuration matches the runtime.", "Adaptive enhancement V2": "Available with the frozen V2 policy.", "Grad-CAM explanations": "Reserved extension point; not integrated"}
+EXTENSIONS = {"Unknown-animal rejection": "Available only when the frozen benchmark configuration matches the runtime.", "Adaptive enhancement V2": "Available with the frozen V2 policy.", "Grad-CAM explanations": "Optional heatmaps for the actual selected classifier and animal crop."}
 VERIFIED_ROWS = [
     {"species": "Dog", "scope": "Oracle species", "mode": "A", "top1": 72.85, "top3": 90.38, "n": 8523, "latency": 5.83, "note": "Known species; full-image classifier baseline."},
     {"species": "Dog", "scope": "End-to-end", "mode": "B · Standard", "top1": 61.19, "top3": 75.92, "n": 8523, "latency": 21.13, "note": "YOLO routing and original-image crop."},
@@ -45,9 +47,14 @@ VERIFIED_DETECTION = [
     {"mode": "Standard", "species_accuracy": 84.44, "no_detection": 12.87, "precision": 72.65, "recall": 61.03, "f1": 64.97, "latency": 21.13},
     {"mode": "Adaptive", "species_accuracy": 84.32, "no_detection": 12.96, "precision": 72.56, "recall": 60.91, "f1": 64.88, "latency": 26.17},
 ]
+VERIFIED_CAT_CLASSIFIERS = [
+    {"Classifier": "Baseline", "Scope": "Classifier-only / oracle species", "Top-1": "52.43%", "Top-3": "76.06%", "Macro F1": "24.45%", "Weighted F1": "—", "Images": 5260, "Source": "Original verified baseline evaluation"},
+    {"Classifier": "Optimized A2", "Scope": "Classifier-only / oracle species", "Top-1": "53.31%", "Top-3": "76.25%", "Macro F1": "30.94%", "Weighted F1": "51.79%", "Images": 5260, "Source": "Saved A2 held-out evaluation; not independently retrained"},
+]
 
-def model_paths() -> dict[str, Path]:
-    return {"detector": Path(os.getenv("PETVISION_DETECTOR_CHECKPOINT", ROOT / "models/yolo11n.pt")), "cat": Path(os.getenv("PETVISION_CAT_CHECKPOINT", ROOT / "models/cats/best_model.pth")), "dog": Path(os.getenv("PETVISION_DOG_CHECKPOINT", ROOT / "models/dogs/best_model.pth"))}
+def model_paths(cat_classifier: str = "Baseline") -> dict[str, Path]:
+    cat_dir = ROOT / "models" / "cats" / ("optimized" if cat_classifier == "Optimized A2" else "")
+    return {"detector": Path(os.getenv("PETVISION_DETECTOR_CHECKPOINT", ROOT / "models/yolo11n.pt")), "cat": Path(os.getenv("PETVISION_CAT_CHECKPOINT", cat_dir / "best_model.pth")), "dog": Path(os.getenv("PETVISION_DOG_CHECKPOINT", ROOT / "models/dogs/best_model.pth"))}
 
 def rejection_policy() -> dict | None:
     if not REJECTION_POLICY_PATH.is_file():
@@ -76,6 +83,16 @@ def rejection_compatible(mode: str, device: str) -> tuple[bool, str]:
         return False, "The frozen rejection benchmark was collected with Standard (no adaptive enhancement)."
     if context.get("device") != device:
         return False, f"The frozen rejection benchmark requires {context.get('device')}; selected runtime is {device}."
+    return True, ""
+
+def rejection_model_compatible(cat_classifier: str, paths: dict[str, Path]) -> tuple[bool, str]:
+    if cat_classifier != "Baseline":
+        return False, "The frozen rejection thresholds were calibrated with the baseline cat checkpoint; disable rejection or select Baseline."
+    expected = (rejection_policy() or {}).get("context", {}).get("models", {}).get("cat", {}).get("checkpoint")
+    if not paths["cat"].is_file():
+        return False, f"The selected baseline cat checkpoint is missing: {paths['cat']}"
+    if expected and file_sha256(paths["cat"]) != expected:
+        return False, "The selected baseline cat checkpoint does not match the frozen rejection policy provenance."
     return True, ""
 
 @st.cache_resource(show_spinner="Loading PetVision models...")
@@ -195,7 +212,7 @@ def render_quality(quality: dict | None, title: str = "Image signal") -> None:
         with col:
             st.markdown(f'<div class="card"><div class="mini-label">{label}</div><div class="big-number">{value:.1f}</div><div class="footnote">{note}</div></div>', unsafe_allow_html=True); st.progress(min(max(float(value) / float(scale), 0), 1))
 
-def render_pet_detail(index: int, item: dict, original_bgr: np.ndarray) -> None:
+def render_pet_detail(index: int, item: dict, original_bgr: np.ndarray, pipeline: PetVisionPipeline | None = None) -> None:
     with st.container(border=True):
         left, right = st.columns([.82, 1.5])
         with left: st.image(crop_rgb(original_bgr, item["bbox"]), caption=f"Pet {index + 1} crop", width="stretch")
@@ -209,14 +226,26 @@ def render_pet_detail(index: int, item: dict, original_bgr: np.ndarray) -> None:
             elif item.get("breed_predictions"):
                 for rank, prediction in enumerate(item["breed_predictions"], 1):
                     score = prediction["confidence_percent"]; st.markdown(f"**{rank:02d}  {html.escape(prediction['breed'])}** <span style='float:right;color:#e66f32;font-weight:800'>{score:.2f}%</span>", unsafe_allow_html=True); st.progress(min(score / 100, 1.0))
+                if pipeline is not None:
+                    with st.expander("Optional Grad-CAM explanation"):
+                        st.caption("Grad-CAM highlights regions influencing this prediction; it does not prove the prediction is correct.")
+                        if st.button("Generate heatmap", key=f"gradcam_{index}"):
+                            try:
+                                classifier = pipeline._classifier_for(item["species"])
+                                labels = getattr(classifier, "class_names", [])
+                                class_idx = labels.index(item["breed_predictions"][0]["breed"]) if labels else None
+                                cam = generate_gradcam_for_classifier(classifier, Image.fromarray(crop_rgb(original_bgr, item["bbox"])), class_idx)
+                                st.image(cam["overlay"], caption=f"Pet {index + 1} · {item['breed_predictions'][0]['breed']} · selected model")
+                            except Exception as exc:
+                                st.error(f"Grad-CAM unavailable: {exc}")
             else: st.warning(item.get("classification_error", "Breed classification returned no predictions."))
 
-def render_analysis(result: dict, original_bgr: np.ndarray, enhanced_bgr: np.ndarray, image_label: str) -> None:
+def render_analysis(result: dict, original_bgr: np.ndarray, enhanced_bgr: np.ndarray, image_label: str, pipeline: PetVisionPipeline | None = None) -> None:
     detections = result["detections"]; species = ", ".join(sorted({item["species"].title() for item in detections})) or "None"; st.markdown('<div class="section-kicker"><span class="eyebrow">Live result</span></div>', unsafe_allow_html=True)
     a, b, c, d = st.columns(4); a.metric("Pets found", len(detections)); b.metric("Species", species); c.metric("Enhancement", result["enhancement_action"].title()); d.metric("Inference", f"{result['processing_time_ms']:.0f} ms"); st.caption(f"{image_label} · {result.get('inference_device', 'configured device')} · breed models use original-image crops")
     if not detections: st.markdown('<div class="card"><h3>Nothing furry in this frame</h3><p>No cat or dog cleared the detector threshold. Try a closer, brighter image or adjust the confidence setting.</p></div>', unsafe_allow_html=True)
     else:
-        selected = st.session_state.get("selected_pet", 0); st.image(annotated_image(original_bgr, detections, selected), width="stretch"); labels = [f"{i + 1} · {item['species'].title()} · {item['detection_confidence']:.0%}" for i, item in enumerate(detections)]; choice = st.selectbox("Focus a detection", labels, index=min(selected, len(labels) - 1)); st.session_state["selected_pet"] = labels.index(choice); render_pet_detail(st.session_state["selected_pet"], detections[st.session_state["selected_pet"]], original_bgr)
+        selected = st.session_state.get("selected_pet", 0); st.image(annotated_image(original_bgr, detections, selected), width="stretch"); labels = [f"{i + 1} · {item['species'].title()} · {item['detection_confidence']:.0%}" for i, item in enumerate(detections)]; choice = st.selectbox("Focus a detection", labels, index=min(selected, len(labels) - 1)); st.session_state["selected_pet"] = labels.index(choice); render_pet_detail(st.session_state["selected_pet"], detections[st.session_state["selected_pet"]], original_bgr, pipeline)
     left, right = st.columns([1.15, .85])
     with left: st.markdown('<div class="section-kicker"><span class="eyebrow">Input comparison</span></div>', unsafe_allow_html=True); comparison_slider(cv2.cvtColor(original_bgr, cv2.COLOR_BGR2RGB), cv2.cvtColor(enhanced_bgr, cv2.COLOR_BGR2RGB))
     with right: render_quality(result.get("image_quality"), "Measured quality"); st.markdown(f'<div class="card"><div class="mini-label">Why this enhancement?</div><p>{html.escape(simple_explanation(result["enhancement_action"]))}</p></div>', unsafe_allow_html=True)
@@ -243,11 +272,16 @@ def render_home() -> None:
     if source_key != st.session_state.get("source_key"): st.session_state.update(last_result=None, source_key=source_key)
     mode = st.segmented_control("Detection mode", list(MODE_CONFIG), default="Adaptive V1", key="home_mode")
     runtime_device = st.session_state["runtime_device"]
+    cat_classifier = st.session_state["cat_classifier"]
+    paths = model_paths(cat_classifier)
     compatible, reason = rejection_compatible(mode, runtime_device)
+    model_ok, model_reason = rejection_model_compatible(cat_classifier, paths)
     rejection_enabled = st.checkbox("Enable frozen unknown-animal rejection", value=False,
                                     disabled=not compatible, key="home_rejection")
     if not compatible: st.caption(f"Rejection unavailable for this configuration: {reason}")
-    if not compatible: rejection_enabled = False
+    if not compatible or not model_ok:
+        rejection_enabled = False
+        if not model_ok: st.caption(f"Rejection unavailable for this classifier: {model_reason}")
     c1, c2 = st.columns([1.1, 1])
     with c1: analyze = st.button("Analyze a Pet", type="primary", width="stretch")
     with c2:
@@ -255,14 +289,13 @@ def render_home() -> None:
             for key in ("last_result", "sample_path", "sample_label", "source_key"): st.session_state[key] = None
             st.session_state["uploader_version"] += 1; st.rerun()
     if analyze:
-        paths = model_paths()
         try:
             pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device)
             with st.status("Running the real PetVision pipeline", expanded=True) as status:
                 st.write("Measuring image quality"); result = pipeline.predict(source); st.write("Detecting cats and dogs"); st.write("Classifying original-image crops"); status.update(label="Analysis complete", state="complete", expanded=False)
             result["inference_device"] = device_description(runtime_device); enhanced = pipeline.enhancer.process(source).image if MODE_CONFIG[mode]["adaptive"] else source; st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline)
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"PetVision could not complete this run: {exc}")
-    if st.session_state.get("last_result") is not None: render_analysis(st.session_state["last_result"], st.session_state["last_original"], st.session_state["last_enhanced"], st.session_state.get("last_label", "Image"))
+    if st.session_state.get("last_result") is not None: render_analysis(st.session_state["last_result"], st.session_state["last_original"], st.session_state["last_enhanced"], st.session_state.get("last_label", "Image"), st.session_state.get("last_pipeline"))
 
 def render_quality_lab() -> None:
     st.markdown('<div class="hero"><div class="eyebrow">Interactive playground</div><h1>See what the model sees.</h1><p class="hero-copy">Change the signal, watch measurements move, then explicitly run inference to study how degradation affects the real pipeline.</p></div>', unsafe_allow_html=True)
@@ -279,13 +312,16 @@ def render_quality_lab() -> None:
     left, right = st.columns(2); left.image(cv2.cvtColor(source, cv2.COLOR_BGR2RGB), caption="Original", width="stretch"); right.image(cv2.cvtColor(modified, cv2.COLOR_BGR2RGB), caption="Modified in memory", width="stretch")
     mode = st.segmented_control("Run modified image with", list(MODE_CONFIG), default="Adaptive V1", key="lab_mode")
     runtime_device = st.session_state["runtime_device"]
+    paths = model_paths(st.session_state["cat_classifier"])
     compatible, reason = rejection_compatible(mode, runtime_device)
+    model_ok, model_reason = rejection_model_compatible(st.session_state["cat_classifier"], paths)
     rejection_enabled = st.checkbox("Enable frozen unknown-animal rejection", value=False,
                                     disabled=not compatible, key="lab_rejection")
     if not compatible: st.caption(f"Rejection unavailable for this configuration: {reason}")
-    if not compatible: rejection_enabled = False
+    if not compatible or not model_ok:
+        rejection_enabled = False
+        if not model_ok: st.caption(f"Rejection unavailable for this classifier: {model_reason}")
     if st.button("Analyze modified image", type="primary", width="stretch"):
-        paths = model_paths()
         try:
             pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device); result = pipeline.predict(modified); result["inference_device"] = device_description(runtime_device); enhanced = pipeline.enhancer.process(modified).image if MODE_CONFIG[mode]["adaptive"] else modified; st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"Lab analysis failed: {exc}")
@@ -318,6 +354,9 @@ def render_performance() -> None:
 def render_performance_final() -> None:
     st.markdown('<div class="hero"><div class="eyebrow">Verified research dashboard</div><h1>Performance with the labels attached.</h1><p class="hero-copy">Final held-out dog and cat evaluations, robustness evidence, frozen V2 policy evidence and the matched unknown-animal rejection benchmark.</p></div>', unsafe_allow_html=True)
     st.warning("These are research results, not live-image confidence scores. A is an oracle-species baseline; B and C include YOLO routing and original-image crops.")
+    st.markdown("### Cat classifier comparison")
+    st.caption("These are classifier-only, oracle-species results. They do not represent optimized end-to-end pipeline accuracy.")
+    st.dataframe(VERIFIED_CAT_CLASSIFIERS, hide_index=True, width="stretch")
     metric = st.segmented_control("Accuracy metric", ["Top-1", "Top-3"], default="Top-1", key="perf_metric_final")
     key = "top1" if metric == "Top-1" else "top3"
     st.dataframe([{"Species": row["species"], "Arm": row["mode"], "Scope": row["scope"], metric: f"{row[key]:.2f}%", "Images": row["n"], "Latency (ms)": row["latency"], "Notes": row["note"]} for row in VERIFIED_ROWS], hide_index=True, width="stretch")
@@ -359,7 +398,7 @@ def render_about() -> None:
 
 def main() -> None:
     st.set_page_config(page_title="PetVision · Discover the story", page_icon="🐾", layout="wide", initial_sidebar_state="expanded")
-    for key, default in (("dark_mode", False), ("section", "home"), ("selected_pet", 0), ("last_result", None), ("uploader_version", 0), ("device_preference", "Auto")): st.session_state.setdefault(key, default)
+    for key, default in (("dark_mode", False), ("section", "home"), ("selected_pet", 0), ("last_result", None), ("uploader_version", 0), ("device_preference", "Auto"), ("cat_classifier", "Baseline")): st.session_state.setdefault(key, default)
     inject_theme(st.session_state["dark_mode"])
     with st.sidebar:
         st.markdown(logo_html(), unsafe_allow_html=True); st.caption("A curious lens for cats, dogs and the pixels around them."); st.divider()
@@ -367,6 +406,7 @@ def main() -> None:
             if st.button(f"{number}   {label}", key=f"nav_{key}", type="primary" if st.session_state["section"] == key else "secondary", width="stretch"): st.session_state["section"] = key; st.rerun()
         st.divider()
         st.selectbox("Inference device", ["Auto", "CPU", "GPU (CUDA)"], key="device_preference", help="Auto prefers CUDA when it is available.")
+        st.selectbox("Cat classifier", ["Baseline", "Optimized A2"], key="cat_classifier", help="A2 is the weighted-sampler model. Rejection remains baseline-only.")
         runtime_device = resolve_device(st.session_state["device_preference"])
         st.session_state["runtime_device"] = runtime_device
         if st.session_state["device_preference"] == "GPU (CUDA)" and runtime_device == "cpu":

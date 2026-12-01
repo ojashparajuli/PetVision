@@ -79,3 +79,14 @@ def test_rejection_compatibility_is_limited_to_frozen_context():
     compatible, reason = app.rejection_compatible("Standard", "cpu")
     assert compatible is False
     assert "cuda:0" in reason
+
+
+def test_model_paths_selects_optimized_bundle():
+    assert app.model_paths("Baseline")["cat"].name == "best_model.pth"
+    assert app.model_paths("Optimized A2")["cat"].parent.name == "optimized"
+
+
+def test_rejection_model_compatibility_disables_a2():
+    compatible, reason = app.rejection_model_compatible("Optimized A2", app.model_paths("Optimized A2"))
+    assert compatible is False
+    assert "baseline" in reason.lower()

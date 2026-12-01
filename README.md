@@ -15,8 +15,15 @@ The sidebar supports Auto, CPU and CUDA inference. Auto prefers CUDA when it is
 available. Override checkpoint locations with `PETVISION_DETECTOR_CHECKPOINT`,
 `PETVISION_CAT_CHECKPOINT` and `PETVISION_DOG_CHECKPOINT`.
 
-Frozen unknown-animal rejection is available only with its verified Standard +
-CUDA configuration.
+The sidebar selects the baseline cat classifier or the verified optimized A2
+weighted-sampler classifier. The original dog and baseline cat checkpoints are
+preserved. Frozen unknown-animal rejection is available only with the baseline
+cat checkpoint, Standard mode, and its verified CUDA configuration; A2 is
+disabled for that policy rather than silently reusing its thresholds.
+
+Grad-CAM is optional in each detected-animal detail panel. It explains the
+selected classifier, crop, and predicted class. It highlights influential
+regions but does not prove that a prediction is correct.
 
 ## Use the pipeline
 
@@ -38,4 +45,8 @@ protocols and reproducible commands.
 ```
 
 Research metrics are held-out results, not live-image confidence or production
-guarantees.
+guarantees. The A2 figures shown in Model Performance are classifier-only
+oracle-species results; they are not optimized end-to-end pipeline results.
+
+See [model setup](docs/model_setup.md) and [reproducibility notes](docs/reproducibility.md)
+for checkpoint provenance, preprocessing, class ordering, and evaluation scope.

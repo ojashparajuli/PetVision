@@ -27,5 +27,7 @@ checkpoints, manifests, and evaluation predictions.
 These artifacts are shared privately. Local paths
 must be adjusted for the target environment.
 
-Grad-CAM is currently standalone and has not been
-integrated into the website.
+The live Streamlit app also exposes optional Grad-CAM from each detected
+animal's detail panel. It uses the selected baseline/A2 cat or baseline dog
+classifier, the selected animal crop, and the top predicted class. The
+standalone images are preserved under `docs/gradcam_assets/`.
