@@ -22,18 +22,17 @@ class ImageEnhancer:
     def clahe(image, clip_limit=2.0):
         lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
 
-        l, a, b = cv2.split(lab)
-
         clahe = cv2.createCLAHE(
             clipLimit=clip_limit,
             tileGridSize=(8, 8)
         )
 
-        enhanced_l = clahe.apply(l)
+        # Only lightness changes: equalize a contiguous copy of L and write
+        # it back in place, instead of splitting and re-merging all three
+        # channels (same pixels, two fewer full-image passes).
+        lab[:, :, 0] = clahe.apply(np.ascontiguousarray(lab[:, :, 0]))
 
-        enhanced_lab = cv2.merge((enhanced_l, a, b))
-
-        return cv2.cvtColor(enhanced_lab, cv2.COLOR_LAB2BGR)
+        return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
 
     @staticmethod
     def denoise(image):
