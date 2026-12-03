@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 from torch import nn
 from torchvision import models, transforms
 
@@ -131,8 +131,9 @@ class ResNetBreedClassifier:
         if isinstance(image, Image.Image):
             rgb = image.convert("RGB")
         else:
+            # Upright like the pipeline's cv2.imread, which applies EXIF orientation.
             with Image.open(image) as source:
-                rgb = source.convert("RGB")
+                rgb = ImageOps.exif_transpose(source).convert("RGB")
         tensor = self.transform(rgb).unsqueeze(0).to(self.device)
         with torch.inference_mode():
             logits = self.model(tensor)

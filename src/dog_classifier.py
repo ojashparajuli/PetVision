@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 from torchvision import models, transforms
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 import json
 import sys
 
@@ -64,7 +64,7 @@ def predict_dog_breed(image_path, top_k=3):
     if isinstance(image_path, Image.Image):
         image = image_path.convert("RGB")
     else:
-        image = Image.open(image_path).convert("RGB")
+        image = ImageOps.exif_transpose(Image.open(image_path)).convert("RGB")
 
     # Preprocess the image
     image_tensor = inference_transform(image)
