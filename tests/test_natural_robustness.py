@@ -21,8 +21,9 @@ def test_bootstrap_is_paired_and_reproducible():
 
 def test_frozen_configuration_points_to_original_assets():
     from src.evaluation.natural_robustness_config import MODEL_PATH, POLICY_PATH, DETECTOR
-    assert MODEL_PATH.startswith('C:\\Users\\crisu\\Desktop\\PetVision')
-    assert POLICY_PATH.startswith('C:\\Users\\crisu\\Desktop\\PetVision')
+    root = Path(__file__).resolve().parents[1]
+    assert MODEL_PATH == root / 'models' / 'yolo11n.pt'
+    assert POLICY_PATH == root / 'runs' / 'adaptive_enhancement' / 'selected_policy.json'
     assert DETECTOR['conf'] == .25 and DETECTOR['classes'] == [15,16]
 
 def test_manifest_rejects_cross_split_source_and_hash_overlap(tmp_path):
