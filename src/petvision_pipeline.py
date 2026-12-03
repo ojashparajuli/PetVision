@@ -50,7 +50,9 @@ def _bgr_image(image):
     elif isinstance(image, Image.Image):
         pixels = cv2.cvtColor(np.asarray(image.convert("RGB")), cv2.COLOR_RGB2BGR)
     elif isinstance(image, np.ndarray):
-        pixels = image.copy()
+        # The pipeline never writes to this array (the enhancer and the
+        # detector each receive their own copy), so avoid a full-image copy.
+        pixels = image if image.flags.c_contiguous else np.ascontiguousarray(image)
     else:
         raise InvalidImageError("Expected an image path, PIL image, or BGR NumPy array")
 
@@ -249,8 +251,13 @@ class PetVisionPipeline:
         height, width = original.shape[:2]
         # Some detector implementations may modify their input array. Keep
         # the working original intact for aligned breed crops in both modes.
+        # A fresh array produced by the enhancer is private and needs no copy.
+        if np.may_share_memory(selected, original):
+            detector_input = selected.copy()
+        else:
+            detector_input = selected
         try:
-            raw_detections = list(self.detector.detect(selected.copy()))
+            raw_detections = list(self.detector.detect(detector_input))
             checked = [(raw, _detection_fields(raw, width, height)) for raw in raw_detections]
         except Exception as exc:
             if self.rejection_policy is None:
