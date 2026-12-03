@@ -48,7 +48,7 @@ VERIFIED_DETECTION = [
     {"mode": "Adaptive", "species_accuracy": 84.32, "no_detection": 12.96, "precision": 72.56, "recall": 60.91, "f1": 64.88, "latency": 26.17},
 ]
 VERIFIED_CAT_CLASSIFIERS = [
-    {"Classifier": "Baseline", "Scope": "Classifier-only / oracle species", "Top-1": "52.43%", "Top-3": "76.06%", "Macro F1": "24.45%", "Weighted F1": "—", "Images": 5260, "Source": "Original verified baseline evaluation"},
+    {"Classifier": "Baseline", "Scope": "Classifier-only / oracle species", "Top-1": "52.43%", "Top-3": "76.06%", "Macro F1": "24.47%", "Weighted F1": "47.91%", "Images": 5260, "Source": "Original verified baseline evaluation"},
     {"Classifier": "Optimized A2", "Scope": "Classifier-only / oracle species", "Top-1": "53.31%", "Top-3": "76.25%", "Macro F1": "30.94%", "Weighted F1": "51.79%", "Images": 5260, "Source": "Saved A2 held-out evaluation; not independently retrained"},
 ]
 
