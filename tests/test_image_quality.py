@@ -323,3 +323,13 @@ def test_uint8_noise_sigma_matches_float64_reference(seed):
     gray = random_gray(seed)
     assert ImageQualityAnalyzer.noise_sigma(gray) == \
         ImageQualityAnalyzer.noise_sigma(gray.astype(np.float64))
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_uint8_contrast_and_sharpness_match_float64_reference(seed):
+    gray = random_gray(seed)
+    reference = gray.astype(np.float64)
+    assert float(gray.std()) == float(reference.std())
+    assert float(gray.mean()) == float(reference.mean())
+    assert ImageQualityAnalyzer.laplacian_variance(gray) == \
+        ImageQualityAnalyzer.laplacian_variance(reference)

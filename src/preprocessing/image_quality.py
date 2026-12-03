@@ -172,14 +172,18 @@ class ImageQualityAnalyzer:
         self.upscale = upscale
 
     def measure(self, image):
-        """Measure a BGR (H, W, 3) or grayscale (H, W) uint8 image."""
+        """Measure a BGR (H, W, 3) or grayscale (H, W) uint8 image.
+
+        Statistics are computed straight from the 8-bit gray image: NumPy and
+        OpenCV promote to float64 internally, so the explicit float64 copy of
+        the whole image is unnecessary and every value is bit-identical.
+        """
         gray, scale = self._prepare(image)
-        values = gray.astype(np.float64)
 
         return QualityMeasurements(
-            brightness=float(values.mean()),
-            contrast=float(values.std()),
-            laplacian_variance=self.laplacian_variance(values),
+            brightness=float(gray.mean()),
+            contrast=float(gray.std()),
+            laplacian_variance=self.laplacian_variance(gray),
             noise_sigma=self.noise_sigma(gray),
             measured_width=int(gray.shape[1]),
             measured_height=int(gray.shape[0]),
