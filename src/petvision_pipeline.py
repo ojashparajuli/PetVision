@@ -239,10 +239,12 @@ class PetVisionPipeline:
         if context and context.get("enhancement_policy", self.enhancement_policy) != policy:
             raise ValueError("Per-call enhancement policy differs from rejection policy")
         if enhancement_policy is not None and enhancement_policy != self.enhancement_policy:
-            if self.enhancer.__class__ in (AdaptiveEnhancer, AdaptiveEnhancerV2):
-                enhancer = AdaptiveEnhancerV2() if policy == "v2" else AdaptiveEnhancer()
-            else:
-                enhancer = self.enhancer
+            if self.enhancer.__class__ not in (AdaptiveEnhancer, AdaptiveEnhancerV2):
+                # Silently running the custom enhancer would report a policy
+                # that was never applied.
+                raise ValueError("enhancement_policy cannot be changed per call "
+                                 "when a custom enhancer is injected")
+            enhancer = AdaptiveEnhancerV2() if policy == "v2" else AdaptiveEnhancer()
         else:
             enhancer = self.enhancer
         original = _bgr_image(image)

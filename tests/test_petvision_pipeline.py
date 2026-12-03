@@ -387,3 +387,15 @@ def test_missing_named_checkpoint_is_reported_per_detection(scene, tmp_path):
     detection = app.predict(scene)["detections"][0]
     assert detection["classification_error_type"] == "model_load_error"
     assert "missing.pth" in detection["classification_error"]
+
+
+def test_per_call_policy_switches_built_in_enhancers(scene):
+    app = PetVisionPipeline(detector=FakeDetector([]), classifiers={})
+    assert app.predict(scene, enhancement_policy="v2")["enhancement_policy"] == "v2"
+
+
+def test_per_call_policy_is_refused_for_a_custom_enhancer(scene):
+    app = PetVisionPipeline(detector=FakeDetector([]), enhancer=FakeEnhancer(), classifiers={})
+    assert app.predict(scene, enhancement_policy="v1")["enhancement_policy"] == "v1"
+    with pytest.raises(ValueError, match="custom enhancer"):
+        app.predict(scene, enhancement_policy="v2")
