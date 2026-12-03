@@ -103,7 +103,7 @@ def load_pipeline(confidence: float, detector_checkpoint: str, cat_checkpoint: s
     return PetVisionPipeline(
         detector_model_path=paths["detector"], detection_confidence=confidence,
         detector_device=device, classifier_device=device,
-        classifier_model_paths={"cat": paths["cat"].parent, "dog": paths["dog"].parent},
+        classifier_model_paths={"cat": paths["cat"], "dog": paths["dog"]},
         adaptive_enhancement=MODE_CONFIG[mode]["adaptive"],
         enhancement_policy=MODE_CONFIG[mode]["policy"],
         rejection_policy=rejection_policy() if rejection_enabled else None,

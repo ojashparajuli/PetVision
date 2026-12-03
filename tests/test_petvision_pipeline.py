@@ -342,3 +342,48 @@ def test_return_enhanced_image_must_be_bool(scene):
     app = PetVisionPipeline(detector=FakeDetector([]), classifiers={})
     with pytest.raises(ValueError):
         app.predict(scene, return_enhanced_image="yes")
+
+
+def _write_bundle(folder, bias, checkpoint_name):
+    """Tiny 3-class ResNet-18 bundle; ``bias`` decides which breed wins."""
+    import torch
+    from torch import nn
+    from torchvision import models
+
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "class_names.json").write_text(json.dumps(["Alpha", "Beta", "Gamma"]))
+    (folder / "model_config.json").write_text(json.dumps({
+        "architecture": "resnet18", "num_classes": 3, "image_size": [32, 32],
+        "mean": [.485, .456, .406], "std": [.229, .224, .225]}))
+    model = models.resnet18(weights=None)
+    model.fc = nn.Linear(512, 3)
+    with torch.no_grad():
+        model.fc.weight.zero_()
+        model.fc.bias.copy_(torch.tensor(bias))
+    torch.save(model.state_dict(), folder / checkpoint_name)
+
+
+def test_classifier_path_may_name_a_specific_checkpoint_file(scene, tmp_path):
+    folder = tmp_path / "cats"
+    _write_bundle(folder, [5., 0., 0.], "best_model.pth")   # default -> Alpha
+    _write_bundle(folder, [0., 0., 5.], "finetuned.pth")    # chosen  -> Gamma
+    detector = FakeDetector([pet("cat", [0, 0, 40, 40])])
+
+    by_file = PetVisionPipeline(detector=detector, classifier_device="cpu",
+                                classifier_model_paths={"cat": folder / "finetuned.pth"})
+    by_folder = PetVisionPipeline(detector=detector, classifier_device="cpu",
+                                  classifier_model_paths={"cat": folder})
+
+    assert by_file.predict(scene)["detections"][0]["breed_predictions"][0]["breed"] == "Gamma"
+    assert by_folder.predict(scene)["detections"][0]["breed_predictions"][0]["breed"] == "Alpha"
+
+
+def test_missing_named_checkpoint_is_reported_per_detection(scene, tmp_path):
+    folder = tmp_path / "cats"
+    _write_bundle(folder, [5., 0., 0.], "best_model.pth")
+    app = PetVisionPipeline(detector=FakeDetector([pet("cat", [0, 0, 40, 40])]),
+                            classifier_device="cpu",
+                            classifier_model_paths={"cat": folder / "missing.pth"})
+    detection = app.predict(scene)["detections"][0]
+    assert detection["classification_error_type"] == "model_load_error"
+    assert "missing.pth" in detection["classification_error"]
