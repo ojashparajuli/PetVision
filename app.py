@@ -292,8 +292,8 @@ def render_home() -> None:
         try:
             pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device)
             with st.status("Running the real PetVision pipeline", expanded=True) as status:
-                st.write("Measuring image quality"); result = pipeline.predict(source); st.write("Detecting cats and dogs"); st.write("Classifying original-image crops"); status.update(label="Analysis complete", state="complete", expanded=False)
-            result["inference_device"] = device_description(runtime_device); enhanced = pipeline.enhancer.process(source).image if MODE_CONFIG[mode]["adaptive"] else source; st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline)
+                st.write("Measuring image quality"); result = pipeline.predict(source, return_enhanced_image=True); st.write("Detecting cats and dogs"); st.write("Classifying original-image crops"); status.update(label="Analysis complete", state="complete", expanded=False)
+            result["inference_device"] = device_description(runtime_device); enhanced = result.pop("enhanced_image"); st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline)
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"PetVision could not complete this run: {exc}")
     if st.session_state.get("last_result") is not None: render_analysis(st.session_state["last_result"], st.session_state["last_original"], st.session_state["last_enhanced"], st.session_state.get("last_label", "Image"), st.session_state.get("last_pipeline"))
 
@@ -323,7 +323,7 @@ def render_quality_lab() -> None:
         if not model_ok: st.caption(f"Rejection unavailable for this classifier: {model_reason}")
     if st.button("Analyze modified image", type="primary", width="stretch"):
         try:
-            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device); result = pipeline.predict(modified); result["inference_device"] = device_description(runtime_device); enhanced = pipeline.enhancer.process(modified).image if MODE_CONFIG[mode]["adaptive"] else modified; st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
+            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device); result = pipeline.predict(modified, return_enhanced_image=True); result["inference_device"] = device_description(runtime_device); enhanced = result.pop("enhanced_image"); st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"Lab analysis failed: {exc}")
 
 def render_how() -> None:
