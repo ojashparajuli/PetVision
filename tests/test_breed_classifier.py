@@ -128,3 +128,17 @@ def test_artifact_change_during_load_rejected(bundle, monkeypatch):
     monkeypatch.setattr(torch, "load", changing_load)
     with pytest.raises(ValueError, match="changed during loading"):
         module.ResNetBreedClassifier(*bundle, device="cpu")
+
+
+def test_image_files_are_classified_upright_using_exif(bundle, tmp_path):
+    path = tmp_path / "phone.jpg"
+    photo = Image.new("RGB", (200, 100), (200, 120, 40))
+    exif = photo.getexif()
+    exif[274] = 6  # Orientation: rotate 90 CW to display
+    photo.save(path, "JPEG", exif=exif)
+
+    classifier = module.ResNetBreedClassifier(*bundle, device="cpu")
+    seen, transform = [], classifier.transform
+    classifier.transform = lambda image: (seen.append(image.size), transform(image))[1]
+    classifier(path)
+    assert seen == [(100, 200)]  # portrait, as the pipeline's cv2.imread sees it

@@ -157,10 +157,16 @@ class PetVisionPipeline:
     def _classifier_for(self, species):
         if species not in self._classifiers:
             module_name, function_name, folder = CLASSIFIER_MODULES[species]
-            model_dir = Path(self.classifier_model_paths.get(
+            configured = Path(self.classifier_model_paths.get(
                 species, self.model_root / folder))
-            for name in ("best_model.pth", "class_names.json", "model_config.json"):
-                path = model_dir / name
+            # Accept either a model folder (uses best_model.pth) or a specific
+            # checkpoint file whose class_names/model_config sit beside it.
+            if configured.suffix == ".pth":
+                checkpoint, model_dir = configured, configured.parent
+            else:
+                checkpoint, model_dir = configured / "best_model.pth", configured
+            for path in (checkpoint, model_dir / "class_names.json",
+                         model_dir / "model_config.json"):
                 if not path.is_file():
                     raise ModelLoadError(f"{species} classifier file is missing: {path}")
             try:
@@ -170,7 +176,7 @@ class PetVisionPipeline:
                         self.model_root != PROJECT_ROOT / "models"):
                     from src.breed_classifier import ResNetBreedClassifier
                     self._classifiers[species] = ResNetBreedClassifier(
-                        model_dir / "best_model.pth", model_dir / "class_names.json",
+                        checkpoint, model_dir / "class_names.json",
                         model_dir / "model_config.json",
                         device=self.classifier_device or
                         (self.rejection_policy or {}).get("context", {}).get("device", "auto"))
@@ -233,10 +239,12 @@ class PetVisionPipeline:
         if context and context.get("enhancement_policy", self.enhancement_policy) != policy:
             raise ValueError("Per-call enhancement policy differs from rejection policy")
         if enhancement_policy is not None and enhancement_policy != self.enhancement_policy:
-            if self.enhancer.__class__ in (AdaptiveEnhancer, AdaptiveEnhancerV2):
-                enhancer = AdaptiveEnhancerV2() if policy == "v2" else AdaptiveEnhancer()
-            else:
-                enhancer = self.enhancer
+            if self.enhancer.__class__ not in (AdaptiveEnhancer, AdaptiveEnhancerV2):
+                # Silently running the custom enhancer would report a policy
+                # that was never applied.
+                raise ValueError("enhancement_policy cannot be changed per call "
+                                 "when a custom enhancer is injected")
+            enhancer = AdaptiveEnhancerV2() if policy == "v2" else AdaptiveEnhancer()
         else:
             enhancer = self.enhancer
         original = _bgr_image(image)

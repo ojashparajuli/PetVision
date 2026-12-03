@@ -38,6 +38,9 @@ class EnhancementV2Thresholds:
     min_contrast: float = 5.0
     clahe_clip_limit: float = 1.5
     sharpen_amount: float = 0.25
+    # Weight of the CLAHE result when blended into L. Previously CLAHE reused
+    # sharpen_amount for this; 0.25 keeps the frozen V2 output unchanged.
+    clahe_blend: float = 0.25
 
     def __post_init__(self):
         for field in fields(self):
@@ -53,6 +56,8 @@ class EnhancementV2Thresholds:
             raise ValueError("ambiguity_margin must be below 1")
         if self.sharpen_amount > 1:
             raise ValueError("sharpen_amount must be at most 1")
+        if self.clahe_blend > 1:
+            raise ValueError("clahe_blend must be at most 1")
 
 
 @dataclass(frozen=True)
@@ -164,8 +169,8 @@ class AdaptiveEnhancerV2:
         enhanced = cv2.createCLAHE(clipLimit=self.thresholds.clahe_clip_limit,
                                    tileGridSize=(8, 8)).apply(l)
         # Blend instead of replacing L, limiting halos and over-contrast.
-        lab[:, :, 0] = cv2.addWeighted(l, 1 - self.thresholds.sharpen_amount,
-                                       enhanced, self.thresholds.sharpen_amount, 0)
+        lab[:, :, 0] = cv2.addWeighted(l, 1 - self.thresholds.clahe_blend,
+                                       enhanced, self.thresholds.clahe_blend, 0)
         return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
 
     def _sharpen(self, image):

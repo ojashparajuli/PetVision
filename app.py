@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 import streamlit as st
 import streamlit.components.v1 as components
 from src.petvision_pipeline import DetectionError, InvalidImageError, ModelLoadError, PetVisionPipeline
@@ -48,7 +48,7 @@ VERIFIED_DETECTION = [
     {"mode": "Adaptive", "species_accuracy": 84.32, "no_detection": 12.96, "precision": 72.56, "recall": 60.91, "f1": 64.88, "latency": 26.17},
 ]
 VERIFIED_CAT_CLASSIFIERS = [
-    {"Classifier": "Baseline", "Scope": "Classifier-only / oracle species", "Top-1": "52.43%", "Top-3": "76.06%", "Macro F1": "24.45%", "Weighted F1": "—", "Images": 5260, "Source": "Original verified baseline evaluation"},
+    {"Classifier": "Baseline", "Scope": "Classifier-only / oracle species", "Top-1": "52.43%", "Top-3": "76.06%", "Macro F1": "24.47%", "Weighted F1": "47.91%", "Images": 5260, "Source": "Original verified baseline evaluation"},
     {"Classifier": "Optimized A2", "Scope": "Classifier-only / oracle species", "Top-1": "53.31%", "Top-3": "76.25%", "Macro F1": "30.94%", "Weighted F1": "51.79%", "Images": 5260, "Source": "Saved A2 held-out evaluation; not independently retrained"},
 ]
 
@@ -103,17 +103,19 @@ def load_pipeline(confidence: float, detector_checkpoint: str, cat_checkpoint: s
     return PetVisionPipeline(
         detector_model_path=paths["detector"], detection_confidence=confidence,
         detector_device=device, classifier_device=device,
-        classifier_model_paths={"cat": paths["cat"].parent, "dog": paths["dog"].parent},
+        classifier_model_paths={"cat": paths["cat"], "dog": paths["dog"]},
         adaptive_enhancement=MODE_CONFIG[mode]["adaptive"],
         enhancement_policy=MODE_CONFIG[mode]["policy"],
         rejection_policy=rejection_policy() if rejection_enabled else None,
     )
 
 def bgr_from_upload(uploaded_file) -> np.ndarray:
-    return cv2.cvtColor(np.asarray(Image.open(uploaded_file).convert("RGB")), cv2.COLOR_RGB2BGR)
+    # Honour the EXIF orientation tag (phone photos), as cv2.imread does for samples.
+    image = ImageOps.exif_transpose(Image.open(uploaded_file)).convert("RGB")
+    return cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
 
 def sample_thumbnail(path: Path, size: tuple[int, int] = (640, 480)) -> np.ndarray:
-    image = Image.open(path).convert("RGB")
+    image = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     target_ratio, image_ratio = size[0] / size[1], image.width / image.height
     if image_ratio > target_ratio:
         width = int(image.height * target_ratio); left = (image.width - width) // 2; image = image.crop((left, 0, left + width, image.height))
@@ -240,6 +242,12 @@ def render_pet_detail(index: int, item: dict, original_bgr: np.ndarray, pipeline
                                 st.error(f"Grad-CAM unavailable: {exc}")
             else: st.warning(item.get("classification_error", "Breed classification returned no predictions."))
 
+def render_last_result() -> None:
+    """Show the stored analysis, saying so when it came from the Quality Lab."""
+    if st.session_state.get("last_from_lab"):
+        st.info("Showing the Quality Lab result for the modified image. Press Analyze a Pet to analyze the photo above instead.")
+    render_analysis(st.session_state["last_result"], st.session_state["last_original"], st.session_state["last_enhanced"], st.session_state.get("last_label", "Image"), st.session_state.get("last_pipeline"))
+
 def render_analysis(result: dict, original_bgr: np.ndarray, enhanced_bgr: np.ndarray, image_label: str, pipeline: PetVisionPipeline | None = None) -> None:
     detections = result["detections"]; species = ", ".join(sorted({item["species"].title() for item in detections})) or "None"; st.markdown('<div class="section-kicker"><span class="eyebrow">Live result</span></div>', unsafe_allow_html=True)
     a, b, c, d = st.columns(4); a.metric("Pets found", len(detections)); b.metric("Species", species); c.metric("Enhancement", result["enhancement_action"].title()); d.metric("Inference", f"{result['processing_time_ms']:.0f} ms"); st.caption(f"{image_label} · {result.get('inference_device', 'configured device')} · breed models use original-image crops")
@@ -267,7 +275,10 @@ def render_home() -> None:
     if source is None and st.session_state.get("sample_path"):
         path = Path(st.session_state["sample_path"])
         if path.is_file(): source, label, source_key = cv2.imread(str(path)), st.session_state.get("sample_label", "Local sample"), f"sample:{path}"
-    if source is None: st.markdown('<div class="card"><h3>Your next discovery starts here</h3><p>Choose a demo or drop a photo above. The result workspace appears after the pipeline runs.</p></div>', unsafe_allow_html=True); return
+    if source is None:
+        if st.session_state.get("last_from_lab") and st.session_state.get("last_result") is not None: render_last_result()
+        else: st.markdown('<div class="card"><h3>Your next discovery starts here</h3><p>Choose a demo or drop a photo above. The result workspace appears after the pipeline runs.</p></div>', unsafe_allow_html=True)
+        return
     st.image(cv2.cvtColor(source, cv2.COLOR_BGR2RGB), caption=f"Ready to analyze · {label}", width="stretch")
     if source_key != st.session_state.get("source_key"): st.session_state.update(last_result=None, source_key=source_key)
     mode = st.segmented_control("Detection mode", list(MODE_CONFIG), default="Adaptive V1", key="home_mode")
@@ -286,20 +297,22 @@ def render_home() -> None:
     with c1: analyze = st.button("Analyze a Pet", type="primary", width="stretch")
     with c2:
         if st.button("Analyze another image", width="stretch"):
-            for key in ("last_result", "sample_path", "sample_label", "source_key"): st.session_state[key] = None
+            for key in ("last_result", "sample_path", "sample_label", "source_key", "lab_source", "last_from_lab"): st.session_state[key] = None
             st.session_state["uploader_version"] += 1; st.rerun()
     if analyze:
         try:
             pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device)
             with st.status("Running the real PetVision pipeline", expanded=True) as status:
                 st.write("Measuring image quality"); result = pipeline.predict(source, return_enhanced_image=True); st.write("Detecting cats and dogs"); st.write("Classifying original-image crops"); status.update(label="Analysis complete", state="complete", expanded=False)
-            result["inference_device"] = device_description(runtime_device); enhanced = result.pop("enhanced_image"); st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline)
+            result["inference_device"] = device_description(runtime_device); enhanced = result.pop("enhanced_image"); st.session_state.update(last_result=result, last_original=source, last_enhanced=enhanced, last_label=label, last_pipeline=pipeline, lab_source=source, last_from_lab=False)
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"PetVision could not complete this run: {exc}")
-    if st.session_state.get("last_result") is not None: render_analysis(st.session_state["last_result"], st.session_state["last_original"], st.session_state["last_enhanced"], st.session_state.get("last_label", "Image"), st.session_state.get("last_pipeline"))
+    if st.session_state.get("last_result") is not None: render_last_result()
 
 def render_quality_lab() -> None:
     st.markdown('<div class="hero"><div class="eyebrow">Interactive playground</div><h1>See what the model sees.</h1><p class="hero-copy">Change the signal, watch measurements move, then explicitly run inference to study how degradation affects the real pipeline.</p></div>', unsafe_allow_html=True)
-    source = st.session_state.get("last_original")
+    # Edit the photo last analyzed on Home, never the Lab's own previous output
+    # (which would make slider edits compound on every analysis).
+    source = st.session_state.get("lab_source")
     if source is None:
         choice = st.selectbox("Start with a lab sample", list(SAMPLE_IMAGES), key="lab_sample"); source = cv2.imread(str(SAMPLE_IMAGES[choice])) if SAMPLE_IMAGES[choice].is_file() else None
     if source is None: st.warning("Choose a local sample or analyze an image from Home first."); return
@@ -323,7 +336,7 @@ def render_quality_lab() -> None:
         if not model_ok: st.caption(f"Rejection unavailable for this classifier: {model_reason}")
     if st.button("Analyze modified image", type="primary", width="stretch"):
         try:
-            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device); result = pipeline.predict(modified, return_enhanced_image=True); result["inference_device"] = device_description(runtime_device); enhanced = result.pop("enhanced_image"); st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
+            pipeline = load_pipeline(.25, str(paths["detector"]), str(paths["cat"]), str(paths["dog"]), mode, rejection_enabled, runtime_device); result = pipeline.predict(modified, return_enhanced_image=True); result["inference_device"] = device_description(runtime_device); enhanced = result.pop("enhanced_image"); st.session_state.update(last_result=result, last_original=modified, last_enhanced=enhanced, last_label="Quality Lab modified image", last_pipeline=pipeline, last_from_lab=True); st.success("Modified image analyzed. Open Home / Analyze to inspect detections and breeds.")
         except (InvalidImageError, ModelLoadError, DetectionError, ValueError) as exc: st.error(f"Lab analysis failed: {exc}")
 
 def render_how() -> None:

@@ -94,7 +94,7 @@ def predict_breed(image_path, top_k=3):
 
 if __name__ == "__main__":
 
-    image_path = BASE_DIR / "test_images" / "guess1S.jpeg"
+    image_path = BASE_DIR / "test_images" / "guess1.jpeg"
 
     predictions = predict_breed(image_path)
 

@@ -3,7 +3,7 @@ import torch.nn as nn
 from torchvision import models, transforms
 import json
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 # Define project and cat model directory
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -67,7 +67,7 @@ def predict_breed(image_path, top_k=3):
     if isinstance(image_path, Image.Image):
       image = image_path.convert("RGB")
     else:
-      image = Image.open(image_path).convert("RGB")
+      image = ImageOps.exif_transpose(Image.open(image_path)).convert("RGB")
 
     # Preprocess the image
     image_tensor = inference_transform(image)
