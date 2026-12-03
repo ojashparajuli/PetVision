@@ -50,7 +50,9 @@ def _bgr_image(image):
     elif isinstance(image, Image.Image):
         pixels = cv2.cvtColor(np.asarray(image.convert("RGB")), cv2.COLOR_RGB2BGR)
     elif isinstance(image, np.ndarray):
-        pixels = image.copy()
+        # The pipeline never writes to this array (the enhancer and the
+        # detector each receive their own copy), so avoid a full-image copy.
+        pixels = image if image.flags.c_contiguous else np.ascontiguousarray(image)
     else:
         raise InvalidImageError("Expected an image path, PIL image, or BGR NumPy array")
 
@@ -196,7 +198,7 @@ class PetVisionPipeline:
         return classifier
 
     def predict(self, image, *, adaptive_enhancement=None, measure_quality=True,
-                enhancement_policy=None):
+                enhancement_policy=None, return_enhanced_image=False):
         """Return image quality, enhancement, timing, and every pet prediction.
 
         A missing detector model raises ``ModelLoadError`` at construction.
@@ -206,8 +208,15 @@ class PetVisionPipeline:
         ``measure_quality=False`` skips diagnostic measurement when enhancement
         is disabled and returns ``image_quality=None``. Adaptive mode always
         measures quality because the frozen policy needs it.
+
+        ``return_enhanced_image=True`` adds ``enhanced_image`` (the BGR array
+        the detector saw) to the result, so callers that display it do not
+        have to run the enhancement a second time. It is not JSON-serializable;
+        pop it before serializing the result.
         """
         start = time.perf_counter()
+        if not isinstance(return_enhanced_image, bool):
+            raise ValueError("return_enhanced_image must be a bool")
         enabled = self.adaptive_enhancement if adaptive_enhancement is None \
             else adaptive_enhancement
         if not isinstance(enabled, bool):
@@ -248,18 +257,27 @@ class PetVisionPipeline:
         detections = []
         height, width = original.shape[:2]
         # Some detector implementations may modify their input array. Keep
-        # the working original intact for aligned breed crops in both modes.
+        # the working original intact for aligned breed crops in both modes,
+        # and keep a returned enhanced image intact for the caller. A fresh
+        # array produced by the enhancer is private and needs no extra copy.
+        if return_enhanced_image or np.may_share_memory(selected, original):
+            detector_input = selected.copy()
+        else:
+            detector_input = selected
         try:
-            raw_detections = list(self.detector.detect(selected.copy()))
+            raw_detections = list(self.detector.detect(detector_input))
             checked = [(raw, _detection_fields(raw, width, height)) for raw in raw_detections]
         except Exception as exc:
             if self.rejection_policy is None:
                 raise
-            return {"state": "execution_error", "detections": [],
-                    "execution_error": str(exc), "enhancement_action": action,
-                    "adaptive_enhancement_enabled": enabled,
-                    "image_quality": asdict(quality) if quality is not None else None,
-                    "processing_time_ms": (time.perf_counter() - start) * 1000}
+            failed = {"state": "execution_error", "detections": [],
+                      "execution_error": str(exc), "enhancement_action": action,
+                      "adaptive_enhancement_enabled": enabled,
+                      "image_quality": asdict(quality) if quality is not None else None,
+                      "processing_time_ms": (time.perf_counter() - start) * 1000}
+            if return_enhanced_image:
+                failed["enhanced_image"] = selected
+            return failed
         for raw, (species, detection_confidence, bbox) in checked:
             x1, y1, x2, y2 = bbox
             crop = original[y1:y2, x1:x2]
@@ -317,4 +335,6 @@ class PetVisionPipeline:
             result["state"] = ("execution_error" if "execution_error" in states else
                                "accepted" if "accepted" in states else
                                "rejected" if detections else "no_detection")
+        if return_enhanced_image:
+            result["enhanced_image"] = selected
         return result

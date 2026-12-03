@@ -300,3 +300,36 @@ def test_noise_also_raises_laplacian_variance(analyzer, scene):
         ImageDegrader.add_gaussian_noise(scene, np.random.default_rng(42)))
 
     assert after.laplacian_variance > 2 * before.laplacian_variance
+
+
+# ------------------------------------------------- fast path equals reference
+
+@pytest.mark.parametrize("size", [1, 2, 7, 8, 1000, 1001])
+def test_histogram_median_is_bit_identical_to_numpy(size):
+    from src.preprocessing.image_quality import _histogram_median
+
+    values = np.random.default_rng(size).integers(0, 4081, size, dtype=np.int16)
+    assert _histogram_median(values, bins=4081) == np.median(values)
+
+
+def random_gray(seed):
+    rng = np.random.default_rng(seed)
+    height, width = rng.integers(8, 400, 2)
+    return rng.integers(0, 256, (height, width), dtype=np.uint8)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_uint8_noise_sigma_matches_float64_reference(seed):
+    gray = random_gray(seed)
+    assert ImageQualityAnalyzer.noise_sigma(gray) == \
+        ImageQualityAnalyzer.noise_sigma(gray.astype(np.float64))
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_uint8_contrast_and_sharpness_match_float64_reference(seed):
+    gray = random_gray(seed)
+    reference = gray.astype(np.float64)
+    assert float(gray.std()) == float(reference.std())
+    assert float(gray.mean()) == float(reference.mean())
+    assert ImageQualityAnalyzer.laplacian_variance(gray) == \
+        ImageQualityAnalyzer.laplacian_variance(reference)

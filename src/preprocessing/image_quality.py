@@ -66,6 +66,23 @@ NOISE_KERNEL = np.array([[1, -2, 1],
                          [1, -2, 1]], dtype=np.float64)
 NOISE_KERNEL_NORM = float(np.sqrt((NOISE_KERNEL ** 2).sum()))
 
+# Largest absolute Immerkaer response on 8-bit input (255 * sum of |kernel|).
+NOISE_MAX = 255 * 16
+
+
+def _histogram_median(values, bins):
+    """np.median of non-negative ints in [0, bins) via counting.
+
+    Bit-identical to np.median (the two middle order statistics are exact
+    integers and are averaged the same way), but O(n) with no sorting and no
+    float64 copy of the data.
+    """
+    cumulative = np.cumsum(np.bincount(values, minlength=bins))
+    n = int(values.size)
+    low = int(np.searchsorted(cumulative, (n - 1) // 2, side="right"))
+    high = int(np.searchsorted(cumulative, n // 2, side="right"))
+    return (low + high) / 2
+
 
 @dataclass(frozen=True)
 class QualityMeasurements:
@@ -155,15 +172,19 @@ class ImageQualityAnalyzer:
         self.upscale = upscale
 
     def measure(self, image):
-        """Measure a BGR (H, W, 3) or grayscale (H, W) uint8 image."""
+        """Measure a BGR (H, W, 3) or grayscale (H, W) uint8 image.
+
+        Statistics are computed straight from the 8-bit gray image: NumPy and
+        OpenCV promote to float64 internally, so the explicit float64 copy of
+        the whole image is unnecessary and every value is bit-identical.
+        """
         gray, scale = self._prepare(image)
-        values = gray.astype(np.float64)
 
         return QualityMeasurements(
-            brightness=float(values.mean()),
-            contrast=float(values.std()),
-            laplacian_variance=self.laplacian_variance(values),
-            noise_sigma=self.noise_sigma(values),
+            brightness=float(gray.mean()),
+            contrast=float(gray.std()),
+            laplacian_variance=self.laplacian_variance(gray),
+            noise_sigma=self.noise_sigma(gray),
             measured_width=int(gray.shape[1]),
             measured_height=int(gray.shape[0]),
             scale=float(scale),
@@ -188,12 +209,18 @@ class ImageQualityAnalyzer:
 
     @staticmethod
     def noise_sigma(gray):
-        # Drop the 1-pixel border so no response depends on padding
-        response = cv2.filter2D(gray, cv2.CV_64F, NOISE_KERNEL)[1:-1, 1:-1]
-
-        return float(
-            np.median(np.abs(response)) / (MAD_TO_SIGMA * NOISE_KERNEL_NORM)
-        )
+        if gray.dtype != np.uint8:  # general (float) input: original path
+            response = cv2.filter2D(gray, cv2.CV_64F, NOISE_KERNEL)[1:-1, 1:-1]
+            return float(
+                np.median(np.abs(response)) / (MAD_TO_SIGMA * NOISE_KERNEL_NORM)
+            )
+        # Immerkaer responses of 8-bit pixels are integers in [-4080, 4080]:
+        # exact in int16, so the median is read from a histogram in O(n)
+        # instead of partially sorting a float64 copy of the image.
+        # Drop the 1-pixel border so no response depends on padding.
+        response = cv2.filter2D(gray, cv2.CV_16S, NOISE_KERNEL)[1:-1, 1:-1]
+        median = _histogram_median(np.abs(response).ravel(), bins=NOISE_MAX + 1)
+        return float(median / (MAD_TO_SIGMA * NOISE_KERNEL_NORM))
 
     def _prepare(self, image):
         if not isinstance(image, np.ndarray):

@@ -311,3 +311,34 @@ def test_invalid_classifier_result_is_reported(scene):
     result = app.predict(scene)
     assert result["detections"][0]["breed_predictions"] == []
     assert "confidence" in result["detections"][0]["classification_error"]
+
+
+class ScribblingDetector(FakeDetector):
+    """A detector that overwrites its input, as some implementations may."""
+
+    def detect(self, image):
+        result = super().detect(image)
+        image[:] = 0
+        return result
+
+
+@pytest.mark.parametrize("adaptive", [False, True])
+def test_return_enhanced_image_is_what_the_detector_saw(scene, adaptive):
+    original = scene.copy()
+    detector = ScribblingDetector([pet("cat", [0, 0, 10, 10])])
+    app = PetVisionPipeline(detector=detector,
+                            classifiers={"cat": lambda crop, top_k: predictions("cat")},
+                            adaptive_enhancement=adaptive)
+
+    result = app.predict(scene, return_enhanced_image=True)
+
+    assert np.array_equal(result.pop("enhanced_image"), detector.images[0])
+    assert np.array_equal(scene, original)
+    json.dumps(result)  # the remaining result stays serializable
+    assert "enhanced_image" not in app.predict(scene)
+
+
+def test_return_enhanced_image_must_be_bool(scene):
+    app = PetVisionPipeline(detector=FakeDetector([]), classifiers={})
+    with pytest.raises(ValueError):
+        app.predict(scene, return_enhanced_image="yes")

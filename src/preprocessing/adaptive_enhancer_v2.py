@@ -158,13 +158,15 @@ class AdaptiveEnhancerV2:
 
     def _clahe(self, image):
         lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
-        l, a, b = cv2.split(lab)
+        # Only L changes, so work on one contiguous channel and write it back
+        # in place rather than splitting and re-merging all three channels.
+        l = np.ascontiguousarray(lab[:, :, 0])
         enhanced = cv2.createCLAHE(clipLimit=self.thresholds.clahe_clip_limit,
                                    tileGridSize=(8, 8)).apply(l)
         # Blend instead of replacing L, limiting halos and over-contrast.
-        blended = cv2.addWeighted(l, 1 - self.thresholds.sharpen_amount,
-                                  enhanced, self.thresholds.sharpen_amount, 0)
-        return cv2.cvtColor(cv2.merge((blended, a, b)), cv2.COLOR_LAB2BGR)
+        lab[:, :, 0] = cv2.addWeighted(l, 1 - self.thresholds.sharpen_amount,
+                                       enhanced, self.thresholds.sharpen_amount, 0)
+        return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
 
     def _sharpen(self, image):
         blurred = cv2.GaussianBlur(image, (0, 0), 1.0)
