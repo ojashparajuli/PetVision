@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 import streamlit as st
 import streamlit.components.v1 as components
 from src.petvision_pipeline import DetectionError, InvalidImageError, ModelLoadError, PetVisionPipeline
@@ -110,10 +110,12 @@ def load_pipeline(confidence: float, detector_checkpoint: str, cat_checkpoint: s
     )
 
 def bgr_from_upload(uploaded_file) -> np.ndarray:
-    return cv2.cvtColor(np.asarray(Image.open(uploaded_file).convert("RGB")), cv2.COLOR_RGB2BGR)
+    # Honour the EXIF orientation tag (phone photos), as cv2.imread does for samples.
+    image = ImageOps.exif_transpose(Image.open(uploaded_file)).convert("RGB")
+    return cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
 
 def sample_thumbnail(path: Path, size: tuple[int, int] = (640, 480)) -> np.ndarray:
-    image = Image.open(path).convert("RGB")
+    image = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     target_ratio, image_ratio = size[0] / size[1], image.width / image.height
     if image_ratio > target_ratio:
         width = int(image.height * target_ratio); left = (image.width - width) // 2; image = image.crop((left, 0, left + width, image.height))

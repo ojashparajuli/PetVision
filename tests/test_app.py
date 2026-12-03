@@ -90,3 +90,28 @@ def test_rejection_model_compatibility_disables_a2():
     compatible, reason = app.rejection_model_compatible("Optimized A2", app.model_paths("Optimized A2"))
     assert compatible is False
     assert "baseline" in reason.lower()
+
+
+def _rotated_jpeg(path):
+    """A 200x100 photo whose EXIF tag says 'rotate 90 degrees' (as phones write)."""
+    image = Image.new("RGB", (200, 100), (230, 110, 50))
+    exif = image.getexif()
+    exif[274] = 6  # Orientation: rotate 90 CW to display
+    image.save(path, "JPEG", exif=exif)
+    return path
+
+
+def test_uploads_follow_exif_orientation_like_samples(tmp_path):
+    path = _rotated_jpeg(tmp_path / "phone.jpg")
+    with path.open("rb") as upload:
+        uploaded = app.bgr_from_upload(upload)
+    assert uploaded.shape[:2] == cv2.imread(str(path)).shape[:2] == (200, 100)
+
+
+def test_sample_thumbnail_follows_exif_orientation(tmp_path, monkeypatch):
+    path = _rotated_jpeg(tmp_path / "phone.jpg")
+    calls = []
+    original_crop = Image.Image.crop
+    monkeypatch.setattr(Image.Image, "crop", lambda self, box: calls.append(self.size) or original_crop(self, box))
+    app.sample_thumbnail(path)
+    assert calls == [(100, 200)]  # the upright (portrait) image was cropped
