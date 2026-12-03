@@ -12,7 +12,7 @@ wrapped in an interactive Streamlit app with Grad-CAM explanations.
 ![PyTorch](https://img.shields.io/badge/PyTorch-ResNet--18-ee4c2c)
 ![YOLO](https://img.shields.io/badge/detector-YOLO11n-00a3e0)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-ff4b4b)
-![Tests](https://img.shields.io/badge/tests-482%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-483%20passed-brightgreen)
 
 ---
 
@@ -133,7 +133,7 @@ optimized without changing a single output value:
 - the pipeline no longer makes redundant full-image copies, and the app reuses
   the enhanced image from `predict()` instead of enhancing a second time.
 
-| Step (21-image benchmark, CPU) | Before | After | Saved |
+| Step (historical 21-image benchmark, CPU) | Before | After | Saved |
 |---|---:|---:|---:|
 | Quality check | 166 ms | 96 ms | 42% |
 | Check + V1 enhancement | 311 ms | 211 ms | 32% |
@@ -142,11 +142,14 @@ optimized without changing a single output value:
 | App "Analyze" preprocessing, Adaptive V1 | 955 ms | 384 ms | 60% |
 | App "Analyze" preprocessing, Adaptive V2 | 703 ms | 275 ms | 61% |
 
-The benchmark covers the four sample photos, each in original, low-contrast,
-blurred, dark and noisy form, plus one 4K image. Measurements, enhancement
-decisions, enhanced pixels and full `predict()` results were checked to be
-bit-identical to the previous implementation on 1,116 images. Detector and
-classifier time is not included.
+These figures were reported with the optimization PR. The benchmark driver and
+raw timing output are not tracked in this repository, so the exact table is not
+independently reproducible from a fresh clone and should be treated as
+historical evidence, not a submission acceptance criterion. The submission
+review independently compared the old and optimized implementations on 28
+real images plus 11 deterministic synthetic cases: quality values, V1/V2
+decisions, and enhanced-image bytes matched exactly. Detector and classifier
+time was not included in that comparison.
 
 ---
 
@@ -207,8 +210,10 @@ your CUDA driver from the official PyTorch selector, then check:
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
-Python 3.10 or newer is required. The latest verification used Python 3.14
-with PyTorch 2.15 (CPU), Ultralytics 8.4 and Streamlit 1.68.
+Python 3.10 or newer is required. Submission verification used Python 3.13.7,
+PyTorch 2.11.0+cu128, Ultralytics 8.4.218, and Streamlit 1.67.0. Dependency
+versions are not pinned in `requirements.txt`; use the recorded versions when
+reproducing this verification, or expect platform-specific differences.
 
 ### 4. Add the model checkpoints
 
@@ -226,8 +231,11 @@ Open the local URL Streamlit prints (usually http://localhost:8501).
 
 ## Model setup
 
-Obtain the project checkpoints from the project team and place them here. The
-matching `class_names.json` and `model_config.json` files are already tracked;
+The checkpoint files are not included in Git and this project does not publish
+download URLs for them. Obtain the four project artifacts from the project
+team or the course handoff, then place them at the paths below. Do not use
+unverified public weights: the reported results depend on these exact files.
+The matching `class_names.json` and `model_config.json` files are tracked;
 never rename or reorder the class lists.
 
 | Path | Model |
@@ -380,9 +388,10 @@ Full tables, confidence intervals and latency:
 python -m pytest -q
 ```
 
-Latest result: **482 passed, 1 skipped**. The skipped test needs the prepared
-COCO subset under `data/`. Tests use small synthetic models and fakes, so no
-checkpoints are required. They cover:
+Latest result: **483 passed, 5 warnings**. Four warnings are Pillow
+deprecations; the fifth is pytest's cache warning caused by this machine's
+`.pytest_cache` permissions. None indicates a test failure. Tests use small
+synthetic models and fakes, so no checkpoints are required. They cover:
 
 - quality measurement and enhancement decisions;
 - the pipeline;
@@ -436,7 +445,7 @@ PetVision/
 - Unknown-animal rejection is small, route-specific and tied to one configuration; it is not a general out-of-distribution guarantee.
 - Confidence scores are not calibrated probabilities, and Grad-CAM is qualitative.
 - Content-disjoint checks catch exact duplicates only, not near-duplicates or pretraining overlap.
-- Streamlit 1.68 warns that `st.components.v1.html`, used for the before/after slider, is deprecated; a future Streamlit release may require replacing it with `st.iframe`.
+- Streamlit 1.67.0 may warn that `st.components.v1.html`, used for the before/after slider, is deprecated; a future Streamlit release may require replacing it with `st.iframe`.
 - Latency depends on hardware, image size and warm-up.
 
 ---

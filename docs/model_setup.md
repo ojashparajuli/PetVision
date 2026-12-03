@@ -19,6 +19,8 @@ The verified baseline cat checkpoint SHA-256 is
 The verified A2 checkpoint SHA-256 is
 `e4a15daae21ffb6568726504a719785c061fee18c9f1f6729321b78280fecb4d`.
 
-The Streamlit cache key includes detector and breed checkpoint paths, mode,
+The checkpoint files are distributed separately through the project team or
+course handoff; this repository does not provide public download URLs. The
+Streamlit cache key includes detector and breed checkpoint paths, mode,
 rejection setting, and device. Switching baseline/A2 or CPU/CUDA therefore
 constructs a compatible pipeline instead of reusing a stale model.
